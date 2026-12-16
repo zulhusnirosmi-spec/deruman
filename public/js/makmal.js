@@ -246,5 +246,5 @@
   const q = new URLSearchParams(location.search).get("m");
   if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) { $$("#lab-ts button").forEach(b => b.setAttribute("aria-pressed", b.dataset.ts === "0.02")); lab.setTimeScale(0.02); }
   pickModel(q || "myvi", false);
-  try { if (!localStorage.getItem("deruman.tour")) { localStorage.setItem("deruman.tour", "1"); if (document.documentElement.classList.contains("mudah")) setTimeout(tourStart, 700); } } catch (e) {}
+  try { if (!localStorage.getItem("deruman.tour")) { localStorage.setItem("deruman.tour", "1"); if (document.documentElement.classList.contains("mudah")) setTimeout(() => { if (!lab.chal && !lab.exploded() && !tour.on) tourStart(); }, 700); } } catch (e) {}
 })();
