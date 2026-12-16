@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kuiz & lencana — Deruman</title>
+  <meta name="description" content="Kuiz automotif bertahap dengan mata XP, lencana pencapaian, papan skor dan cabaran teka bunyi enjin.">
+  <meta name="theme-color" content="#1E2329">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="img/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/icon-192.png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow@5/400.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow@5/500.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow-semi-condensed@5/500.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow-semi-condensed@5/600.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow-semi-condensed@5/700.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="kuiz">
+<main id="main">
+  <header class="page-head">
+    <div class="wrap">
+      <h1>Kuiz, lencana dan papan skor</h1>
+      <p class="lead">Empat tahap, setiap satu dibuka apabila anda mendapat sekurang-kurangnya 60% dalam tahap sebelumnya. Jawab dengan pantas untuk bonus XP.</p>
+    </div>
+  </header>
+
+  <section class="section-tight">
+    <div class="wrap">
+      <div class="player">
+        <div class="rank" id="p-xp">0<small>XP</small></div>
+        <div>
+          <div style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap"><b style="font-family:var(--f-display);font-size:1.4rem" id="p-rank">Pelatih</b><span id="p-next" style="color:var(--steel-light)"></span></div>
+          <div class="xpbar"><i id="p-bar"></i></div>
+        </div>
+        <form id="name-form" style="display:flex;gap:.5rem">
+          <label class="sr-only" for="p-name">Nama pemain</label>
+          <input class="input" id="p-name" maxlength="20" placeholder="Nama anda" style="background:var(--graphite-2);color:var(--paper);border-color:var(--graphite-3)">
+          <button class="btn btn-primary btn-small" type="submit">Simpan</button>
+        </form>
+      </div>
+
+      <h2>Pilih tahap</h2>
+      <div class="levels" id="levels"></div>
+
+      <div id="quiz" class="quiz-box" hidden tabindex="-1" style="margin-bottom:4.5rem"></div>
+
+      <div class="two-col">
+        <div><h2>Lencana</h2><div class="badges" id="badges"></div></div>
+        <div>
+          <h2>Papan skor</h2>
+          <p style="color:var(--steel)">Kedudukan pemain pada peranti ini mengikut jumlah XP.</p>
+          <table class="board"><thead><tr><th>#</th><th>Pemain</th><th>Pangkat</th><th>XP</th></tr></thead><tbody id="board"></tbody></table>
+          <p style="margin-top:1rem"><button class="btn btn-ghost btn-small" id="reset">Set semula kemajuan saya</button></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="js/data.js"></script>
+<script src="js/engine-audio.js"></script>
+<script src="js/app.js"></script>
+<script src="js/quiz.js"></script>
+</body>
+</html>

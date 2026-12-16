@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Deruman — Pembelajaran automotif interaktif</title>
+  <meta name="claude:search" content="Laman web pembelajaran automotif dalam Bahasa Melayu untuk pelajar sekolah dan universiti. Pengguna mendengar bunyi enjin kenderaan Malaysia yang dijana secara digital, melihat simulasi 4 lejang, memutar enjin 3D dengan mod VR dan AR, membaca nota terbuka dan bermain kuiz bergamifikasi. Gaya automotif premium berwarna grafit dengan takometer interaktif.">
+  <meta name="description" content="Modul pembelajaran automotif untuk pelajar sekolah dan universiti: jenis enjin, simulasi 4 lejang, kenderaan Malaysia, bunyi enjin, enjin 3D dengan VR/AR, nota terbuka dan kuiz.">
+  <meta name="theme-color" content="#1E2329">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="img/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/icon-192.png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow@5/400.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow@5/500.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow-semi-condensed@5/500.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow-semi-condensed@5/600.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow-semi-condensed@5/700.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="home">
+<main id="main">
+
+  <!-- Hero: studio bunyi -->
+  <section class="hero" id="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>Dengar beza setiap enjin.</h1>
+        <p class="lead on-dark">Pilih kenderaan, tekan dan tahan butang merah, dan perhatikan jarum takometer. Dari Axia 3 silinder hingga Hilux turbodiesel, setiap enjin ada bunyinya sendiri, dan setiap bunyi ada sebabnya.</p>
+        <div style="display:flex;gap:.8rem;flex-wrap:wrap">
+          <a class="btn btn-primary" href="kenderaan.html">Teroka kenderaan</a>
+          <a class="btn btn-ghost" style="color:#F3F5F7" href="enjin.html#simulasi">Cuba simulasi 4 lejang</a>
+        </div>
+        <div class="hero-car" id="hero-car" aria-hidden="true"></div>
+      </div>
+      <div>
+        <div class="studio-picker" id="hero-picker" role="group" aria-label="Pilih kenderaan untuk didengar"></div>
+        <div id="hero-studio"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Model -->
+  <section class="section" id="model">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Kenderaan di jalan raya Malaysia</h2>
+        <p>Spesifikasi ringkas, siluet badan dan bunyi enjin bagi kereta nasional, kereta popular, pikap, EV dan motosikal.</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Penapis kategori">
+        <button role="tab" aria-selected="true" data-kat="all">Semua</button>
+        <button role="tab" aria-selected="false" data-kat="ICE">Enjin pembakaran</button>
+        <button role="tab" aria-selected="false" data-kat="NEV">Elektrik (NEV)</button>
+        <button role="tab" aria-selected="false" data-kat="Motosikal">Motosikal</button>
+      </div>
+      <div class="models" id="home-models"></div>
+      <p style="margin-top:3rem"><a class="btn btn-ghost" href="kenderaan.html">Lihat semua kenderaan dan bandingkan</a></p>
+    </div>
+  </section>
+
+  <!-- Jenis enjin -->
+  <section class="section dark">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Enam cara menggerakkan kenderaan</h2>
+        <p>Setiap jenis enjin menukar tenaga kepada gerakan dengan cara berbeza. Pilih satu untuk belajar lebih lanjut.</p>
+      </div>
+      <div class="engine-types six">
+        <a class="engine-type" href="enjin.html#jenis"><h3>Petrol</h3><p>Campuran udara-petrol dinyalakan palam pencucuh.</p><span class="kv">Perodua Myvi, Honda City</span></a>
+        <a class="engine-type" href="enjin.html#jenis"><h3>Diesel</h3><p>Udara dimampat hingga panas; diesel terbakar sendiri.</p><span class="kv">Toyota Hilux, Isuzu D-Max</span></a>
+        <a class="engine-type" href="enjin.html#jenis"><h3>Turbo</h3><p>Gas ekzos memutar turbin untuk memaksa lebih udara masuk.</p><span class="kv">Proton X50, Perodua Ativa</span></a>
+        <a class="engine-type" href="enjin.html#jenis"><h3>Hibrid</h3><p>Enjin dan motor elektrik bekerja bersama.</p><span class="kv">Honda City e:HEV</span></a>
+        <a class="engine-type" href="enjin.html#jenis"><h3>Elektrik</h3><p>Motor dikuasakan bateri; tork penuh dari 0 rpm.</p><span class="kv">Proton e.MAS 7, BYD Atto 3</span></a>
+        <a class="engine-type" href="enjin.html#jenis"><h3>Motosikal</h3><p>Enjin kecil satu silinder, ringan dan cekap.</p><span class="kv">Yamaha Y15ZR, Honda EX5</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ciri pembelajaran -->
+  <section class="section">
+    <div class="wrap">
+      <div class="feature">
+        <div class="feature-media"><canvas id="home-sim" aria-label="Animasi kitar 4 lejang"></canvas></div>
+        <div>
+          <h2>Lihat apa yang berlaku di dalam silinder</h2>
+          <p>Simulasi keratan rentas menunjukkan omboh, injap, palam pencucuh dan aci engkol bergerak serentak. Perlahankan, hentikan, atau langkah satu lejang demi satu, dan tukar antara mod petrol dan diesel.</p>
+          <a class="link" href="enjin.html#simulasi">Buka simulasi penuh</a>
+        </div>
+      </div>
+      <div class="feature flip">
+        <div class="feature-media" style="display:grid;place-items:center">
+          <svg viewBox="0 0 400 300" style="width:82%" aria-label="Lakaran enjin 4 silinder">
+            <rect x="60" y="70" width="280" height="130" rx="8" fill="#2A3139" stroke="#A9B3BD" stroke-width="2"/>
+            <g fill="#39424C" stroke="#A9B3BD" stroke-width="1.5">
+              <rect x="80" y="90" width="50" height="90" rx="3"/><rect x="145" y="90" width="50" height="90" rx="3"/><rect x="210" y="90" width="50" height="90" rx="3"/><rect x="275" y="90" width="50" height="90" rx="3"/>
+            </g>
+            <g fill="#C9D0D7"><rect x="84" y="100" width="42" height="26"/><rect x="149" y="150" width="42" height="26"/><rect x="214" y="150" width="42" height="26"/><rect x="279" y="100" width="42" height="26"/></g>
+            <rect x="50" y="40" width="300" height="30" rx="6" fill="#39424C" stroke="#A9B3BD" stroke-width="2"/>
+            <path d="M40 222 H360" stroke="#F2B705" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="40" cy="222" r="26" fill="#39424C" stroke="#A9B3BD" stroke-width="2"/>
+            <text x="200" y="268" fill="#A9B3BD" font-family="Barlow, sans-serif" font-size="15" text-anchor="middle">Seret untuk memutar · VR · AR</text>
+          </svg>
+        </div>
+        <div>
+          <h2>Pegang enjin di tangan anda</h2>
+          <p>Model 3D enjin 4 silinder sebaris yang bergerak. Putar dan zum dengan jari, ketik komponen untuk mengetahui fungsinya, kemudian masuk mod VR dengan set kepala, atau mod AR untuk meletakkan enjin di atas meja anda melalui kamera telefon.</p>
+          <a class="link" href="enjin.html#xr">Buka enjin 3D</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lima teknologi -->
+  <section class="section paper">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Belajar dengan cara anda</h2>
+        <p>Deruman menggabungkan lima teknologi pembelajaran pintar dalam satu platform yang boleh dibuka di telefon, tablet atau komputer.</p>
+      </div>
+      <div class="engine-types five">
+        <div class="engine-type"><h3>Cikgu Enjin AI</h3><p>Chatbot yang menjawab soalan tentang enjin dan kenderaan, termasuk perbandingan spesifikasi.</p><a class="kv" href="#" data-open-chat>Mula bertanya</a></div>
+        <div class="engine-type"><h3>Kuiz bertahap</h3><p>Empat tahap, mata XP, lencana dan papan skor, termasuk cabaran teka bunyi enjin.</p><a class="kv" href="kuiz.html">Main kuiz</a></div>
+        <div class="engine-type"><h3>Di mana-mana sahaja</h3><p>Reka bentuk mudah alih dan boleh dipasang sebagai aplikasi; halaman yang pernah dibuka masih berfungsi tanpa internet.</p><span class="kv" id="install-hint">Pasang dari menu pelayar</span></div>
+        <div class="engine-type"><h3>Nota terbuka</h3><p>Lapan topik nota berlesen CC BY-SA 4.0, bebas dikongsi, diubah suai dan dicetak.</p><a class="kv" href="nota.html">Baca nota</a></div>
+        <div class="engine-type"><h3>3D, VR dan AR</h3><p>Model enjin interaktif yang boleh diterokai dalam realiti maya atau diletakkan di dunia sebenar.</p><a class="kv" href="enjin.html#xr">Cuba sekarang</a></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+<script src="js/data.js"></script>
+<script src="js/silhouettes.js"></script>
+<script src="js/engine-audio.js"></script>
+<script src="js/gauge.js"></script>
+<script src="js/sim.js"></script>
+<script src="js/vehicles-ui.js"></script>
+<script src="js/app.js"></script>
+<script src="js/home.js"></script>
+</body>
+</html>

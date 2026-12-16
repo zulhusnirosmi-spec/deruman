@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Enjin & simulasi — Deruman</title>
+  <meta name="description" content="Jenis enjin kenderaan, simulasi kitar 4 lejang petrol dan diesel, dan model enjin 3D dengan mod VR dan AR.">
+  <meta name="theme-color" content="#1E2329">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="img/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/icon-192.png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow@5/400.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow@5/500.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow-semi-condensed@5/500.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow-semi-condensed@5/600.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow-semi-condensed@5/700.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+  { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  } }
+  </script>
+</head>
+<body data-page="enjin">
+<main id="main">
+  <header class="page-head">
+    <div class="wrap">
+      <h1>Enjin, dari dalam ke luar</h1>
+      <p class="lead">Kenali jenis-jenis enjin, lihat kitar 4 lejang berlaku langkah demi langkah, dan terokai enjin 3D dalam realiti maya atau terimbuh.</p>
+    </div>
+  </header>
+
+  <!-- Jenis enjin -->
+  <section class="section" id="jenis">
+    <div class="wrap">
+      <div class="section-head"><h2>Jenis enjin</h2><p>Pilih jenis untuk melihat prinsip kerja, kelebihan, kekurangan dan contoh kenderaan di Malaysia.</p></div>
+      <div class="tabs" role="tablist" aria-label="Jenis enjin" id="type-tabs"></div>
+      <div class="two-col" id="type-panel" role="tabpanel"></div>
+      <h3 style="margin-top:4.5rem">Perbandingan ringkas</h3>
+      <div style="overflow-x:auto">
+        <table class="spec cols-4" style="min-width:640px">
+          <thead><tr><th>Ciri</th><th>Petrol</th><th>Diesel</th><th>Elektrik (BEV)</th></tr></thead>
+          <tr><th>Cara penyalaan</th><td>Palam pencucuh</td><td>Haba mampatan</td><td>Tiada pembakaran</td></tr>
+          <tr><th>Nisbah mampatan biasa</th><td>≈ 10:1 – 13:1</td><td>≈ 15:1 – 20:1</td><td>—</td></tr>
+          <tr><th>Tork pada rpm rendah</th><td>Sederhana</td><td>Tinggi</td><td>Maksimum dari 0 rpm</td></tr>
+          <tr><th>Had rpm biasa</th><td>6,000 – 7,000</td><td>4,000 – 4,500</td><td>Motor sehingga ≈ 15,000</td></tr>
+          <tr><th>Pelepasan ekzos</th><td>CO₂, CO, HC, NOx</td><td>CO₂, NOx, jelaga</td><td>Tiada di jalan raya</td></tr>
+          <tr><th>Contoh di Malaysia</th><td>Myvi, Saga, City</td><td>Hilux, D-Max</td><td>e.MAS 7, Atto 3</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Simulasi -->
+  <section class="section paper" id="simulasi">
+    <div class="wrap">
+      <div class="section-head"><h2>Simulasi kitar 4 lejang</h2><p>Satu kitar lengkap memerlukan dua pusingan aci engkol (720°). Gunakan butang langkah untuk berhenti pada setiap lejang.</p></div>
+      <div class="sim">
+        <div class="sim-stage"><canvas id="sim" aria-label="Simulasi keratan rentas silinder enjin"></canvas></div>
+        <div>
+          <div class="seg" role="group" aria-label="Jenis enjin simulasi" style="margin-bottom:1.5rem">
+            <button aria-pressed="true" data-mode="petrol">Petrol</button><button aria-pressed="false" data-mode="diesel">Diesel</button>
+          </div>
+          <ol class="strokes" id="strokes"></ol>
+          <div class="control"><label for="sim-speed">Kelajuan <span id="sim-speed-v">Perlahan</span></label><input id="sim-speed" type="range" min="30" max="720" value="140"></div>
+          <div style="display:flex;gap:.6rem;flex-wrap:wrap">
+            <button class="btn btn-primary btn-small" id="sim-play">Jeda</button>
+            <button class="btn btn-ghost btn-small" id="sim-next">Lejang seterusnya</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3D / VR / AR -->
+  <section class="section" id="xr">
+    <div class="wrap">
+      <div class="section-head"><h2>Enjin 3D, VR dan AR</h2><p>Enjin 4 silinder sebaris dengan susunan penyalaan 1-3-4-2. Seret untuk memutar, cubit untuk zum, ketik komponen untuk mengetahui fungsinya.</p></div>
+      <div class="viewer" id="viewer">
+        <div class="viewer-info" id="part-info"><b>Ketik satu komponen</b>Blok silinder, omboh, rod penyambung, aci engkol, roda tenaga atau kepala silinder.</div>
+        <div class="viewer-bar">
+          <button class="btn btn-primary btn-small" id="xr-vr">Masuk mod VR</button>
+          <button class="btn btn-primary btn-small" id="xr-ar">Lihat dalam AR</button>
+          <button class="btn btn-ghost btn-small" style="color:#F3F5F7" id="x-explode" aria-pressed="false">Paparan terurai</button>
+          <button class="btn btn-ghost btn-small" style="color:#F3F5F7" id="x-spin" aria-pressed="true">Jeda enjin</button>
+        </div>
+      </div>
+      <p class="xr-status" id="xr-status">Menyemak sokongan VR/AR pada peranti ini…</p>
+      <div class="two-col" style="margin-top:2.5rem">
+        <div><h3>Mod VR</h3><p>Gunakan set kepala seperti Meta Quest (pelayar Meta Quest Browser) dan tekan "Masuk mod VR". Anda akan berdiri di sebelah enjin bersaiz sebenar yang sedang berputar.</p></div>
+        <div><h3>Mod AR</h3><p>Buka laman ini dalam Chrome di telefon Android yang menyokong ARCore, tekan "Lihat dalam AR", gerakkan telefon perlahan-lahan, dan enjin akan muncul di hadapan anda pada skala meja.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="js/data.js"></script>
+<script src="js/sim.js"></script>
+<script src="js/app.js"></script>
+<script src="js/enjin.js"></script>
+<script type="module" src="js/engine3d.js"></script>
+</body>
+</html>

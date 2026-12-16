@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kenderaan Malaysia — Deruman</title>
+  <meta name="description" content="Katalog kenderaan popular di Malaysia dengan spesifikasi enjin, siluet badan dan studio bunyi enjin interaktif.">
+  <meta name="theme-color" content="#1E2329">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="img/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/icon-192.png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow@5/400.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow@5/500.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow-semi-condensed@5/500.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow-semi-condensed@5/600.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow-semi-condensed@5/700.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="kenderaan">
+<main id="main">
+  <header class="page-head">
+    <div class="wrap">
+      <h1>Kenderaan Malaysia</h1>
+      <p class="lead">Kereta nasional, kereta popular, pikap, kenderaan elektrik dan motosikal. Tekan "Dengar enjin" untuk mendengar bunyi yang dijana daripada spesifikasi sebenar setiap enjin.</p>
+    </div>
+  </header>
+
+  <section class="section-tight">
+    <div class="wrap">
+      <div class="tabs" role="tablist" aria-label="Penapis kategori">
+        <button role="tab" aria-selected="true" data-kat="all">Semua</button>
+        <button role="tab" aria-selected="false" data-kat="ICE">Enjin pembakaran</button>
+        <button role="tab" aria-selected="false" data-kat="NEV">Elektrik (NEV)</button>
+        <button role="tab" aria-selected="false" data-kat="Motosikal">Motosikal</button>
+      </div>
+      <div class="filters">
+        <label class="sr-only" for="f-badan">Jenis badan</label>
+        <select class="select" id="f-badan"><option value="">Semua jenis badan</option></select>
+        <label class="sr-only" for="f-cari">Cari model</label>
+        <input class="input" id="f-cari" type="search" placeholder="Cari model, cth Myvi">
+        <span id="f-count" style="color:var(--steel)"></span>
+      </div>
+      <div class="models" id="all-models"></div>
+      <p id="empty" hidden style="color:var(--steel)">Tiada kenderaan sepadan. Kosongkan carian atau pilih kategori lain.</p>
+    </div>
+  </section>
+
+  <section class="section dark" id="banding">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Bandingkan dua enjin</h2>
+        <p>Pilih dua kenderaan, kemudian dengar kedua-duanya bergilir pada rpm yang sama. Perhatikan beza pic dan kekasaran bunyi.</p>
+      </div>
+      <div class="two-col">
+        <div>
+          <div style="display:flex;gap:.8rem;flex-wrap:wrap;margin-bottom:1.5rem">
+            <label class="sr-only" for="cmp-a">Kenderaan A</label><select class="select" id="cmp-a"></select>
+            <label class="sr-only" for="cmp-b">Kenderaan B</label><select class="select" id="cmp-b"></select>
+          </div>
+          <table class="spec" id="cmp-table" style="color:var(--paper)"></table>
+        </div>
+        <div>
+          <div class="control"><label for="cmp-rpm">Paras rpm ujian <span id="cmp-rpm-v">3,000 rpm</span></label><input id="cmp-rpm" type="range" min="1000" max="6000" step="250" value="3000"></div>
+          <div style="display:flex;gap:.8rem;flex-wrap:wrap">
+            <button class="btn btn-primary" id="cmp-play-a">Dengar A</button>
+            <button class="btn btn-primary" id="cmp-play-b">Dengar B</button>
+            <button class="btn btn-ghost" id="cmp-ab">Main bergilir A/B</button>
+            <button class="btn btn-ghost" id="cmp-stop">Henti</button>
+          </div>
+          <p class="studio-note" id="cmp-note" style="margin-top:1.2rem"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="js/data.js"></script>
+<script src="js/silhouettes.js"></script>
+<script src="js/engine-audio.js"></script>
+<script src="js/gauge.js"></script>
+<script src="js/vehicles-ui.js"></script>
+<script src="js/app.js"></script>
+<script src="js/kenderaan.js"></script>
+</body>
+</html>
