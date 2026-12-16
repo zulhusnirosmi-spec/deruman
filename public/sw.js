@@ -1,5 +1,5 @@
 /* Service worker Deruman: simpan halaman untuk kegunaan luar talian */
-const CACHE = "deruman-v7";
+const CACHE = "deruman-v8";
 const CORE = [
   "./", "index.html", "kenderaan.html", "enjin.html", "makmal.html", "nota.html", "kuiz.html",
   "css/style.css", "js/data.js", "js/silhouettes.js", "js/engine-audio.js", "js/gauge.js", "js/sim.js",
@@ -12,7 +12,9 @@ self.addEventListener("activate", e => {
 });
 self.addEventListener("fetch", e => {
   const req = e.request;
-  if (req.method !== "GET" || new URL(req.url).pathname.startsWith("/api/")) return;
+  const u = new URL(req.url);
+  if (req.method !== "GET" || u.pathname.startsWith("/api/")) return;
+  if (u.origin !== self.location.origin && req.destination === "image") return; /* foto Wikimedia: biar pelayar urus terus */
   // Rangkaian dahulu, simpanan jika luar talian (termasuk fon & Three.js dari CDN)
   e.respondWith(
     fetch(req).then(res => {

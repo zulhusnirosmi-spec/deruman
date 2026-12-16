@@ -143,24 +143,24 @@ window.JENIS_BADAN = {
    Imej dimuatkan terus dari Commons; kredit wajib dipaparkan.
    --------------------------------------------------------- */
 window.FOTO = {
-  axia:   { f: "2024 Perodua Axia 1.0 X front.jpg", by: "LuvsMG481", lic: "CC BY-SA 4.0" },
-  myvi:   { f: "Perodua Myvi 1.5 VVT-i AV (III, Facelift) – f 13032025.jpg", by: "M 93", lic: "CC BY-SA 3.0 de" },
-  bezza:  { f: "Perodua Bezza Advance.jpg", by: "PAULTAN.ORG", lic: "CC BY-SA 4.0" },
-  ativa:  { f: "2024 Perodua Ativa AV front.jpg", by: "LuvsMG481", lic: "CC BY-SA 4.0" },
-  alza:   { f: "Perodua Alza 1.5 VVT-i AV (II) – f 13032025.jpg", by: "M 93", lic: "CC BY-SA 3.0 de" },
-  saga:   { f: "Proton Saga 2019 White.jpg", by: "Fyc09913", lic: "CC BY 4.0" },
-  x50:    { f: "Proton X50 1.5 TGDi Flagship – f 13032025.jpg", by: "M 93", lic: "CC BY-SA 3.0 de" },
-  x70:    { f: "2024 Proton X70 Executive front (1).jpg", by: "LuvsMG481", lic: "CC BY-SA 4.0" },
-  s70:    { f: "Proton S70 1.5 T Flagship – f 13032025.jpg", by: "M 93", lic: "CC BY-SA 3.0 de" },
-  emas7:  { f: "Proton e.MAS 7 (ASEAN Unity Drive 2025).jpg", by: "Hdbdp4", lic: "CC BY 4.0" },
-  city:   { f: "Honda City 1.5 i-VTEC V (VIII, Facelift) – f 22032025.jpg", by: "M 93", lic: "CC BY-SA 3.0 de" },
-  vios:   { f: "Toyota Vios 1.5 VVT-i G (IV) – f 13032025.jpg", by: "M 93", lic: "CC BY-SA 3.0 de" },
-  civicr: { f: "Honda Civic Type R (FL5) Washington DC Metro Area, USA.jpg", by: "OWS Photography", lic: "CC BY 4.0" },
-  hilux:  { f: "2016 Toyota HiLux Invincible D-4D 4WD 2.4 Front.jpg", by: "Vauxford", lic: "CC BY-SA 4.0" },
-  dmax:   { f: "Isuzu D-Max (third generation) autoMOBIL Tübingen 2025 DSC 2758.jpg", by: "Alexander Migl", lic: "CC BY-SA 4.0" },
-  atto3:  { f: "BYD Atto 3 1X7A6491.jpg", by: "Alexander Migl", lic: "CC BY-SA 4.0" },
-  y15:    { f: "Yamaha Y15ZR.jpg", by: "Jolt737", lic: "CC BY-SA 4.0" },
-  ex5:    { f: "Honda Ex5.jpg", by: "ウェルワィ", lic: "CC BY-SA 3.0" }
+  axia:   { f: "2024 Perodua Axia 1.0 X front.jpg", h: "3e", by: "LuvsMG481", lic: "CC BY-SA 4.0" },
+  myvi:   { f: "Perodua Myvi 1.5 VVT-i AV (III, Facelift) – f 13032025.jpg", h: "6b", by: "M 93", lic: "CC BY-SA 3.0 de" },
+  bezza:  { f: "Perodua Bezza Advance.jpg", h: "51", by: "PAULTAN.ORG", lic: "CC BY-SA 4.0" },
+  ativa:  { f: "2024 Perodua Ativa AV front.jpg", h: "87", by: "LuvsMG481", lic: "CC BY-SA 4.0" },
+  alza:   { f: "Perodua Alza 1.5 VVT-i AV (II) – f 13032025.jpg", h: "18", by: "M 93", lic: "CC BY-SA 3.0 de" },
+  saga:   { f: "Proton Saga 2019 White.jpg", h: "3a", by: "Fyc09913", lic: "CC BY 4.0" },
+  x50:    { f: "Proton X50 1.5 TGDi Flagship – f 13032025.jpg", h: "19", by: "M 93", lic: "CC BY-SA 3.0 de" },
+  x70:    { f: "2024 Proton X70 Executive front (1).jpg", h: "b7", by: "LuvsMG481", lic: "CC BY-SA 4.0" },
+  s70:    { f: "Proton S70 1.5 T Flagship – f 13032025.jpg", h: "76", by: "M 93", lic: "CC BY-SA 3.0 de" },
+  emas7:  { f: "Proton e.MAS 7 (ASEAN Unity Drive 2025).jpg", h: "d4", by: "Hdbdp4", lic: "CC BY 4.0" },
+  city:   { f: "Honda City 1.5 i-VTEC V (VIII, Facelift) – f 22032025.jpg", h: "e7", by: "M 93", lic: "CC BY-SA 3.0 de" },
+  vios:   { f: "Toyota Vios 1.5 VVT-i G (IV) – f 13032025.jpg", h: "a3", by: "M 93", lic: "CC BY-SA 3.0 de" },
+  civicr: { f: "Honda Civic Type R (FL5) Washington DC Metro Area, USA.jpg", h: "7a", by: "OWS Photography", lic: "CC BY 4.0" },
+  hilux:  { f: "2016 Toyota HiLux Invincible D-4D 4WD 2.4 Front.jpg", h: "1b", by: "Vauxford", lic: "CC BY-SA 4.0" },
+  dmax:   { f: "Isuzu D-Max (third generation) autoMOBIL Tübingen 2025 DSC 2758.jpg", h: "0d", by: "Alexander Migl", lic: "CC BY-SA 4.0" },
+  atto3:  { f: "BYD Atto 3 1X7A6491.jpg", h: "3e", by: "Alexander Migl", lic: "CC BY-SA 4.0" },
+  y15:    { f: "Yamaha Y15ZR.jpg", h: "fb", by: "Jolt737", lic: "CC BY-SA 4.0" },
+  ex5:    { f: "Honda Ex5.jpg", h: "84", by: "ウェルワィ", lic: "CC BY-SA 3.0" }
 };
 window.LESEN_URL = {
   "CC BY-SA 4.0": "https://creativecommons.org/licenses/by-sa/4.0/",
@@ -170,7 +170,9 @@ window.LESEN_URL = {
 };
 window.fotoSrc = function (id, w) {
   const p = window.FOTO[id]; if (!p) return "";
-  return "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(p.f.replace(/ /g, "_")) + "?width=" + (w || 640);
+  /* saiz piawai Wikimedia: 500 atau 960 piksel */
+  const size = (w || 500) > 500 ? 960 : 500, n = p.f.replace(/ /g, "_"), e = encodeURIComponent(n);
+  return `https://upload.wikimedia.org/wikipedia/commons/thumb/${p.h[0]}/${p.h.slice(0, 2)}/${e}/${size}px-${e}`;
 };
 window.fotoPage = function (id) { const p = window.FOTO[id]; return p ? "https://commons.wikimedia.org/wiki/File:" + encodeURIComponent(p.f.replace(/ /g, "_")) : ""; };
 /* <figure> foto + kredit; jika gagal dimuatkan, siluet dipaparkan */
@@ -181,7 +183,7 @@ window.fotoHTML = function (v, opt) {
   if (!p) return `<div class="foto foto-none">${sil}</div>`;
   const credit = `Foto: ${p.by}, ${p.lic}, Wikimedia Commons`;
   return `<figure class="foto${opt.cls ? " " + opt.cls : ""}">
-    <img src="${fotoSrc(v.id, opt.w || 640)}" alt="${v.jenama} ${v.model}" loading="${opt.eager ? "eager" : "lazy"}" decoding="async" referrerpolicy="no-referrer"
+    <img src="${fotoSrc(v.id, opt.w || 640)}" alt="${v.jenama} ${v.model}" loading="${opt.eager ? "eager" : "lazy"}" decoding="async"
       onerror="this.parentNode.classList.add('foto-fail')">
     <div class="foto-sil" aria-hidden="true">${sil}</div>
     <figcaption>${opt.link === false ? credit : `<a href="${fotoPage(v.id)}" target="_blank" rel="noopener">${credit}</a>`}</figcaption>
