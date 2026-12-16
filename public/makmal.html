@@ -21,7 +21,7 @@
   <header class="page-head">
     <div class="wrap">
       <h1>Makmal enjin</h1>
-      <p class="lead">Pilih satu model, tekan pedal, dan lihat bagaimana bahan api, udara, ekzos dan minyak enjin mengalir. Halakan kursor ke mana-mana komponen untuk mengetahui fungsinya.</p>
+      <p class="lead">Pilih satu model. Kereta di kiri menunjukkan kedudukan enjin, tangki dan ekzos, dan keratan enjin di kanan menunjukkan bagaimana bahan api, udara, ekzos, minyak dan penyejuk mengalir. Halakan kursor ke komponen untuk mengetahui fungsinya, kemudian leraikan enjin dan pasang semula.</p>
     </div>
   </header>
 
@@ -37,49 +37,59 @@
         <p class="lab-summary" id="lab-summary"></p>
       </div>
 
-      <div class="lab">
-        <div class="lab-stage" id="lab-stage">
-          <svg id="lab-svg" viewBox="0 0 1000 700" role="group" aria-label="Rajah skematik enjin yang bergerak. Gunakan Tab untuk memilih komponen."></svg>
-          <div class="lab-tip" id="lab-tip" role="tooltip" hidden></div>
-          <div class="lab-flags" id="lab-flags" aria-live="polite"></div>
-          <p class="lab-hint" id="lab-hint">Halakan kursor ke komponen, atau ketik pada skrin sentuh</p>
+      <div class="lab-bar" role="toolbar" aria-label="Kawalan simulasi">
+        <div class="lab-bar-group">
+          <button class="btn btn-primary btn-small" id="lab-power" aria-pressed="true">Matikan enjin</button>
+          <div class="seg" id="lab-mode" role="group" aria-label="Mod kenderaan elektrik" hidden>
+            <button aria-pressed="true" data-lmode="drive">Memandu</button><button aria-pressed="false" data-lmode="regen">Regenerasi</button><button aria-pressed="false" data-lmode="charge">Mengecas</button>
+          </div>
+          <button class="btn btn-ghost btn-small" id="lab-sound" aria-pressed="false">Bunyi: mati</button>
         </div>
+        <div class="lab-bar-group lab-pedal">
+          <label for="lab-thr"><span id="lab-thr-name">Pedal pendikit</span> <b id="lab-thr-v">0%</b></label>
+          <input id="lab-thr" type="range" min="0" max="100" value="0">
+          <button class="rev-btn rev-small" type="button" id="lab-rev"><span class="dot"></span>Tahan: pecut</button>
+        </div>
+        <div class="lab-bar-group">
+          <div class="seg" id="lab-ts" role="group" aria-label="Kelajuan gerakan"><button aria-pressed="false" data-ts="0.02">Sangat perlahan</button><button aria-pressed="true" data-ts="0.05">Perlahan</button><button aria-pressed="false" data-ts="0.12">Sederhana</button></div>
+        </div>
+        <div class="lab-bar-group">
+          <button class="btn btn-yellow btn-small" id="lab-explode" aria-pressed="false">Leraikan enjin</button>
+          <button class="btn btn-ghost btn-small" id="lab-chal">Cabaran pasang semula</button>
+        </div>
+      </div>
 
-        <aside class="lab-side" aria-label="Kawalan dan bacaan">
-          <div class="lab-box">
-            <div class="lab-ctrl-row" id="lab-power-row">
-              <button class="btn btn-primary btn-small" id="lab-power" aria-pressed="true">Matikan enjin</button>
-              <button class="btn btn-ghost btn-small" id="lab-sound" aria-pressed="false">Bunyi: mati</button>
-            </div>
-            <div class="seg" id="lab-mode" role="group" aria-label="Mod kenderaan elektrik" hidden>
-              <button aria-pressed="true" data-lmode="drive">Memandu</button><button aria-pressed="false" data-lmode="regen">Regenerasi</button><button aria-pressed="false" data-lmode="charge">Mengecas</button>
-            </div>
-            <div class="control" style="margin-top:1rem"><label for="lab-thr"><span id="lab-thr-name">Pedal pendikit</span> <span id="lab-thr-v">0%</span></label><input id="lab-thr" type="range" min="0" max="100" value="0"></div>
-            <button class="rev-btn" type="button" id="lab-rev"><span class="dot"></span>Tahan: pecut penuh</button>
-            <div class="control" style="margin-top:1rem"><label>Kelajuan gerakan</label>
-              <div class="seg" id="lab-ts" role="group" aria-label="Kelajuan gerakan"><button aria-pressed="false" data-ts="0.02">Sangat perlahan</button><button aria-pressed="true" data-ts="0.05">Perlahan</button><button aria-pressed="false" data-ts="0.12">Sederhana</button></div>
-            </div>
+      <div class="lab-chal" id="lab-chal-box" hidden aria-live="polite"></div>
+      <div class="lab-scroll">
+        <div class="lab-stage" id="lab-stage">
+          <svg id="lab-svg" viewBox="0 -90 1240 900" role="group" aria-label="Kenderaan dan keratan rentas enjin yang bergerak. Gunakan Tab untuk memilih komponen."></svg>
+          <div class="lab-tip" id="lab-tip" role="tooltip" hidden></div>
+        </div>
+      </div>
+      <div class="lab-flags" id="lab-flags" aria-live="polite"></div>
+      <p class="lab-hint">Halakan kursor ke mana-mana komponen untuk melihat fungsinya. Pada telefon, ketik komponen. Leret ke kiri atau kanan untuk melihat seluruh gambar.</p>
+
+      <div class="lab-panels">
+        <div class="lab-box lab-read" aria-live="off">
+          <div class="lab-rpm"><b id="r-rpm">0</b><span id="r-rpm-u">rpm</span></div>
+          <div class="lab-sub" id="r-sub"></div>
+          <div class="lab-temp" id="r-temp"></div>
+          <div class="lab-bars" id="r-bars"></div>
+        </div>
+        <div class="lab-box">
+          <b class="lab-h">Ikut aliran satu sistem</b>
+          <div class="lab-sys" id="lab-sys" role="group" aria-label="Pilih sistem"></div>
+          <ol class="lab-steps" id="lab-steps"></ol>
+          <div class="lab-layers" role="group" aria-label="Lapisan aliran" id="lab-layers">
+            <label><input type="checkbox" data-layer="fuel" checked><i class="sw fuel"></i>Bahan api</label>
+            <label><input type="checkbox" data-layer="air" checked><i class="sw air"></i>Udara</label>
+            <label><input type="checkbox" data-layer="exh" checked><i class="sw exh"></i>Ekzos</label>
+            <label><input type="checkbox" data-layer="oil" checked><i class="sw oil"></i>Minyak</label>
+            <label><input type="checkbox" data-layer="cool" checked><i class="sw cool"></i>Penyejuk</label>
+            <label><input type="checkbox" data-layer="lbl" checked>Label</label>
           </div>
-
-          <div class="lab-box lab-read" aria-live="off">
-            <div class="lab-rpm"><b id="r-rpm">0</b><span id="r-rpm-u">rpm</span></div>
-            <div class="lab-sub" id="r-sub"></div>
-            <div class="lab-strokes" id="r-strokes"></div>
-            <div class="lab-bars" id="r-bars"></div>
-          </div>
-
-          <div class="lab-box">
-            <div class="lab-layers" role="group" aria-label="Lapisan aliran">
-              <label><input type="checkbox" data-layer="fuel" checked><i class="sw fuel"></i>Bahan api</label>
-              <label><input type="checkbox" data-layer="air" checked><i class="sw air"></i>Udara</label>
-              <label><input type="checkbox" data-layer="exh" checked><i class="sw exh"></i>Ekzos</label>
-              <label><input type="checkbox" data-layer="oil" checked><i class="sw oil"></i>Minyak enjin</label>
-              <label><input type="checkbox" data-layer="lbl" checked>Label</label>
-            </div>
-          </div>
-
-          <div class="lab-box lab-info" id="lab-info"><b>Komponen dipilih</b><p>Ketik atau tekan Enter pada satu komponen untuk menyimpan maklumatnya di sini.</p></div>
-        </aside>
+        </div>
+        <div class="lab-box lab-info" id="lab-info"><b>Komponen dipilih</b><p>Ketik atau tekan Enter pada satu komponen untuk menyimpan maklumatnya di sini.</p></div>
       </div>
     </div>
   </section>
@@ -91,7 +101,7 @@
         <div><h3>Ciri enjin</h3><ul id="lab-diff"></ul></div>
         <div><h3>Cuba sendiri</h3><ol class="lab-tasks" id="lab-tasks"></ol></div>
       </div>
-      <p class="studio-note" style="margin-top:2rem">Rajah ini ialah skema pembelajaran, bukan lukisan kejuruteraan. Saiz, kedudukan dan kelajuan gerakan dipermudahkan, dan gerakan sengaja diperlahankan. Spesifikasi kenderaan ialah angka anggaran daripada pengeluar.</p>
+      <p class="studio-note" style="margin-top:2rem">Keratan rentas ini ialah lukisan pembelajaran, bukan lukisan kejuruteraan. Saiz, kedudukan paip dan kelajuan gerakan dipermudahkan; gerakan sengaja diperlahankan dan enjin panas lebih cepat daripada sebenar. Spesifikasi kenderaan ialah angka anggaran daripada pengeluar.</p>
     </div>
   </section>
 </main>

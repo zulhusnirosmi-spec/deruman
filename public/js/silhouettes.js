@@ -43,6 +43,7 @@
     </svg>`;
   }
 
+  window.SILUET = BADAN;
   window.carSVG = function (badan, cls) {
     if (badan === "motosikal") return motoSVG(cls);
     const b = BADAN[badan] || BADAN.sedan;
