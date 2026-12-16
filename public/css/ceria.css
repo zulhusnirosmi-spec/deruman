@@ -636,3 +636,4 @@ input[type=range] { accent-color: var(--oren); }
 .langit::after { bottom: 32%; }
 .hero-teks { position: relative; }
 @media (max-width: 600px) { .hero-malam .hero-maskot { display: none; } }
+.pentas-3d.tanpa-3d { height: auto; margin: 1.2rem 0 2rem; }

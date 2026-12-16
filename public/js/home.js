@@ -19,7 +19,12 @@
   if (ada3D) {
     try { car3d = Garaj3D.mountHero($("#car3d"), {}); } catch (e) { console.error(e); car3d = null; }
   }
-  if (!car3d) { $("#car3d").hidden = true; $("#hero-car").hidden = false; $("#btn-urai").hidden = true; }
+  if (!car3d) {
+    $("#car3d").hidden = true; $("#hero-car").hidden = false; $("#btn-urai").hidden = true;
+    document.querySelector(".pentas-3d").classList.add("tanpa-3d");
+    const lead = document.querySelector(".hero-teks .lead"); if (lead) lead.textContent = "Kenali kereta, pikap, EV dan motosikal yang biasa dilihat di Malaysia. Pilih kenderaan, kemudian dengar bunyi enjinnya di bawah.";
+    const bub = document.querySelector(".hero-maskot .maskot-bubble p"); if (bub) bub.textContent = "Pilih kenderaan di atas, kemudian tekan Dengar enjin!";
+  }
   const urai = $("#btn-urai");
   urai.addEventListener("click", () => {
     const on = urai.getAttribute("aria-pressed") !== "true";
