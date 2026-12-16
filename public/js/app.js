@@ -8,7 +8,7 @@
 
   /* ---------------- Gamifikasi: stor setempat ---------------- */
   const KEY = "deruman.v1";
-  const def = { xp: 0, badges: [], visited: [], chats: 0, best: {}, name: "", sounds: [] };
+  const def = { xp: 0, badges: [], visited: [], chats: 0, best: {}, name: "", sounds: [], mudah: true };
   let S;
   try { S = Object.assign({}, def, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) { S = Object.assign({}, def); }
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
@@ -72,12 +72,17 @@
     h.innerHTML = `<div class="wrap">
       <a class="brand" href="index.html" aria-label="Deruman, laman utama">${logo}<span>Deruman<small>Pembelajaran automotif</small></span></a>
       <nav class="nav" id="nav" aria-label="Utama">${NAV.map(([id, href, t]) => `<a href="${href}"${id === PAGE ? ' aria-current="page"' : ""}>${t}</a>`).join("")}</nav>
+      <button class="mode-chip" type="button" id="mode-btn" aria-pressed="true" title="Mod mudah: tulisan lebih besar dan penerangan ringkas untuk pelajar sekolah">Mod mudah</button>
       <a class="xp-chip" href="kuiz.html" title="Mata pengalaman anda"><span id="xp-val">0 XP</span></a>
       <button class="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Buka menu"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
     </div>`;
     document.body.prepend(h);
     const skip = document.createElement("a"); skip.className = "skip"; skip.href = "#main"; skip.textContent = "Langkau ke kandungan";
     document.body.prepend(skip);
+    const mb = $("#mode-btn", h);
+    const applyMode = () => { document.documentElement.classList.toggle("mudah", !!S.mudah); mb.setAttribute("aria-pressed", !!S.mudah); mb.innerHTML = S.mudah ? "Mod mudah <span aria-hidden=\"true\">\u2713</span>" : "Mod mudah"; };
+    applyMode();
+    mb.addEventListener("click", () => { S.mudah = !S.mudah; save(); applyMode(); document.dispatchEvent(new CustomEvent("deruman:mode", { detail: S.mudah })); toast(S.mudah ? "<b>Mod mudah dihidupkan</b><br><small>Tulisan lebih besar dan penerangan ringkas</small>" : "<b>Mod mudah dimatikan</b><br><small>Penerangan penuh untuk pelajar lanjutan</small>"); });
     const btn = $(".menu-btn", h), nav = $("#nav", h);
     btn.addEventListener("click", () => { const o = nav.classList.toggle("open"); btn.setAttribute("aria-expanded", o); });
     if (PAGE === "home") {

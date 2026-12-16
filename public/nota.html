@@ -39,6 +39,7 @@
           <li><a href="#t6">6. Sistem transmisi</a></li>
           <li><a href="#t7">7. Kenderaan elektrik dan hibrid</a></li>
           <li><a href="#t8">8. Penyelenggaraan dan keselamatan bengkel</a></li>
+          <li><a href="#glosari">Glosari istilah</a></li>
           <li><a href="#lesen">Lesen dan perkongsian</a></li>
         </ol>
       </nav>
@@ -190,6 +191,19 @@
           </ul>
         </section>
 
+        <section id="glosari">
+          <h2>Glosari istilah automotif</h2>
+          <p>Istilah dalam bahasa Melayu, padanan bahasa Inggeris dan maksud ringkas. Taip untuk mencari, contohnya "omboh" atau "piston".</p>
+          <div class="glos-tools no-print">
+            <label class="sr-only" for="glos-q">Cari istilah</label>
+            <input class="input" id="glos-q" type="search" placeholder="Cari istilah, cth aci engkol atau crankshaft">
+            <label class="sr-only" for="glos-k">Kategori</label>
+            <select class="select" id="glos-k"><option value="">Semua kategori</option></select>
+          </div>
+          <table class="glos"><thead><tr><th>Bahasa Melayu</th><th>English</th><th>Maksud ringkas</th><th>Kategori</th></tr></thead><tbody id="glos-body"></tbody></table>
+          <p id="glos-empty" hidden>Tiada istilah sepadan. Cuba perkataan lain.</p>
+        </section>
+
         <section id="lesen">
           <h2>Lesen dan perkongsian</h2>
           <p>Nota ini ialah Sumber Pendidikan Terbuka di bawah lesen <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ms" rel="license">CC BY-SA 4.0</a>. Anda boleh:</p>
@@ -211,7 +225,21 @@
   </section>
 </main>
 <script src="js/data.js"></script>
+<script src="js/glosari.js"></script>
 <script src="js/app.js"></script>
+<script>
+  (function () {
+    var rows = Object.keys(GLOSARI).map(function (k) { return GLOSARI[k]; }).sort(function (a, b) { return a.ms.localeCompare(b.ms, "ms"); });
+    var body = document.getElementById("glos-body"), q = document.getElementById("glos-q"), ks = document.getElementById("glos-k");
+    var kats = []; rows.forEach(function (r) { if (kats.indexOf(r.kat) < 0) kats.push(r.kat); });
+    ks.innerHTML += kats.map(function (k) { return '<option>' + k + '</option>'; }).join("");
+    body.innerHTML = rows.map(function (r) { return '<tr data-t="' + (r.ms + " " + r.en + " " + r.s).toLowerCase().replace(/"/g, "") + '" data-k="' + r.kat + '"><td>' + r.ms + '</td><td lang="en">' + r.en + '</td><td>' + r.s + '</td><td>' + r.kat + '</td></tr>'; }).join("");
+    function f() { var t = q.value.trim().toLowerCase(), k = ks.value, n = 0;
+      body.querySelectorAll("tr").forEach(function (tr) { var ok = (!t || tr.dataset.t.indexOf(t) >= 0) && (!k || tr.dataset.k === k); tr.classList.toggle("hide", !ok); if (ok) n++; });
+      document.getElementById("glos-empty").hidden = n > 0; }
+    q.addEventListener("input", f); ks.addEventListener("change", f);
+  })();
+</script>
 <script>
   /* Serlahkan topik semasa dalam senarai kandungan */
   (function () {

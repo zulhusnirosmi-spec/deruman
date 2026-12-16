@@ -816,7 +816,9 @@
       const live = this.liveText(this.tipId);
       const xg = this.hover && this.hover.closest(".xg");
       const hint = this.chal ? `<em>${xg && xg.dataset.x === this.chal.queue[0] ? "Klik untuk memasang komponen ini" : "Klik komponen yang perlu dipasang seterusnya"}</em>` : "";
-      this.tip.innerHTML = `<b>${I.n}</b><span>${I.t}</span>${live ? `<em>${live}</em>` : ""}${hint}`;
+      const G = window.GLOSARI && GLOSARI[this.tipId], easy = document.documentElement.classList.contains("mudah");
+      if (easy && G) this.tip.innerHTML = `<b>${G.ms}</b><i lang="en">${G.en}</i><span>${G.s}</span>${live ? `<em>${live}</em>` : ""}${hint || "<small>Klik untuk penerangan penuh</small>"}`;
+      else this.tip.innerHTML = `<b>${I.n}</b>${G ? `<i lang="en">${G.en}</i>` : ""}<span>${I.t}</span>${live ? `<em>${live}</em>` : ""}${hint}`;
     }
     select(id) {
       this.sel = id; const I = this.R.info[id]; if (!I) return;

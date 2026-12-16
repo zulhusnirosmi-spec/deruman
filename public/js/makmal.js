@@ -19,7 +19,11 @@
   const lab = new L.Lab({
     svg: $("#lab-svg"), tip: $("#lab-tip"),
     onLoad, onFrame,
-    onSelect: (id, I, live) => { $("#lab-info").innerHTML = `<b>${I.n}</b><p>${I.t}</p><em id="lab-info-live">${live || ""}</em>`; },
+    onSelect: (id, I, live) => {
+      const G = window.GLOSARI && GLOSARI[id];
+      $("#lab-info").innerHTML = `<b>${I.n}</b>${G ? `<i lang="en">${G.en}</i><p class="simple">${G.s}</p>` : ""}<p>${I.t}</p><em id="lab-info-live">${live || ""}</em>`;
+      if (tour.on) tourSeen(id);
+    },
     onSelectLive: t => { const e = $("#lab-info-live"); if (e) e.textContent = t || ""; },
     onSeen: n => { if (n >= 8 && window.Deruman) Deruman.award("jurutera"); },
     onSoundChange: on => { const b = $("#lab-sound"); b.setAttribute("aria-pressed", on); b.textContent = "Bunyi: " + (on ? "hidup" : "mati"); },
@@ -61,6 +65,7 @@
   });
   cBtn.addEventListener("click", () => {
     if (lab.chal) { lab.endChallenge(); chalBox.hidden = true; cBtn.textContent = "Cabaran pasang semula"; setExplodeBtn(false); return; }
+    if (tour.on) tourEnd();
     lab.setFocus(null); sysBtns(null);
     lab.startChallenge(); setExplodeBtn(true); cBtn.textContent = "Hentikan cabaran";
   });
@@ -77,6 +82,57 @@
     const fb = s.miss ? `<span class="bad">Belum lagi: ${s.miss} dipasang kemudian.</span>` : s.ok ? `<span class="good">Betul: ${s.ok} dipasang.</span>` : "";
     chalBox.innerHTML = `<b>Pasang: ${s.name}</b><small>Langkah ${s.done + 1} daripada ${s.total}. Klik komponen itu pada gambar.</small>${fb}`;
   }
+
+
+  /* ----- lawatan berpandu ----- */
+  const tour = { on: false, i: 0 };
+  const tourBox = $("#lab-tour"), tourBtn = $("#lab-tour-btn");
+  function tourSteps() {
+    const c = lab.cfg, v = lab.v;
+    if (c.ev) return [
+      { t: "Kenali kereta elektrik", d: `Di kiri ialah ${v.jenama} ${v.model}. Bateri besar terletak di bawah lantai, motor di hadapan. Kereta ini tiada tangki minyak dan tiada ekzos.`, part: "bateri", sys: null },
+      { t: "Tenaga keluar dari bateri", d: "Tekan dan tahan butang merah \u201cTahan: pecut\u201d. Lihat arus kuning (DC) keluar dari bateri menuju ke penyongsang.", part: "kabel", sys: "tenaga" },
+      { t: "Penyongsang menukar elektrik", d: "Penyongsang menukar DC kepada tiga fasa AC (merah, hijau, biru). Arus ini masuk ke motor.", part: "inverter", sys: "tenaga" },
+      { t: "Motor berputar", d: "Gegelung pemegun menyala bergilir dan menarik magnet pada pemutar. Itulah sebab motor berputar.", part: "rotor", sys: "tenaga" },
+      { t: "Mengecas semula", d: "Tekan \u201cRegenerasi\u201d di atas. Ketika memperlahan, motor menjadi penjana dan arus mengalir balik ke bateri.", part: "bateri", sys: null },
+      { t: "Cuba pasang sendiri", d: "Tekan \u201cCabaran pasang semula\u201d dan susun semula komponen kereta elektrik mengikut turutan.", part: null, sys: null }
+    ];
+    return [
+      { t: "Kenali kenderaan", d: `Di kiri ialah ${v.jenama} ${v.model}. Enjin berada ${c.moto ? "di tengah motosikal" : "di hadapan"}, tangki di ${c.moto ? "bawah tempat duduk" : "bawah tempat duduk belakang"}, dan paip ekzos menuju ke belakang. Gambar besar di kanan ialah enjin yang dipotong dua.`, part: "carEnjin", sys: null },
+      { t: "Bahan api datang dari tangki", d: "Ikut garisan kuning. Pam dalam tangki menolak bahan api melalui paip dan penapis ke penyuntik.", part: "penyuntik", sys: "fuel" },
+      { t: "Udara masuk ke enjin", d: "Ikut garisan biru. Udara ditapis, kemudian masuk melalui injap masuk apabila injap itu terbuka." + (c.turbo ? " Turbo memaksa lebih banyak udara masuk." : ""), part: "injapMasuk", sys: "air" },
+      { t: "Empat lejang", d: c.diesel ? "Omboh turun (sedutan), naik (mampatan), diesel disembur dan terbakar sendiri lalu menolak omboh turun (kuasa), kemudian naik semula menolak asap keluar (ekzos). Lihat jalur silinder di kiri." : "Omboh turun (sedutan), naik (mampatan), palam pencucuh memercik dan letupan menolak omboh turun (kuasa), kemudian naik menolak asap keluar (ekzos). Lihat jalur silinder di kiri.", part: "omboh", sys: null },
+      { t: "Asap keluar", d: "Ikut garisan jingga. Gas panas keluar melalui injap ekzos, dibersihkan oleh pemangkin, dan keluar di belakang kenderaan.", part: "injapEkzos", sys: "exh" },
+      { t: "Minyak melincirkan", d: "Ikut garisan coklat. Pam minyak menghantar minyak dari sump ke aci engkol dan aci sesondol supaya logam tidak bergeser.", part: "pamMinyak", sys: "oil" },
+      c.cool === "udara" ? { t: "Penyejukan udara", d: "Enjin ini tiada radiator. Sirip pada silinder membuang haba ke angin semasa motosikal bergerak.", part: "jaket", sys: "cool" }
+        : { t: "Enjin disejukkan", d: "Ikut garisan hijau kebiruan. Bila enjin panas (sekitar 82 °C), termostat terbuka dan cecair penyejuk mengalir ke radiator.", part: "termostat", sys: "cool" },
+      { t: "Cuba leraikan dan pasang", d: "Tekan \u201cCabaran pasang semula\u201d. Klik komponen mengikut turutan, bermula dengan aci engkol. Selamat mencuba!", part: null, sys: null }
+    ];
+  }
+  function tourShow() {
+    const S = tourSteps(), st = S[tour.i];
+    tourBox.hidden = false;
+    tourBox.innerHTML = `<div class="tour-head"><span>Langkah ${tour.i + 1} daripada ${S.length}</span><button type="button" class="tour-x" aria-label="Tutup lawatan">\u00d7</button></div>
+      <b>${st.t}</b><p>${st.d}</p>
+      <div class="tour-nav"><button type="button" class="btn btn-ghost btn-small" data-t="-1" ${tour.i ? "" : "disabled"}>Sebelumnya</button>
+      <button type="button" class="btn btn-yellow btn-small" data-t="1">${tour.i === S.length - 1 ? "Selesai" : "Seterusnya"}</button></div>
+      <div class="tour-dots">${S.map((_, k) => `<i class="${k === tour.i ? "on" : k < tour.i ? "done" : ""}"></i>`).join("")}</div>`;
+    const S2 = lab.setFocus(st.sys);
+    sysBtns(st.sys);
+    $("#lab-steps").innerHTML = S2 ? S2.steps.map(x => `<li>${x}</li>`).join("") : "";
+    lab.svg.querySelectorAll(".part.tour").forEach(x => x.classList.remove("tour"));
+    if (st.part) { lab.svg.querySelectorAll(`.part[data-id="${st.part}"]`).forEach(x => x.classList.add("tour")); lab.select(st.part); }
+    tourBox.querySelector(".tour-x").onclick = tourEnd;
+    tourBox.querySelectorAll("[data-t]").forEach(b => b.onclick = () => {
+      const n = tour.i + +b.dataset.t;
+      if (n >= S.length) { tourEnd(); if (window.Deruman) { Deruman.addXP(15); Deruman.toast("<b>Lawatan selesai</b><br><small>+15 XP</small>"); } return; }
+      tour.i = Math.max(0, n); tourShow();
+    });
+  }
+  function tourSeen() {}
+  function tourStart() { if (lab.chal) { lab.endChallenge(); chalBox.hidden = true; cBtn.textContent = "Cabaran pasang semula"; } if (lab.exploded()) { lab.explode(false); setExplodeBtn(false); } tour.on = true; tour.i = 0; tourBtn.setAttribute("aria-pressed", "true"); tourShow(); }
+  function tourEnd() { tour.on = false; tourBox.hidden = true; tourBtn.setAttribute("aria-pressed", "false"); lab.setFocus(null); sysBtns(null); $("#lab-steps").innerHTML = ""; lab.svg.querySelectorAll(".part.tour").forEach(x => x.classList.remove("tour")); }
+  tourBtn.addEventListener("click", () => tour.on ? tourEnd() : tourStart());
 
   /* ----- fokus sistem ----- */
   function sysBtns(active) { $$("#lab-sys button").forEach(b => b.setAttribute("aria-pressed", b.dataset.sys === (active || ""))); }
@@ -98,6 +154,7 @@
     chalBox.hidden = true; cBtn.textContent = "Cabaran pasang semula";
     lab.load(v);
     setExplodeBtn(false);
+    if (tour.on) { tour.i = 0; tourShow(); }
     if (push) { const u = new URL(location.href); u.searchParams.set("m", v.id); history.replaceState(null, "", u); }
   }
   sel.addEventListener("change", () => pickModel(sel.value, true));
@@ -189,4 +246,5 @@
   const q = new URLSearchParams(location.search).get("m");
   if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) { $$("#lab-ts button").forEach(b => b.setAttribute("aria-pressed", b.dataset.ts === "0.02")); lab.setTimeScale(0.02); }
   pickModel(q || "myvi", false);
+  try { if (!localStorage.getItem("deruman.tour")) { localStorage.setItem("deruman.tour", "1"); if (document.documentElement.classList.contains("mudah")) setTimeout(tourStart, 700); } } catch (e) {}
 })();

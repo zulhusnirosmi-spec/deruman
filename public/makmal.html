@@ -54,12 +54,14 @@
           <div class="seg" id="lab-ts" role="group" aria-label="Kelajuan gerakan"><button aria-pressed="false" data-ts="0.02">Sangat perlahan</button><button aria-pressed="true" data-ts="0.05">Perlahan</button><button aria-pressed="false" data-ts="0.12">Sederhana</button></div>
         </div>
         <div class="lab-bar-group">
+          <button class="btn btn-primary btn-small" id="lab-tour-btn" aria-pressed="false">Lawatan berpandu</button>
           <button class="btn btn-yellow btn-small" id="lab-explode" aria-pressed="false">Leraikan enjin</button>
           <button class="btn btn-ghost btn-small" id="lab-chal">Cabaran pasang semula</button>
         </div>
       </div>
 
       <div class="lab-chal" id="lab-chal-box" hidden aria-live="polite"></div>
+      <div class="lab-tour" id="lab-tour" hidden aria-live="polite" role="dialog" aria-label="Lawatan berpandu"></div>
       <div class="lab-scroll">
         <div class="lab-stage" id="lab-stage">
           <svg id="lab-svg" viewBox="0 -90 1240 900" role="group" aria-label="Kenderaan dan keratan rentas enjin yang bergerak. Gunakan Tab untuk memilih komponen."></svg>
@@ -108,6 +110,7 @@
 <script src="js/data.js"></script>
 <script src="js/silhouettes.js"></script>
 <script src="js/engine-audio.js"></script>
+<script src="js/glosari.js"></script>
 <script src="js/app.js"></script>
 <script src="js/engine-lab.js"></script>
 <script src="js/makmal.js"></script>
