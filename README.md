@@ -67,3 +67,10 @@ Bunyi enjin dijana secara digital (Web Audio API) berdasarkan bilangan silinder 
 
 ## Makmal enjin
 `public/makmal.html` + `js/engine-lab.js`: simulasi skematik setiap model (3/4 silinder, turbo, diesel, motosikal, EV) dengan aliran bahan api, udara, ekzos dan minyak, serta tooltip komponen. Pautan terus: `makmal.html?m=myvi`.
+
+## Garaj 3D (halaman utama)
+
+- `public/js/garaj3d.js`: kereta 3D yang terurai menjadi zarah di bawah kursor (hero) dan rak kenderaan yang berpusing ikut kursor.
+- Teknik diadaptasi daripada [MengTo/Skills](https://github.com/MengTo/Skills) (`hover-particle-dissolve`, `3d-feature-objects`), lesen MIT.
+- Three.js r149 disimpan di `public/js/vendor/three.min.js` (lesen MIT, lihat `THREE-LICENSE.txt`).
+- Model kenderaan dibina daripada siluet sisi setiap jenis badan dalam `silhouettes.js`. Jika peranti tiada WebGL, foto kenderaan dipaparkan.
