@@ -403,3 +403,6 @@ input[type=range] { accent-color: var(--oren); }
   .xp-chip, .mode-chip { font-size: .88rem; padding-inline: .55rem; }
 }
 @media (min-width: 901px) and (max-width: 1180px) { .xp-chip { display: none; } }
+/* butang "Hidupkan enjin" dalam studio gelap di hero */
+.hero .studio .btn-ghost { color: #fff !important; background: transparent; }
+.hero .studio .btn-ghost:hover, .hero .studio [data-power][aria-pressed="true"] { color: var(--ink) !important; background: var(--yellow); }
