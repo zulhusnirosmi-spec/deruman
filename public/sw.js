@@ -1,5 +1,5 @@
 /* Service worker Deruman: simpan halaman untuk kegunaan luar talian */
-const CACHE = "deruman-v1";
+const CACHE = "deruman-v2";
 const CORE = [
   "./", "index.html", "kenderaan.html", "enjin.html", "nota.html", "kuiz.html",
   "css/style.css", "js/data.js", "js/silhouettes.js", "js/engine-audio.js", "js/gauge.js", "js/sim.js",

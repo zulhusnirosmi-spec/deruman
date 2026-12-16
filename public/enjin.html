@@ -99,5 +99,14 @@
 <script src="js/app.js"></script>
 <script src="js/enjin.js"></script>
 <script type="module" src="js/engine3d.js"></script>
+<script>
+  /* Jika modul 3D gagal dimuatkan (cth rangkaian menyekat CDN Three.js) */
+  setTimeout(function () {
+    if (!document.querySelector("#viewer canvas")) {
+      var s = document.getElementById("xr-status");
+      if (s && /Menyemak|Memuatkan/.test(s.textContent)) s.textContent = "Model 3D gagal dimuatkan. Semak sambungan internet anda (Three.js dimuat dari cdn.jsdelivr.net), kemudian muat semula halaman.";
+    }
+  }, 8000);
+</script>
 </body>
 </html>

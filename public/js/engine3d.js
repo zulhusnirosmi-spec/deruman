@@ -18,7 +18,15 @@ const PARTS = {
 };
 
 const W = () => host.clientWidth, H = () => host.clientHeight;
-const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+status.textContent = "Memuatkan model 3D…";
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+} catch (e) {
+  status.textContent = "Model 3D tidak dapat dipaparkan: pelayar atau peranti ini tidak menyokong WebGL. Cuba Chrome, Edge atau Safari terkini, dan pastikan pecutan perkakasan (hardware acceleration) dihidupkan.";
+  document.getElementById("xr-vr").disabled = document.getElementById("xr-ar").disabled = true;
+  throw e;
+}
 renderer.setPixelRatio(Math.min(2, window.devicePixelRatio));
 renderer.setSize(W(), H());
 renderer.outputColorSpace = THREE.SRGBColorSpace;
