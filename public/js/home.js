@@ -3,37 +3,64 @@
   const PICK = ["axia", "myvi", "x50", "hilux", "y15", "atto3"];
   let sel = KENDERAAN.find(v => v.id === "myvi");
 
-  /* Studio dalam hero */
+  const BADAN_NAMA = window.JENIS_BADAN || {};
+  const namaPendek = v => v.model.replace(" 1.5", "").replace(" 2.8", "");
+  const ada3D = window.Garaj3D && Garaj3D.ok();
+
+  /* Studio bunyi */
   $("#hero-studio").innerHTML = VehiclesUI.studioHTML(false);
-  const hero = $("#hero");
+  let car3d = null;
   const studio = VehiclesUI.mountStudio($("#hero-studio"), () => sel, {
-    onHold: on => hero.classList.toggle("revving", on)
+    onHold: on => { $("#studio").classList.toggle("revving", on); if (car3d) car3d.rev(on); }
   });
   const kind = $("#hero-studio [data-kind]");
+
+  /* Kereta 3D dalam hero (foto sebagai sandaran jika WebGL tiada) */
+  if (ada3D) {
+    try { car3d = Garaj3D.mountHero($("#car3d"), {}); } catch (e) { console.error(e); car3d = null; }
+  }
+  if (!car3d) { $("#car3d").hidden = true; $("#hero-car").hidden = false; $("#btn-urai").hidden = true; }
+  const urai = $("#btn-urai");
+  urai.addEventListener("click", () => {
+    const on = urai.getAttribute("aria-pressed") !== "true";
+    urai.setAttribute("aria-pressed", on); urai.textContent = on ? "Cantumkan semula" : "Uraikan kereta";
+    if (car3d) car3d.preview(on);
+  });
+
+  const chips = PICK.map(id => { const v = KENDERAAN.find(x => x.id === id); return `<button class="chip" data-id="${id}" aria-pressed="false">${namaPendek(v)}</button>`; }).join("");
+  ["#hero-picker", "#studio-picker"].forEach(s => {
+    $(s).innerHTML = chips;
+    $(s).addEventListener("click", e => { const b = e.target.closest(".chip"); if (b) choose(KENDERAAN.find(v => v.id === b.dataset.id)); });
+  });
   function choose(v) {
     sel = v;
-    $("#hero-car").innerHTML = fotoHTML(v, { w: 960, eager: true, cls: "hero-photo" });
+    if (car3d) car3d.set(v); else $("#hero-car").innerHTML = fotoHTML(v, { w: 960, eager: true, cls: "hero-photo" });
+    $("#car-name").innerHTML = `<b>${v.jenama} ${v.model}</b> · ${BADAN_NAMA[v.badan] || v.badan}`;
     kind.textContent = VehiclesUI.KIND[v.bunyi.jenis];
-    document.querySelectorAll("#hero-picker .chip").forEach(c => c.setAttribute("aria-pressed", c.dataset.id === v.id));
+    document.querySelectorAll("#hero-picker .chip, #studio-picker .chip").forEach(c => c.setAttribute("aria-pressed", c.dataset.id === v.id));
+    if (urai.getAttribute("aria-pressed") === "true") urai.click();
     studio.change();
   }
-  $("#hero-picker").innerHTML = PICK.map(id => { const v = KENDERAAN.find(x => x.id === id); return `<button class="chip" data-id="${id}" aria-pressed="false">${v.model.replace(" 1.5", "").replace(" 2.8", "")}</button>`; }).join("");
-  $("#hero-picker").addEventListener("click", e => { const b = e.target.closest(".chip"); if (b) choose(KENDERAAN.find(v => v.id === b.dataset.id)); });
   choose(sel);
 
-  /* Kad model dengan tab */
-  const grid = $("#home-models");
-  function render(kat) {
-    const list = KENDERAAN.filter(v => kat === "all" || v.kategori === kat);
-    const pick = kat === "all" ? ["myvi", "saga", "x50", "hilux", "emas7", "y15"].map(id => list.find(v => v.id === id)) : list.slice(0, 6);
-    grid.innerHTML = pick.map(VehiclesUI.cardHTML).join("");
-  }
+  /* Garaj 3D: rak kenderaan berpusing */
+  const grid = $("#garaj-grid");
+  const RAK = ["axia", "saga", "x50", "alza", "hilux", "y15"];
+  grid.innerHTML = RAK.map(id => {
+    const v = KENDERAAN.find(x => x.id === id);
+    const spec = v.cc ? `${v.cc.toLocaleString("ms-MY")} cc · ${v.kuasa} PS` : `Elektrik · ${v.kuasa} PS`;
+    return `<article class="g-card" data-id="${id}" style="--cat:#${Garaj3D ? Garaj3D.warna(id).toString(16).padStart(6, "0") : "2CD5F2"}">
+      <div class="g-head"><span class="g-badan">${BADAN_NAMA[v.badan] || v.badan}</span><h3>${namaPendek(v)}</h3><p>${v.jenama} · ${spec}</p></div>
+      <div class="g-model">${ada3D ? `<canvas aria-label="Model 3D ${v.jenama} ${v.model}"></canvas>` : fotoHTML(v, { link: false })}</div>
+      <div class="g-kaki">
+        <button class="play-mini" aria-pressed="false" data-play="${id}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4z" fill="currentColor"/></svg><span>Dengar enjin</span></button>
+        ${ada3D ? `<button class="pil" type="button" data-turn>Pusing</button>` : ""}
+        <a class="pil" href="makmal.html?m=${id}">Simulasi</a>
+      </div>
+    </article>`;
+  }).join("");
   VehiclesUI.bindCards(grid);
-  document.querySelectorAll(".tabs [role=tab]").forEach(t => t.addEventListener("click", () => {
-    document.querySelectorAll(".tabs [role=tab]").forEach(x => x.setAttribute("aria-selected", x === t));
-    VehiclesUI.stopCurrent(); render(t.dataset.kat);
-  }));
-  render("all");
+  if (ada3D) { try { Garaj3D.mountShelf([...grid.querySelectorAll(".g-card")], id => KENDERAAN.find(v => v.id === id)); } catch (e) { console.error(e); } }
 
   /* Simulasi ringkas */
   new FourStroke($("#home-sim"), { compact: true, speed: 160 });

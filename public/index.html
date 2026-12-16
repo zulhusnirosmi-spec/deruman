@@ -18,31 +18,49 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/baloo-2@5/800.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/orbitron@5/800.css">
   <link rel="stylesheet" href="css/style.css?v=12">
-  <link rel="stylesheet" href="css/ceria.css?v=12">
+  <link rel="stylesheet" href="css/ceria.css?v=14">
 </head>
 <body data-page="home">
 <main id="main">
 
-  <!-- Hero: studio bunyi -->
-  <section class="hero" id="hero">
+  <!-- Hero: garaj malam dengan kereta 3D -->
+  <section class="hero hero-malam" id="hero">
+    <div class="langit" aria-hidden="true"><i class="bintang"></i><i class="cahaya c1"></i><i class="cahaya c2"></i><i class="cahaya c3"></i><i class="lantai"></i></div>
     <div class="wrap hero-grid">
-      <div>
-        <h1>Dengar beza setiap enjin.</h1>
-        <p class="lead on-dark">Pilih kenderaan, tekan dan tahan butang merah, dan perhatikan jarum takometer. Dari Axia 3 silinder hingga Hilux turbodiesel, setiap enjin ada bunyinya sendiri, dan setiap bunyi ada sebabnya.</p>
+      <div class="hero-teks">
+        <h1>Kenali kereta di jalan raya kita.</h1>
+        <p class="lead on-dark">Halakan kursor ke kereta: badannya terurai menjadi zarah dan bercantum semula. Pilih kenderaan lain, kemudian dengar bunyi enjinnya di bawah.</p>
         <div style="display:flex;gap:.8rem;flex-wrap:wrap">
           <a class="btn btn-primary" href="#mula">Mula belajar</a>
-          <a class="btn btn-ghost" style="color:#F3F5F7" href="makmal.html">Buka makmal enjin</a>
+          <a class="btn btn-ghost" href="#studio">Dengar enjin</a>
         </div>
-        <div class="hero-car" id="hero-car" aria-hidden="true"></div>
-        <div class="hero-maskot" data-maskot="Pilih satu kenderaan, kemudian tekan dan tahan butang merah. Dengar enjin berbunyi!"></div>
+        <div class="hero-maskot" data-maskot="Sentuh kereta itu. Ia akan pecah jadi zarah, kemudian bercantum semula!"></div>
       </div>
-      <div>
-        <div class="studio-picker" id="hero-picker" role="group" aria-label="Pilih kenderaan untuk didengar"></div>
-        <div id="hero-studio"></div>
+      <div class="pentas">
+        <div class="studio-picker" id="hero-picker" role="group" aria-label="Pilih kenderaan"></div>
+        <div class="pentas-3d">
+          <canvas id="car3d" role="img" aria-label="Model 3D kenderaan yang terurai menjadi zarah apabila disentuh"></canvas>
+          <div class="hero-car" id="hero-car" hidden></div>
+        </div>
+        <div class="pentas-bar">
+          <span class="pentas-nama" id="car-name"></span>
+          <button type="button" class="pil" id="btn-urai" aria-pressed="false">Uraikan kereta</button>
+        </div>
       </div>
     </div>
   </section>
 
+  <!-- Studio bunyi -->
+  <section class="studio-sec" id="studio">
+    <div class="wrap studio-grid">
+      <div>
+        <h2>Dengar beza setiap enjin</h2>
+        <p class="lead on-dark">Tekan dan tahan butang merah, kemudian perhatikan jarum takometer. Axia 3 silinder, Hilux turbodiesel dan Atto 3 elektrik semuanya berbunyi berbeza, dan setiap bunyi ada sebabnya.</p>
+        <div class="studio-picker" id="studio-picker" role="group" aria-label="Pilih kenderaan untuk didengar"></div>
+      </div>
+      <div id="hero-studio"></div>
+    </div>
+  </section>
 
   <!-- Laluan belajar -->
   <section class="section-tight paper" id="mula">
@@ -62,26 +80,21 @@
     </div>
   </section>
 
-  <!-- Model -->
-  <section class="section" id="model">
+  <!-- Garaj 3D -->
+  <section class="section garaj" id="model">
+    <div class="garaj-latar" aria-hidden="true"></div>
     <div class="wrap">
       <div class="section-head">
-        <h2>Kenderaan di jalan raya Malaysia</h2>
-        <p>Spesifikasi ringkas, siluet badan dan bunyi enjin bagi kereta nasional, kereta popular, pikap, EV dan motosikal.</p>
+        <h2>Garaj 3D: enam bentuk badan kenderaan</h2>
+        <p>Halakan kursor pada kad dan gerakkan ke kiri atau kanan untuk memusingkan kenderaan. Pada telefon, tekan Pusing.</p>
       </div>
-      <div class="tabs" role="tablist" aria-label="Penapis kategori">
-        <button role="tab" aria-selected="true" data-kat="all">Semua</button>
-        <button role="tab" aria-selected="false" data-kat="ICE">Enjin pembakaran</button>
-        <button role="tab" aria-selected="false" data-kat="NEV">Elektrik (NEV)</button>
-        <button role="tab" aria-selected="false" data-kat="Motosikal">Motosikal</button>
-      </div>
-      <div class="models" id="home-models"></div>
-      <p style="margin-top:3rem"><a class="btn btn-ghost" href="kenderaan.html">Lihat semua kenderaan dan bandingkan</a></p>
+      <div class="garaj-grid" id="garaj-grid"></div>
+      <p style="margin-top:2.5rem"><a class="btn btn-ghost" href="kenderaan.html">Lihat semua 18 kenderaan dan bandingkan</a></p>
     </div>
   </section>
 
   <!-- Jenis enjin -->
-  <section class="section dark">
+  <section class="section paper">
     <div class="wrap">
       <div class="section-head">
         <h2>Enam cara menggerakkan kenderaan</h2>
@@ -157,7 +170,9 @@
 <script src="js/sim.js"></script>
 <script src="js/vehicles-ui.js"></script>
 <script src="js/app.js?v=12"></script>
-<script src="js/home.js"></script>
+<script src="js/vendor/three.min.js"></script>
+<script src="js/garaj3d.js?v=14"></script>
+<script src="js/home.js?v=14"></script>
 <script>
   (function () {
     var S = (window.Deruman && Deruman.S) || { visited: [] }, done = 0;

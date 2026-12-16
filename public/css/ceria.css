@@ -513,3 +513,126 @@ input[type=range] { accent-color: var(--oren); }
 @media (max-width: 440px) { .brand-txt { font-size: .95rem; letter-spacing: .04em; } .hdr-siber .brand { gap: .55rem; } }
 @media (max-width: 440px) { .hdr-siber .brand-txt small { display: none; } }
 @media (min-width: 1601px) { .hdr-siber .wrap { width: min(100% - 3rem, 1560px); } }
+
+/* =========================================================
+   Hero "garaj malam" dengan kereta 3D, studio bunyi, rak Garaj 3D
+   ========================================================= */
+.pil {
+  display: inline-flex; align-items: center; gap: .4rem; padding: .45rem .9rem; border-radius: 12px;
+  border: 1px solid #2A3446; background: #121822; color: #E6EDF5; font: 600 .9rem var(--f-body);
+  text-decoration: none; cursor: pointer; transition: border-color .15s, box-shadow .15s, color .15s;
+}
+.pil:hover { border-color: rgba(44,213,242,.6); color: #fff; }
+.pil[aria-pressed="true"] { border-color: var(--cyan); color: var(--cyan); box-shadow: 0 0 12px rgba(44,213,242,.35); }
+
+/* langit malam */
+.hero.hero-malam { background: #060913; background-image: none; min-height: 100svh; overflow: hidden; }
+.hero.hero-malam::before, .hero.hero-malam::after { content: none; }
+.langit { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.langit .bintang {
+  position: absolute; inset: -10% 0 40%;
+  background-image:
+    radial-gradient(1.5px 1.5px at 20px 30px, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 90px 70px, #cfe9ff 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 160px 20px, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 230px 110px, #9fe7ff 50%, transparent 51%),
+    radial-gradient(1.6px 1.6px at 300px 60px, #fff 50%, transparent 51%);
+  background-size: 340px 140px; opacity: .55; animation: kelip 5s ease-in-out infinite alternate;
+}
+@keyframes kelip { from { opacity: .35; } to { opacity: .7; } }
+.langit .cahaya { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .55; animation: apung 16s ease-in-out infinite alternate; }
+.langit .c1 { width: 46vw; height: 46vw; left: 38%; top: -8%; background: radial-gradient(circle, #1F6BFF 0%, transparent 65%); }
+.langit .c2 { width: 34vw; height: 34vw; right: -6%; top: 30%; background: radial-gradient(circle, #7A3CFF 0%, transparent 65%); animation-delay: -6s; }
+.langit .c3 { width: 30vw; height: 30vw; left: -8%; top: 10%; background: radial-gradient(circle, #0FB5C9 0%, transparent 65%); opacity: .35; animation-delay: -11s; }
+@keyframes apung { from { transform: translate(0, 0) scale(1); } to { transform: translate(3vw, 2vw) scale(1.08); } }
+.langit .lantai {
+  position: absolute; left: -50%; right: -50%; bottom: -8%; height: 55%;
+  background:
+    linear-gradient(rgba(44,213,242,.55) 1.5px, transparent 1.5px) 0 0 / 100% 54px,
+    linear-gradient(90deg, rgba(44,213,242,.35) 1.5px, transparent 1.5px) 0 0 / 72px 100%;
+  transform: perspective(420px) rotateX(64deg); transform-origin: 50% 0;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 30%, #000 100%); mask-image: linear-gradient(to bottom, transparent 0%, #000 30%, #000 100%);
+  animation: pandu 2.6s linear infinite;
+}
+@keyframes pandu { to { background-position: 0 54px, 0 0; } }
+.langit::after { /* garis ufuk bercahaya */
+  content: ""; position: absolute; left: 0; right: 0; bottom: 47%; height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(44,213,242,.8), rgba(122,92,255,.8), transparent);
+  box-shadow: 0 0 24px 6px rgba(44,213,242,.25);
+}
+.hero-malam .hero-grid { grid-template-columns: .85fr 1.15fr; padding-block: calc(var(--s-6)) var(--s-7); align-items: center; }
+.hero-malam h1 { color: #fff; text-shadow: 0 0 30px rgba(44,213,242,.35); max-width: 13ch; }
+.hero-malam .lead.on-dark { color: #C9D6E8; }
+.hero-malam .btn-ghost { background: transparent; color: #fff !important; border-color: #fff; box-shadow: 0 4px 0 rgba(0,0,0,.5); }
+.hero-malam .btn-ghost:hover { background: #fff; color: var(--ink) !important; }
+.hero-malam .btn-primary { background: var(--cyan); color: #04121A; border-color: #04121A; }
+.hero-malam .btn-primary:hover { background: #7BE8FA; }
+.pentas { position: relative; }
+.pentas .studio-picker { justify-content: center; margin-bottom: .2rem; position: relative; z-index: 2; }
+.pentas-3d { position: relative; height: clamp(340px, 46vw, 600px); margin-inline: -3vw; }
+.pentas-3d canvas { width: 100%; height: 100%; display: block; touch-action: pan-y; cursor: crosshair; }
+.pentas-bar { display: flex; justify-content: center; align-items: center; gap: 1rem; flex-wrap: wrap; color: #9FB0C6; font-size: .92rem; margin-top: -.6rem; position: relative; z-index: 2; }
+.pentas-nama b { color: #fff; font-weight: 600; }
+.hero-malam .chip, .studio-sec .chip { border: 1px solid #2A3446; background: rgba(18,24,34,.8); color: #E6EDF5; font-family: var(--f-body); font-weight: 600; font-size: .9rem; padding: .35rem .85rem; border-radius: 12px; box-shadow: none; }
+.hero-malam .chip:hover, .studio-sec .chip:hover { border-color: rgba(44,213,242,.6); background: rgba(18,24,34,.9); }
+.hero-malam .chip[aria-pressed="true"], .studio-sec .chip[aria-pressed="true"] { background: rgba(44,213,242,.12); border-color: var(--cyan); color: var(--cyan); box-shadow: 0 0 12px rgba(44,213,242,.35); }
+.hero-malam .hero-maskot { margin-top: var(--s-6); }
+@media (max-width: 900px) {
+  .hero-malam .hero-grid { grid-template-columns: 1fr; padding-block: var(--s-6) var(--s-6); }
+  .pentas-3d { height: 340px; margin-inline: -1rem; }
+  .langit .lantai { height: 40%; }
+}
+
+/* studio bunyi */
+.studio-sec { position: relative; background: linear-gradient(180deg, #060913, #0B1020 60%, #0E1426); color: #E6EDF5; padding-block: var(--s-7) var(--s-8); }
+.studio-sec::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 80% 20%, rgba(122,92,255,.18), transparent 55%); pointer-events: none; }
+.studio-grid { position: relative; display: grid; grid-template-columns: 1fr minmax(320px, 440px); gap: var(--s-7); align-items: center; }
+.studio-sec h2 { color: #fff; }
+.studio-sec .studio { background: #121828; border: 1px solid #263046; box-shadow: 0 0 0 1px rgba(44,213,242,.08), 0 20px 60px rgba(0,0,0,.5); }
+.studio-sec.revving .studio { box-shadow: 0 0 0 1px rgba(255,71,87,.5), 0 0 40px rgba(255,71,87,.35); }
+.studio-sec .studio .btn-ghost { color: #fff !important; background: transparent; border-color: #fff; }
+.studio-sec .studio [data-power][aria-pressed="true"] { background: var(--yellow); color: var(--ink) !important; }
+.studio-sec .studio-picker { margin-top: var(--s-5); }
+@media (max-width: 860px) { .studio-grid { grid-template-columns: 1fr; gap: var(--s-5); } }
+
+/* Garaj 3D */
+.garaj { position: relative; background: #080C18; color: #E6EDF5; overflow: hidden; }
+.garaj-latar { position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse at 15% 0%, rgba(31,107,255,.25), transparent 50%),
+    radial-gradient(ellipse at 90% 100%, rgba(122,60,255,.22), transparent 50%),
+    linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px) 0 0 / 48px 48px,
+    linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px) 0 0 / 48px 48px; }
+.garaj .wrap { position: relative; }
+.garaj .section-head h2 { color: #fff; }
+.garaj .section-head p { color: #9FB0C6; }
+.garaj .btn-ghost { background: transparent; color: #fff; border-color: #fff; box-shadow: 0 4px 0 rgba(0,0,0,.5); }
+.garaj .btn-ghost:hover { background: #fff; color: var(--ink); }
+.garaj-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-5); }
+@media (max-width: 960px) { .garaj-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .garaj-grid { grid-template-columns: 1fr; } }
+.g-card {
+  --cat: #2CD5F2; position: relative; display: flex; flex-direction: column; border-radius: 22px; overflow: hidden;
+  background: radial-gradient(ellipse at 50% 70%, #1A2440, #0F1526 70%); border: 1px solid #222C42;
+  transition: border-color .2s, box-shadow .2s, transform .2s;
+}
+.g-card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: linear-gradient(90deg, transparent, var(--cat), transparent); }
+.g-card:hover { border-color: rgba(44,213,242,.55); box-shadow: 0 0 0 1px rgba(44,213,242,.2), 0 18px 50px rgba(0,0,0,.45), 0 0 30px rgba(44,213,242,.15); transform: translateY(-3px); }
+.g-head { padding: 1.3rem 1.4rem 0; }
+.g-badan { display: inline-block; font: 700 .75rem var(--f-body); letter-spacing: .12em; text-transform: uppercase; color: var(--cat); filter: brightness(1.25); }
+.g-head h3 { color: #fff; font-size: 1.8rem; margin: .3rem 0 .15rem; }
+.g-head p { color: #9FB0C6; font-size: .9rem; margin: 0; }
+.g-model { aspect-ratio: 4 / 3; }
+.g-model canvas { width: 100%; height: 100%; display: block; }
+.g-model .foto { margin: 1rem; }
+.g-kaki { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; padding: 0 1.2rem 1.2rem; margin-top: -.4rem; }
+.g-kaki .play-mini { font-size: .92rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .langit .lantai, .langit .cahaya, .langit .bintang { animation: none !important; }
+}
+.hero-malam h1 { font-size: clamp(2.4rem, 4.4vw, 4.1rem); }
+.langit .lantai { height: 40%; }
+.langit::after { bottom: 32%; }
+.hero-teks { position: relative; }
+@media (max-width: 600px) { .hero-malam .hero-maskot { display: none; } }
