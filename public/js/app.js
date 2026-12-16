@@ -117,26 +117,35 @@
 
   /* ---------------- Header & footer ---------------- */
   const NAV = [
-    ["home", "index.html", "Utama"], ["kenderaan", "kenderaan.html", "Kenderaan"], ["enjin", "enjin.html", "Enjin & simulasi"], ["makmal", "makmal.html", "Makmal enjin"],
-    ["nota", "nota.html", "Nota"], ["kuiz", "kuiz.html", "Kuiz"]
+    ["home", "index.html", "Utama", "home"], ["kenderaan", "kenderaan.html", "Kenderaan", "car"], ["enjin", "enjin.html", "Enjin & simulasi", "piston"], ["makmal", "makmal.html", "Makmal enjin", "flask"],
+    ["nota", "nota.html", "Nota", "book"], ["kuiz", "kuiz.html", "Kuiz", "game"]
   ];
+  const IKON = {
+    home: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
+    car: '<path d="M3 16v-4l2.2-5A2 2 0 0 1 7 6h10a2 2 0 0 1 1.8 1l2.2 5v4"/><path d="M2 16h20v2a1 1 0 0 1-1 1h-2M5 19H3a1 1 0 0 1-1-1M3 12h18"/><circle cx="7" cy="16" r="2"/><circle cx="17" cy="16" r="2"/>',
+    piston: '<rect x="6" y="3" width="12" height="9" rx="2"/><path d="M6 6.5h12M6 9h12M12 12v5"/><circle cx="12" cy="19" r="2.5"/>',
+    flask: '<path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7.5 14h9"/>',
+    book: '<path d="M4 5a2 2 0 0 1 2-2h5v17H6a2 2 0 0 0-2 2zM20 5a2 2 0 0 0-2-2h-5v17h5a2 2 0 0 1 2 2z"/>',
+    game: '<rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10.5v4M5 12.5h4"/><circle cx="15.5" cy="11.5" r="1" fill="currentColor"/><circle cx="18" cy="13.8" r="1" fill="currentColor"/>'
+  };
+  const ikon = k => `<svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IKON[k]}</svg>`;
   const logo = `<svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M7 29a15 15 0 1 1 26 0" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><path d="M29 24a10 10 0 0 0 1-4" stroke="#D7262E" stroke-width="3.2" fill="none" stroke-linecap="round"/><path d="M20 22l8-9" stroke="#F2B705" stroke-width="3.2" stroke-linecap="round"/><circle cx="20" cy="22" r="2.6" fill="currentColor"/></svg>`;
 
   function mountHeader() {
     const h = document.createElement("header");
-    h.className = "site-header" + (PAGE === "home" ? "" : " always-solid");
+    h.className = "site-header always-solid hdr-siber";
     h.innerHTML = `<div class="wrap">
-      <a class="brand" href="index.html" aria-label="Deruman, laman utama">${logo}<span>Deruman<small>Pembelajaran automotif</small></span></a>
-      <nav class="nav" id="nav" aria-label="Utama">${NAV.map(([id, href, t]) => `<a href="${href}"${id === PAGE ? ' aria-current="page"' : ""}>${t}</a>`).join("")}</nav>
+      <a class="brand" href="index.html" aria-label="Deruman, laman utama"><span class="brand-box">${logo}</span><span class="brand-txt">Deruman<small>Pembelajaran automotif</small></span></a>
+      <nav class="nav" id="nav" aria-label="Utama">${NAV.map(([id, href, t, k]) => `<a href="${href}"${id === PAGE ? ' aria-current="page"' : ""}>${ikon(k)}<span>${t}</span></a>`).join("")}</nav>
       <button class="mode-chip" type="button" id="mode-btn" aria-pressed="true" title="Mod mudah: tulisan lebih besar dan penerangan ringkas untuk pelajar sekolah">Mod mudah</button>
-      <a class="xp-chip" href="kuiz.html" title="Mata pengalaman anda"><span id="xp-val">0 XP</span></a>
+      <a class="xp-chip" href="kuiz.html" title="Mata pengalaman anda"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" fill="#FFC83D"/></svg><span id="xp-val">0 XP</span></a>
       <button class="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Buka menu"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
     </div>`;
     document.body.prepend(h);
     const skip = document.createElement("a"); skip.className = "skip"; skip.href = "#main"; skip.textContent = "Langkau ke kandungan";
     document.body.prepend(skip);
     const mb = $("#mode-btn", h);
-    const applyMode = () => { document.documentElement.classList.toggle("mudah", !!S.mudah); mb.setAttribute("aria-pressed", !!S.mudah); mb.innerHTML = S.mudah ? "Mod mudah <span aria-hidden=\"true\">\u2713</span>" : "Mod mudah"; };
+    const applyMode = () => { document.documentElement.classList.toggle("mudah", !!S.mudah); mb.setAttribute("aria-pressed", !!S.mudah); mb.innerHTML = `<i class="suis" aria-hidden="true"></i><span>Mod mudah</span>`; };
     applyMode();
     mb.addEventListener("click", () => { S.mudah = !S.mudah; save(); applyMode(); document.dispatchEvent(new CustomEvent("deruman:mode", { detail: S.mudah })); toast(S.mudah ? "<b>Mod mudah dihidupkan</b><br><small>Tulisan lebih besar dan penerangan ringkas</small>" : "<b>Mod mudah dimatikan</b><br><small>Penerangan penuh untuk pelajar lanjutan</small>"); });
     const btn = $(".menu-btn", h), nav = $("#nav", h);
@@ -146,7 +155,7 @@
       on(); window.addEventListener("scroll", on, { passive: true });
     }
   }
-  function updateChip() { const el = $("#xp-val"); if (el) el.textContent = `${S.xp} XP · ${rank(S.xp).nama}`; }
+  function updateChip() { const el = $("#xp-val"); if (el) el.innerHTML = `<b>${S.xp} XP</b><span class="xp-rank"> · ${rank(S.xp).nama}</span>`; }
 
   function mountFooter() {
     const f = document.createElement("footer");

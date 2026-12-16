@@ -406,3 +406,110 @@ input[type=range] { accent-color: var(--oren); }
 /* butang "Hidupkan enjin" dalam studio gelap di hero */
 .hero .studio .btn-ghost { color: #fff !important; background: transparent; }
 .hero .studio .btn-ghost:hover, .hero .studio [data-power][aria-pressed="true"] { color: var(--ink) !important; background: var(--yellow); }
+
+/* =========================================================
+   Header gaya siber gelap (ikut gambar rujukan):
+   latar hampir hitam, logo dalam kotak bercahaya,
+   jenama huruf besar lebar, menu pil berikon.
+   ========================================================= */
+:root { --cyan: #2CD5F2; --hdr-bg: #0B0F16; --pil-bg: #121822; --pil-garis: #232C3A; --header-h: 74px; }
+.site-header.hdr-siber, .site-header.hdr-siber.solid {
+  background: linear-gradient(180deg, #0D121B, var(--hdr-bg)); color: #E6EDF5;
+  box-shadow: 0 1px 0 rgba(44,213,242,.18), 0 8px 24px rgba(0,0,0,.35);
+}
+.hdr-siber .wrap { gap: 1.1rem; width: min(100% - 2rem, 1320px); }
+
+/* jenama */
+.hdr-siber .brand { gap: .8rem; color: #fff; flex-shrink: 0; }
+.brand-box {
+  display: grid; place-items: center; width: 46px; height: 46px; border-radius: 13px; flex: none;
+  background: radial-gradient(circle at 50% 40%, #13303C, #0C1820); color: var(--cyan);
+  border: 1.5px solid rgba(44,213,242,.75);
+  box-shadow: 0 0 14px rgba(44,213,242,.45), inset 0 0 10px rgba(44,213,242,.18);
+}
+.brand-box .brand-mark { width: 30px; height: 30px; }
+.brand-txt { font-family: "Orbitron", var(--f-display); font-weight: 800; font-size: 1.32rem; letter-spacing: .08em; text-transform: uppercase; line-height: 1; }
+.hdr-siber .brand small, .brand-txt small {
+  display: block; margin-top: .32rem; font-family: var(--f-body); font-weight: 600; font-size: .66rem;
+  letter-spacing: .2em; color: var(--cyan); opacity: 1; text-transform: uppercase;
+}
+
+/* menu pil */
+.hdr-siber .nav { gap: .5rem; margin-left: auto; }
+.hdr-siber .nav a {
+  display: inline-flex; align-items: center; gap: .45rem; white-space: nowrap;
+  padding: .5rem .85rem; border-radius: 12px; border: 1px solid var(--pil-garis); background: var(--pil-bg);
+  color: #E6EDF5; font-family: var(--f-body); font-weight: 600; font-size: .92rem;
+  transition: border-color .15s, color .15s, box-shadow .15s, background-color .15s;
+}
+.hdr-siber .nav a:hover { border-color: rgba(44,213,242,.55); color: #fff; }
+.hdr-siber .nav a[aria-current="page"] {
+  color: var(--cyan); border-color: var(--cyan); background: rgba(44,213,242,.08);
+  box-shadow: 0 0 12px rgba(44,213,242,.35), inset 0 0 8px rgba(44,213,242,.1);
+}
+.nav-ico { width: 17px; height: 17px; flex: none; }
+
+/* cip mod mudah & XP: gaya pil yang sama */
+.hdr-siber .mode-chip, .hdr-siber .xp-chip {
+  display: inline-flex; align-items: center; gap: .45rem; white-space: nowrap;
+  padding: .5rem .85rem; border-radius: 12px; border: 1px solid var(--pil-garis); background: var(--pil-bg);
+  color: #E6EDF5; font-family: var(--f-body); font-weight: 600; font-size: .9rem; box-shadow: none;
+}
+.hdr-siber .xp-chip::before { content: none; }
+.hdr-siber .xp-chip b { font-weight: 700; color: #fff; }
+.hdr-siber .xp-rank { color: #9AA8BA; font-weight: 500; }
+.hdr-siber .mode-chip[aria-pressed="true"] { background: rgba(18,166,114,.12); border-color: #2FD69A; color: #7FF0C4; }
+.suis { position: relative; width: 26px; height: 15px; border-radius: 999px; background: #2A3342; flex: none; transition: background-color .15s; }
+.suis::after { content: ""; position: absolute; top: 2px; left: 2px; width: 11px; height: 11px; border-radius: 50%; background: #8A97A8; transition: transform .15s, background-color .15s; }
+.mode-chip[aria-pressed="true"] .suis { background: #12A672; }
+.mode-chip[aria-pressed="true"] .suis::after { transform: translateX(11px); background: #fff; }
+.hdr-siber .menu-btn { color: #E6EDF5; border: 1px solid var(--pil-garis); background: var(--pil-bg); border-radius: 12px; padding: .45rem; }
+.hdr-siber :focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+
+/* lebar sederhana: buang pangkat pada cip XP, kemudian ikon & cip */
+@media (max-width: 1440px) { .hdr-siber .xp-rank { display: none; } }
+@media (max-width: 1300px) { .hdr-siber .nav a { padding-inline: .65rem; } .hdr-siber .wrap { gap: .7rem; } .brand-txt small { letter-spacing: .14em; } }
+@media (max-width: 1200px) and (min-width: 1101px) { .hdr-siber .nav .nav-ico { display: none; } .hdr-siber .xp-chip { display: none; } }
+@media (max-width: 1240px) and (min-width: 901px) { .hdr-siber .xp-chip, .hdr-siber .mode-chip { font-size: .9rem; padding-inline: .7rem; } }
+
+/* telefon & tablet: menu hamburger */
+@media (max-width: 1100px) {
+  .hdr-siber .menu-btn { display: block; margin-left: 0; }
+  .hdr-siber .mode-chip { margin-left: auto; }
+  .hdr-siber .xp-chip { display: none; }
+  .hdr-siber .nav {
+    position: fixed; inset: var(--header-h) 0 0; flex-direction: column; gap: .6rem; padding: 1.2rem;
+    background: var(--hdr-bg); transform: translateX(100%); transition: transform .25s; margin: 0;
+  }
+  .hdr-siber .nav.open { transform: none; }
+  .hdr-siber .nav a { font-size: 1.15rem; padding: .85rem 1rem; }
+  .hdr-siber .nav .nav-ico { display: block; width: 20px; height: 20px; }
+}
+@media (max-width: 520px) {
+  .brand-box { width: 40px; height: 40px; border-radius: 11px; }
+  .brand-box .brand-mark { width: 26px; height: 26px; }
+  .brand-txt { font-size: 1.05rem; letter-spacing: .06em; }
+  .brand-txt small { font-size: .55rem; letter-spacing: .12em; }
+  .hdr-siber .mode-chip span { display: none; }
+  .hdr-siber .mode-chip { padding: .55rem .6rem; }
+}
+/* penalaan lebar header siber */
+.hdr-siber .wrap { width: min(100% - 2rem, 1440px); }
+.brand-txt small { letter-spacing: .14em; }
+@media (max-width: 1360px) and (min-width: 1101px) {
+  .hdr-siber .xp-chip { display: none; }
+  .hdr-siber .nav { gap: .35rem; }
+  .hdr-siber .nav a { padding: .48rem .6rem; font-size: .88rem; gap: .35rem; }
+  .hdr-siber .mode-chip { padding-inline: .65rem; font-size: .88rem; }
+}
+@media (max-width: 1200px) and (min-width: 1101px) { .hdr-siber .nav a { padding-inline: .75rem; } }
+@media (max-width: 440px) { .brand-txt small { display: none; } .hdr-siber .wrap { gap: .5rem; } }
+@media (max-width: 1700px) { .hdr-siber .xp-rank { display: none; } }
+@media (max-width: 1440px) and (min-width: 1361px) {
+  .hdr-siber .nav { gap: .35rem; }
+  .hdr-siber .nav a { padding: .48rem .6rem; font-size: .88rem; gap: .35rem; }
+  .hdr-siber .mode-chip, .hdr-siber .xp-chip { padding-inline: .65rem; font-size: .88rem; }
+}
+@media (max-width: 440px) { .brand-txt { font-size: .95rem; letter-spacing: .04em; } .hdr-siber .brand { gap: .55rem; } }
+@media (max-width: 440px) { .hdr-siber .brand-txt small { display: none; } }
+@media (min-width: 1601px) { .hdr-siber .wrap { width: min(100% - 3rem, 1560px); } }
