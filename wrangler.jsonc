@@ -1,0 +1,16 @@
+{
+  // Konfigurasi Cloudflare Workers untuk Deruman
+  // Nama mesti sama dengan nama projek dalam dashboard Cloudflare.
+  "name": "deruman",
+  "main": "src/worker.js",
+  "compatibility_date": "2025-01-01",
+  // Fail laman web statik
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS"
+  },
+  // Binding Workers AI untuk chatbot
+  "ai": {
+    "binding": "AI"
+  }
+}

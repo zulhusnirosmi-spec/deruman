@@ -18,8 +18,8 @@ deruman/
 │   ├── img/                Ikon aplikasi
 │   ├── manifest.webmanifest + sw.js   (PWA / m-learning luar talian)
 │   └── _headers
-├── functions/api/chat.js   Chatbot AI (Cloudflare Pages Function + Workers AI)
-└── wrangler.toml           Konfigurasi Cloudflare (folder output + binding AI)
+├── src/worker.js           Worker: hidang laman + chatbot AI (/api/chat)
+└── wrangler.jsonc          Konfigurasi Cloudflare (nama, assets, binding AI)
 ```
 
 ## Pemetaan kepada 5 elemen rubrik
@@ -32,39 +32,24 @@ deruman/
 | OER | nota.html: 8 topik berlesen CC BY-SA 4.0, butang cetak/simpan PDF. |
 | VR / AR | enjin.html#xr: enjin 3D Three.js; mod VR (WebXR, set kepala) dan AR (Chrome Android + ARCore). |
 
-## Cara terbitkan ke Cloudflare
+## Cara terbitkan ke Cloudflare (Workers + GitHub)
 
-### Pilihan A — Paling pantas (drag & drop, tanpa AI sebenar)
-1. Log masuk ke dash.cloudflare.com → **Workers & Pages** → **Create** → **Pages** → **Upload assets** (drag and drop).
-2. Namakan projek, cth `deruman`.
-3. Seret **folder `public`** (atau zip kandungannya) dan tekan **Deploy**.
-4. Laman siap di `https://deruman.pages.dev`.
+Projek ini ialah Cloudflare Worker dengan static assets:
+- `public/` — fail laman web
+- `src/worker.js` — menghidangkan laman dan mengendalikan `/api/chat` (Workers AI)
+- `wrangler.jsonc` — nama projek `deruman`, folder assets dan binding `AI`
 
-Nota: muat naik drag & drop **tidak menyokong folder `functions`**, jadi chatbot akan berjalan dalam
-"mod pangkalan pengetahuan" (masih berfungsi, tetapi bukan model AI).
+Langkah dashboard:
+1. Workers & Pages → **Create application** → **Import a repository** → pilih akaun GitHub → pilih repo **deruman** → Next.
+2. Project name: **deruman** (mesti sama dengan `name` dalam `wrangler.jsonc`).
+3. Build command: kosongkan. Deploy command: `npx wrangler deploy` (lalai). Root directory: kosongkan.
+4. **Create and deploy**. Laman live di `https://deruman.<subdomain>.workers.dev`.
+5. Uji AI: buka `/api/chat` — sepatutnya `{"ok":true,"ai":true,...}`.
 
-### Pilihan B — Penuh dengan AI sebenar (disyorkan untuk markah AI penuh)
-Cara 1: Wrangler (perlukan Node.js di komputer)
-```bash
-cd deruman
-npx wrangler login
-npx wrangler pages project create deruman      # sekali sahaja
-npx wrangler pages deploy
-```
-Wrangler membaca `wrangler.toml`, memuat naik folder `public` dan fungsi `functions/api/chat.js`,
-dan menyambung binding Workers AI bernama `AI`.
-
-Cara 2: GitHub
-1. Muat naik keseluruhan folder `deruman` ke repositori GitHub.
-2. Cloudflare → Workers & Pages → Create → Pages → **Connect to Git** → pilih repositori.
-3. Build command: (kosongkan). Build output directory: `public`.
-4. Deploy. Fail `wrangler.toml` menetapkan binding AI secara automatik.
-   Jika chatbot masih "mod luar talian", buka Settings → Bindings → tambah **Workers AI** dengan nama `AI`, kemudian deploy semula.
-
-Uji AI: buka `https://<projek>.pages.dev/api/chat` — sepatutnya memaparkan `{"ok":true,...}`.
+Setiap kali kod di GitHub (branch `main`) dikemas kini, Cloudflare akan deploy semula secara automatik.
 
 ### Kos (untuk laporan)
-- Cloudflare Pages: pelan percuma.
+- Cloudflare Workers (static assets): pelan percuma.
 - Workers AI: peruntukan percuma 10,000 Neurons sehari; melebihi had memerlukan pelan Workers Paid.
 - Three.js, fon Barlow (Fontsource), Web Audio API, WebXR: sumber terbuka / percuma.
 
@@ -73,7 +58,7 @@ Uji AI: buka `https://<projek>.pages.dev/api/chat` — sepatutnya memaparkan `{"
   `badan` mesti salah satu: hatchback, sedan, suv, mpv, pikap, motosikal.
 - **Rakaman bunyi sebenar:** letak fail (cth `public/audio/myvi.mp3`) dan isi `rakaman: "audio/myvi.mp3"`.
   Gunakan rakaman sendiri atau rakaman berlesen CC0 (cth dari Freesound) dan nyatakan sumbernya.
-- **Tukar model AI:** edit senarai `MODELS` dalam `functions/api/chat.js`.
+- **Tukar model AI:** edit senarai `MODELS` dalam `src/worker.js`.
 - Selepas mengubah fail, naikkan versi `CACHE` dalam `public/sw.js` (cth `deruman-v2`) supaya pengguna dapat versi baharu.
 
 ## Penafian

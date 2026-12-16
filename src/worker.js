@@ -1,11 +1,9 @@
 /**
- * Cloudflare Pages Function: POST /api/chat
- * Menghubungkan chatbot "Cikgu Enjin AI" dengan Cloudflare Workers AI.
- * Memerlukan binding Workers AI bernama "AI" (lihat wrangler.toml).
- * Jika fungsi ini tiada (cth muat naik drag-and-drop), laman akan
- * beralih secara automatik kepada pangkalan pengetahuan luar talian.
+ * Deruman — Cloudflare Worker
+ * - Fail laman (HTML/CSS/JS) dihidangkan terus dari folder ./public (static assets).
+ * - /api/chat menghubungkan chatbot "Cikgu Enjin AI" dengan Cloudflare Workers AI (binding "AI").
  */
-// Model utama dan model sandaran. Semak katalog Workers AI jika model ditamatkan:
+// Model utama dan model sandaran. Semak katalog jika model ditamatkan:
 // https://developers.cloudflare.com/workers-ai/models/
 const MODELS = ["@cf/meta/llama-3.1-8b-instruct-fast", "@cf/zai-org/glm-4.7-flash"];
 
@@ -17,7 +15,7 @@ const SYSTEM = `Anda ialah "Cikgu Enjin", pembantu pembelajaran automotif untuk 
 - Untuk kerja yang berbahaya (voltan tinggi EV, mengangkat kenderaan, sistem bahan api), tekankan langkah keselamatan dan pengawasan juruteknik bertauliah.
 - Tolak dengan sopan soalan yang tiada kaitan dengan automotif atau pembelajaran, dan ajak pelajar kembali ke topik.`;
 
-export async function onRequestPost({ request, env }) {
+async function handleChat(request, env) {
   try {
     if (!env.AI) return json({ error: "Binding AI tidak dikonfigurasi" }, 503);
     const body = await request.json();
@@ -47,10 +45,18 @@ export async function onRequestPost({ request, env }) {
   }
 }
 
-export function onRequestGet() {
-  return json({ ok: true, info: "Hantar POST dengan { messages: [{ role, content }] }" });
-}
 
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), { status, headers: { "Content-Type": "application/json; charset=utf-8" } });
 }
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    if (url.pathname === "/api/chat") {
+      if (request.method === "POST") return handleChat(request, env);
+      return json({ ok: true, ai: !!env.AI, info: "Hantar POST dengan { messages: [{ role, content }] }" });
+    }
+    return env.ASSETS.fetch(request);
+  }
+};
