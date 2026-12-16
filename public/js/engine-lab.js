@@ -560,7 +560,7 @@
       R_(XE, 1123, 194, 14, 52, "#56616C", "#8B96A1", 3);
       const mkImp = (parent, cy, col) => { const m = el("g", null, parent); for (let a = 0; a < 7; a++) PA(m, `M1130 ${cy} L1133 ${cy - 21} Q1140 ${cy - 18} 1142 ${cy - 12} Z`, col, null, 0, { transform: `rotate(${a * 51.4} 1130 ${cy})` }); C_(m, 1130, cy, 4, "#12161A"); return m; };
       R.extra.impC = mkImp(pm, 160, "#8DB8EC"); R.extra.impT = mkImp(tb, 280, "#FF8A5B");
-      T_(XE, 1058, 182, "Pemampat", "end"); T_(XE, 1168, 286, "Turbin", "start");
+      T_(XE, 1168, 166, "Pemampat", "start", "lblS"); T_(XE, 1168, 286, "Turbin", "start");
       pipe(R, XE, "M1130 314 V390", "exh hot", { w: 18, fn: exHot, k: 480, gap: 14 });
     } else {
       pipe(R, mx, "M960 263 H1104 Q1130 263 1130 290 V390", "exh hot", { w: 20, fn: exHot, k: 480, gap: 14 });
