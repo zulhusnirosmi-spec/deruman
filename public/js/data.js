@@ -169,10 +169,9 @@ window.LESEN_URL = {
   "CC BY 4.0": "https://creativecommons.org/licenses/by/4.0/"
 };
 window.fotoSrc = function (id, w) {
-  const p = window.FOTO[id]; if (!p) return "";
-  /* saiz piawai Wikimedia: 500 atau 960 piksel */
-  const size = (w || 500) > 500 ? 960 : 500, n = p.f.replace(/ /g, "_"), e = encodeURIComponent(n);
-  return `https://upload.wikimedia.org/wikipedia/commons/thumb/${p.h[0]}/${p.h.slice(0, 2)}/${e}/${size}px-${e}`;
+  if (!window.FOTO[id]) return "";
+  /* dihidang oleh Worker (src/worker.js) dari cache Cloudflare; asal: Wikimedia Commons */
+  return `/foto/${id}-${(w || 500) > 500 ? 960 : 500}.jpg`;
 };
 window.fotoPage = function (id) { const p = window.FOTO[id]; return p ? "https://commons.wikimedia.org/wiki/File:" + encodeURIComponent(p.f.replace(/ /g, "_")) : ""; };
 /* <figure> foto + kredit; jika gagal dimuatkan, siluet dipaparkan */

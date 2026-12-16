@@ -5,6 +5,8 @@
  */
 // Model utama dan model sandaran. Semak katalog jika model ditamatkan:
 // https://developers.cloudflare.com/workers-ai/models/
+import { FOTO } from "./foto.js";
+
 const MODELS = ["@cf/meta/llama-3.1-8b-instruct-fast", "@cf/zai-org/glm-4.7-flash"];
 
 const SYSTEM = `Anda ialah "Cikgu Enjin", pembantu pembelajaran automotif untuk pelajar sekolah dan universiti di Malaysia dalam laman Deruman.
@@ -46,13 +48,36 @@ async function handleChat(request, env) {
 }
 
 
+/* /foto/<id>-<500|960>.jpg — ambil foto Wikimedia sekali, simpan dalam cache Cloudflare, hidang dari domain sendiri */
+async function handleFoto(request, ctx, id, size) {
+  const p = FOTO[id];
+  if (!p || (size !== "500" && size !== "960")) return new Response("Tiada", { status: 404 });
+  const cache = caches.default, key = new Request(new URL(request.url).origin + `/foto/${id}-${size}.jpg`);
+  const hit = await cache.match(key);
+  if (hit) return hit;
+  const e = encodeURIComponent(p[1]);
+  const src = `https://upload.wikimedia.org/wikipedia/commons/thumb/${p[0][0]}/${p[0]}/${e}/${size}px-${e}`;
+  let r;
+  for (let i = 0; i < 3; i++) {
+    r = await fetch(src, { headers: { "User-Agent": "DerumanEdu/1.0 (https://deruman.zulhusnirosmi.workers.dev; projek pendidikan UPSI)" } });
+    if (r.ok) break;
+    await new Promise(z => setTimeout(z, 600 * (i + 1)));
+  }
+  if (!r.ok) return new Response("Foto tidak tersedia", { status: 502, headers: { "Cache-Control": "no-store" } });
+  const out = new Response(r.body, { headers: { "Content-Type": r.headers.get("Content-Type") || "image/jpeg", "Cache-Control": "public, max-age=2592000, immutable" } });
+  ctx.waitUntil(cache.put(key, out.clone()));
+  return out;
+}
+
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), { status, headers: { "Content-Type": "application/json; charset=utf-8" } });
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    const f = url.pathname.match(/^\/foto\/([a-z0-9]+)-(\d+)\.jpg$/);
+    if (f) return handleFoto(request, ctx, f[1], f[2]);
     if (url.pathname === "/api/chat") {
       if (request.method === "POST") return handleChat(request, env);
       return json({ ok: true, ai: !!env.AI, info: "Hantar POST dengan { messages: [{ role, content }] }" });
