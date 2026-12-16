@@ -35,7 +35,7 @@
     { id: "jurutera", nama: "Jurutera makmal", syarat: "Periksa 8 komponen dalam Makmal enjin", g: "M20 24h24v16H20zM26 24v-5h12v5M24 32h16" },
     { id: "pendengar", nama: "Pendengar", syarat: "Dengar 5 bunyi enjin berbeza", g: "M22 28v8h6l8 6V22l-8 6zM40 27a7 7 0 0 1 0 10" }
   ];
-  const badgeSVG = (b, on) => `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4l24 10v16c0 16-10 26-24 30C18 56 8 46 8 30V14z" fill="${on ? "#F2B705" : "#C9D0D7"}"/><path d="${b.g}" fill="none" stroke="#1E2329" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const badgeSVG = (b, on) => `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4l24 10v16c0 16-10 26-24 30C18 56 8 46 8 30V14z" fill="${on ? "#FFC83D" : "#D3DBF2"}" stroke="#1D2142" stroke-width="3"/><path d="${b.g}" fill="none" stroke="#1D2142" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
   function toast(html, icon) {
     let t = $(".toast");
@@ -58,6 +58,62 @@
   }
 
   window.Deruman = { S, save, addXP, award, toast, rank, RANKS, BADGES, badgeSVG, heardSound };
+
+
+  /* ---------------- Maskot "Ombo" (omboh bertopi keselamatan) ---------------- */
+  const maskot = (cls = "") => `<svg class="maskot-svg ${cls}" viewBox="0 0 120 150" aria-hidden="true">
+    <ellipse cx="60" cy="145" rx="30" ry="4.5" fill="rgba(29,33,66,.18)"/>
+    <rect x="52" y="104" width="16" height="30" rx="5" fill="#8E97C2" stroke="#1D2142" stroke-width="4"/>
+    <circle cx="60" cy="134" r="9" fill="#8E97C2" stroke="#1D2142" stroke-width="4"/><circle cx="60" cy="134" r="3" fill="#1D2142"/>
+    <g class="lengan-kiri"><path d="M22 80 Q8 86 10 100" fill="none" stroke="#1D2142" stroke-width="5" stroke-linecap="round"/></g>
+    <g class="lengan-kanan"><path d="M98 80 Q112 70 110 56" fill="none" stroke="#1D2142" stroke-width="5" stroke-linecap="round"/><circle cx="110" cy="53" r="5" fill="#FFFFFF" stroke="#1D2142" stroke-width="3.5"/></g>
+    <rect x="20" y="40" width="80" height="68" rx="16" fill="#D7E0F7" stroke="#1D2142" stroke-width="4"/>
+    <path d="M20 58h80M20 66h80" stroke="#8E97C2" stroke-width="4"/>
+    <path d="M22 44 Q22 8 60 8 Q98 8 98 44 Z" fill="#FFC83D" stroke="#1D2142" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M60 10V42" stroke="#1D2142" stroke-width="3" opacity=".35"/>
+    <rect x="12" y="38" width="96" height="11" rx="5.5" fill="#FFC83D" stroke="#1D2142" stroke-width="4"/>
+    <g class="mata"><circle cx="45" cy="82" r="9" fill="#fff" stroke="#1D2142" stroke-width="3"/><circle cx="75" cy="82" r="9" fill="#fff" stroke="#1D2142" stroke-width="3"/>
+    <circle cx="47" cy="84" r="4.5" fill="#1D2142"/><circle cx="77" cy="84" r="4.5" fill="#1D2142"/><circle cx="48.5" cy="82" r="1.6" fill="#fff"/><circle cx="78.5" cy="82" r="1.6" fill="#fff"/></g>
+    <ellipse cx="33" cy="95" rx="6" ry="3.5" fill="#FF9AAE"/><ellipse cx="87" cy="95" rx="6" ry="3.5" fill="#FF9AAE"/>
+    <path d="M51 95 Q60 104 69 95" fill="#E8485A" stroke="#1D2142" stroke-width="3.5" stroke-linejoin="round"/>
+  </svg>`;
+  const FAKTA = [
+    "Axia ada 3 silinder, Myvi 1.5 ada 4. Sebab itu bunyi enjin mereka berbeza.",
+    "Enjin diesel tiada palam pencucuh. Udara dimampat sampai panas, lalu diesel terbakar sendiri.",
+    "Pada 3,000 rpm, aci engkol berpusing 50 kali setiap saat!",
+    "Turbo menggunakan gas ekzos yang terbuang untuk memutar turbin dan menolak lebih banyak udara masuk.",
+    "Kereta elektrik tiada omboh langsung. Motornya boleh beri tork penuh sejak roda mula bergerak.",
+    "Satu kitar 4 lejang memerlukan 2 pusingan aci engkol.",
+    "Termostat hanya terbuka bila enjin sudah panas, kira-kira 80 hingga 90 °C.",
+    "Minyak enjin bukan sahaja melincir. Ia juga membawa haba dari omboh.",
+    "Honda EX5 disejukkan oleh udara. Itulah sebab enjinnya bersirip.",
+    "Yamaha Y15ZR menggunakan enjin 150 cc satu silinder yang disejukkan cecair."
+  ];
+  const SAPA = {
+    kenderaan: "Pilih satu kenderaan dan tekan Dengar enjin. Boleh teka mana satu paling kuat?",
+    enjin: "Tekan main dan perhatikan omboh naik turun. Empat langkah sahaja!",
+    makmal: "Halakan kursor ke komponen enjin. Saya akan terangkan fungsinya.",
+    nota: "Baca sedikit demi sedikit. Istilah susah ada dalam glosari di bawah.",
+    kuiz: "Jawab soalan, kumpul XP dan buka lencana baharu. Semoga berjaya!"
+  };
+  function mountMaskot() {
+    let fi = Math.floor(Math.random() * FAKTA.length);
+    const bubble = (teks, fakta) => `<div class="maskot-bubble">${teks ? `<p>${teks}</p>` : ""}${fakta ? `<p class="fakta"><b>Tahukah anda?</b> <span>${FAKTA[fi]}</span></p><button type="button" class="fakta-lain">Fakta lain</button>` : ""}</div>`;
+    const wire = el => {
+      const b = el.querySelector(".fakta-lain");
+      if (b) b.addEventListener("click", () => { fi = (fi + 1) % FAKTA.length; el.querySelector(".fakta span").textContent = FAKTA[fi]; el.classList.remove("lompat"); void el.offsetWidth; el.classList.add("lompat"); });
+    };
+    document.querySelectorAll("[data-maskot]").forEach(el => { el.classList.add("maskot"); el.innerHTML = maskot() + bubble(el.dataset.maskot, false); });
+    const ph = document.querySelector(".page-head .wrap");
+    if (ph && !ph.querySelector(".maskot")) {
+      const t = document.createElement("div"); t.className = "ph-text";
+      while (ph.firstChild) t.appendChild(ph.firstChild);
+      const m = document.createElement("div"); m.className = "maskot ph-maskot";
+      m.innerHTML = bubble(SAPA[PAGE] || "", true) + maskot();
+      ph.append(t, m); ph.classList.add("ph-grid"); wire(m);
+    }
+  }
+  window.DerumanMaskot = maskot;
 
   /* ---------------- Header & footer ---------------- */
   const NAV = [
@@ -200,10 +256,10 @@
   function mountChat() {
     const fab = document.createElement("button");
     fab.className = "chat-fab"; fab.setAttribute("aria-expanded", "false"); fab.setAttribute("aria-controls", "chat");
-    fab.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.8 7L4 20l1.2-4.6A8 8 0 1 1 21 12z"/></svg><span>Tanya Cikgu Enjin</span>`;
+    fab.innerHTML = `<i class="avatar">${maskot()}</i><span>Tanya Cikgu Enjin</span>`;
     const box = document.createElement("section");
     box.className = "chat"; box.id = "chat"; box.setAttribute("aria-label", "Chatbot Cikgu Enjin AI");
-    box.innerHTML = `<div class="chat-head"><div><b>Cikgu Enjin AI</b><small id="chat-mode">Pembantu pembelajaran automotif</small></div><button aria-label="Tutup chatbot">×</button></div>
+    box.innerHTML = `<div class="chat-head"><i class="avatar">${maskot()}</i><div><b>Cikgu Enjin AI</b><small id="chat-mode">Pembantu pembelajaran automotif</small></div><button aria-label="Tutup chatbot">×</button></div>
       <div class="chat-log" id="chat-log" aria-live="polite"></div>
       <div class="chat-sugg">${["Apa itu 4 lejang?", "Beza petrol dan diesel", "Bagaimana turbo berfungsi?", "Spesifikasi Myvi"].map(s => `<button type="button">${s}</button>`).join("")}</div>
       <form class="chat-form"><label class="sr-only" for="chat-in">Soalan anda</label><input id="chat-in" class="input" autocomplete="off" placeholder="Tanya tentang enjin atau kereta…" maxlength="400"><button class="btn btn-primary btn-small" type="submit">Hantar</button></form>`;
@@ -229,7 +285,7 @@
   }
 
   /* ---------------- Mula ---------------- */
-  mountHeader(); mountFooter(); mountChat(); updateChip();
+  mountHeader(); mountFooter(); mountChat(); mountMaskot(); updateChip();
   if (!S.visited.includes(PAGE)) { S.visited.push(PAGE); save(); }
   if (NAV.every(([id]) => S.visited.includes(id))) setTimeout(() => award("peneroka"), 800);
 

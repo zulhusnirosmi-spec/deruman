@@ -31,7 +31,7 @@
       g.strokeStyle = "#F2B705";
       g.beginPath(); g.arc(cx, cy, R * 0.9, a0, ang(this.shown)); g.stroke();
       const step = o.max > 12000 ? 2000 : 1000;
-      g.fillStyle = fg; g.font = `600 ${Math.max(10, R * 0.11)}px "Barlow Semi Condensed", sans-serif`;
+      g.fillStyle = fg; g.font = `600 ${Math.max(10, R * 0.11)}px "Baloo 2", sans-serif`;
       g.textAlign = "center"; g.textBaseline = "middle";
       for (let v = 0; v <= o.max + 1; v += step) {
         const a = ang(v), c = Math.cos(a), s = Math.sin(a);
@@ -44,9 +44,9 @@
       g.beginPath(); g.moveTo(cx - Math.cos(a) * R * 0.1, cy - Math.sin(a) * R * 0.1);
       g.lineTo(cx + Math.cos(a) * R * 0.82, cy + Math.sin(a) * R * 0.82); g.stroke();
       g.fillStyle = fg; g.beginPath(); g.arc(cx, cy, R * 0.05, 0, Math.PI * 2); g.fill();
-      g.font = `700 ${R * 0.2}px "Barlow Semi Condensed", sans-serif`;
+      g.font = `700 ${R * 0.2}px "Baloo 2", sans-serif`;
       g.fillText(Math.round(this.shown).toLocaleString("ms-MY"), cx, cy + R * 0.42);
-      g.font = `500 ${Math.max(10, R * 0.09)}px Barlow, sans-serif`; g.fillStyle = mute.replace(/\.2\d\)/, ".7)");
+      g.font = `500 ${Math.max(10, R * 0.09)}px Lexend, sans-serif`; g.fillStyle = mute.replace(/\.2\d\)/, ".7)");
       g.fillText("rpm", cx, cy + R * 0.62);
     }
   }

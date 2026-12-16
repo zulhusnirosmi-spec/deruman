@@ -22,7 +22,7 @@
   function cardHTML(v) {
     const third = v.cc ? `<div><b>${v.cc.toLocaleString("ms-MY")}</b><span>cc</span></div>` : `<div><b>BEV</b><span>elektrik</span></div>`;
     return `<article class="model" data-kat="${v.kategori}" data-id="${v.id}">
-      <div class="model-fig photo">${v.kategori !== "ICE" ? `<span class="tag ${v.kategori === "NEV" ? "nev" : ""}">${v.kategori === "NEV" ? "NEV" : "Motosikal"}</span>` : ""}${fotoHTML(v, { link: false })}</div>
+      <div class="model-fig photo"><span class="tag t-${v.kategori === "ICE" ? v.badan : v.kategori.toLowerCase()}">${v.kategori === "NEV" ? "Elektrik" : v.kategori === "Motosikal" ? "Motosikal" : JENIS_BADAN[v.badan]}</span>${fotoHTML(v, { link: false })}</div>
       <h3>${v.model}</h3>
       <p class="maker">${v.jenama} · ${JENIS_BADAN[v.badan]}</p>
       <div class="stats">${third}<div><b>${v.kuasa}</b><span>PS</span></div><div><b>${v.tork}</b><span>Nm tork</span></div></div>

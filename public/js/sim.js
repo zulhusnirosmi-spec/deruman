@@ -123,17 +123,17 @@
 
       // Label
       const fs = o.compact ? Math.max(12, S * 0.045) : Math.max(12, S * 0.032);
-      g.fillStyle = "#A9B3BD"; g.font = `500 ${fs}px Barlow, sans-serif`; g.textBaseline = "middle";
+      g.fillStyle = "#A9B3BD"; g.font = `500 ${fs}px Lexend, sans-serif`; g.textBaseline = "middle";
       const lx = cx + bore / 2 + S * 0.03;
       g.strokeStyle = "#5F6973"; g.setLineDash([4, 4]); g.lineWidth = 1;
       [[tdc - pistonH * 0.45, "TMA"], [bdc - pistonH * 0.45, "TMB"]].forEach(([y, t]) => {
         g.beginPath(); g.moveTo(cx - bore / 2 - S * 0.03, y); g.lineTo(lx - 4, y); g.stroke(); g.fillText(t, lx, y);
       });
       g.setLineDash([]);
-      g.fillStyle = "#F3F5F7"; g.font = `600 ${o.compact ? fs * 1.5 : S * 0.06}px "Barlow Semi Condensed", sans-serif`; g.textAlign = "left";
+      g.fillStyle = "#F3F5F7"; g.font = `600 ${o.compact ? fs * 1.5 : S * 0.06}px "Baloo 2", sans-serif`; g.textAlign = "left";
       const tx = Math.max(16, W * 0.05), ty = Math.max(22, H * 0.07);
       g.fillText(STROKES[sIdx].nama, tx, ty);
-      g.font = `500 ${fs}px Barlow, sans-serif`; g.fillStyle = "#A9B3BD";
+      g.font = `500 ${fs}px Lexend, sans-serif`; g.fillStyle = "#A9B3BD";
       g.fillText(`Aci engkol ${Math.round(this.theta)}° · lejang ${sIdx + 1} daripada 4`, tx, ty + fs * 1.9);
     }
   }
