@@ -571,3 +571,28 @@ html.mudah #lab-layers, html.mudah #lab-ts { display: none; }
 @media (max-width: 900px) { .mode-chip { margin-left: auto; } .site-header .menu-btn { margin-left: .2rem; } }
 @media (max-width: 420px) { .brand small { display: none; } }
 .brand-mark { flex-shrink: 0; }
+
+/* ---------- Foto kenderaan ---------- */
+.foto { position: relative; margin: 0; }
+.foto img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 8px; background: var(--line); }
+.foto .foto-sil { display: none; }
+.foto.foto-fail img { display: none; }
+.foto.foto-fail .foto-sil, .foto-none { display: block; padding: var(--s-4) var(--s-3) 0; }
+.foto figcaption { font-size: .68rem; line-height: 1.3; color: var(--steel); margin-top: .3rem; }
+.foto figcaption a { color: inherit; text-decoration: none; }
+.foto figcaption a:hover { text-decoration: underline; }
+.foto.foto-fail figcaption { display: none; }
+.model-fig.photo { padding: 0; background: none; }
+.model-fig.photo .tag { z-index: 2; top: .6rem; left: .6rem; }
+.model-fig.photo.big img { aspect-ratio: 16 / 9; }
+.hero-car .foto img { border-radius: var(--radius-m); aspect-ratio: 16 / 9; box-shadow: 0 18px 40px rgba(0,0,0,.45); }
+.hero-car .foto figcaption { color: var(--steel-light); }
+.revving .hero-car .foto img { animation: shake .06s infinite alternate; }
+.lab-photo { width: 150px; flex: 0 0 150px; }
+.lab-photo img { aspect-ratio: 16 / 10; }
+.lab-photo figcaption { color: var(--steel-light); font-size: .62rem; }
+.lab-top { align-items: flex-start; }
+.lab-id { display: flex; gap: 1rem; align-items: center; flex: 1 1 420px; justify-content: flex-end; }
+.foto-credits { columns: 2 280px; font-size: .9rem; padding-left: 1.1rem; }
+.foto-credits li { break-inside: avoid; margin-bottom: .3rem; }
+@media (max-width: 640px) { .lab-id { justify-content: flex-start; } .lab-photo { width: 120px; flex-basis: 120px; } }

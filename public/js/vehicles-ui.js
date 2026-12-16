@@ -22,7 +22,7 @@
   function cardHTML(v) {
     const third = v.cc ? `<div><b>${v.cc.toLocaleString("ms-MY")}</b><span>cc</span></div>` : `<div><b>BEV</b><span>elektrik</span></div>`;
     return `<article class="model" data-kat="${v.kategori}" data-id="${v.id}">
-      <div class="model-fig">${v.kategori !== "ICE" ? `<span class="tag ${v.kategori === "NEV" ? "nev" : ""}">${v.kategori === "NEV" ? "NEV" : "Motosikal"}</span>` : ""}${carSVG(v.badan)}</div>
+      <div class="model-fig photo">${v.kategori !== "ICE" ? `<span class="tag ${v.kategori === "NEV" ? "nev" : ""}">${v.kategori === "NEV" ? "NEV" : "Motosikal"}</span>` : ""}${fotoHTML(v, { link: false })}</div>
       <h3>${v.model}</h3>
       <p class="maker">${v.jenama} · ${JENIS_BADAN[v.badan]}</p>
       <div class="stats">${third}<div><b>${v.kuasa}</b><span>PS</span></div><div><b>${v.tork}</b><span>Nm tork</span></div></div>
@@ -127,7 +127,7 @@
         <div class="sheet-main">
           <p class="maker" style="color:var(--steel);margin:0">${v.jenama}</p>
           <h2 style="margin-bottom:.5rem">${v.model}</h2>
-          <div style="max-width:420px;margin:1rem 0" class="model-fig">${carSVG(v.badan)}</div>
+          <div style="max-width:460px;margin:1rem 0" class="model-fig photo big">${fotoHTML(v, { w: 960, eager: true })}</div>
           <p>${v.info}</p>
           <table class="spec">${rows.map(r => `<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table>
           ${f}

@@ -218,6 +218,9 @@
             <li>OpenStax (CC BY) untuk asas fizik termodinamik.</li>
             <li>Freesound.org (pilih penapis lesen CC0) untuk rakaman bunyi enjin sebenar.</li>
           </ul>
+          <h3>Kredit foto kenderaan</h3>
+          <p>Foto kenderaan diambil dari Wikimedia Commons dan digunakan di bawah lesen Creative Commons masing-masing. Foto tidak diubah.</p>
+          <ul class="foto-credits" id="foto-credits"></ul>
           <p style="color:var(--steel);font-size:.95rem">Spesifikasi kenderaan dalam laman ini ialah anggaran untuk tujuan pendidikan; sila semak brosur rasmi pengeluar.</p>
         </section>
       </article>
@@ -225,6 +228,7 @@
   </section>
 </main>
 <script src="js/data.js"></script>
+<script src="js/silhouettes.js"></script>
 <script src="js/glosari.js"></script>
 <script src="js/app.js"></script>
 <script>
@@ -238,6 +242,8 @@
       body.querySelectorAll("tr").forEach(function (tr) { var ok = (!t || tr.dataset.t.indexOf(t) >= 0) && (!k || tr.dataset.k === k); tr.classList.toggle("hide", !ok); if (ok) n++; });
       document.getElementById("glos-empty").hidden = n > 0; }
     q.addEventListener("input", f); ks.addEventListener("change", f);
+    document.getElementById("foto-credits").innerHTML = KENDERAAN.filter(function (v) { return FOTO[v.id]; }).map(function (v) { var p = FOTO[v.id];
+      return '<li><b>' + v.jenama + ' ' + v.model + '</b>: <a href="' + fotoPage(v.id) + '" rel="noopener">' + p.by + '</a>, <a href="' + LESEN_URL[p.lic] + '" rel="license noopener">' + p.lic + '</a></li>'; }).join("");
   })();
 </script>
 <script>

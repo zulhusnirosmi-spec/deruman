@@ -164,6 +164,7 @@
 
   function onLoad(v, c, R, S) {
     $("#lab-summary").innerHTML = `<b>${v.jenama} ${v.model}</b> · ${v.enjin} · ${v.kuasa} PS · ${v.tork} Nm`;
+    $("#lab-photo").innerHTML = window.fotoHTML ? fotoHTML(v, { w: 320, eager: true }) : "";
     setPower(true);
     power.hidden = c.ev; $("#lab-mode").hidden = !c.ev; $("#lab-sound").hidden = c.ev;
     $$("#lab-mode button").forEach((x, i) => x.setAttribute("aria-pressed", i === 0));

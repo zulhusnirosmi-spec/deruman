@@ -12,7 +12,7 @@
   const kind = $("#hero-studio [data-kind]");
   function choose(v) {
     sel = v;
-    $("#hero-car").innerHTML = carSVG(v.badan);
+    $("#hero-car").innerHTML = fotoHTML(v, { w: 960, eager: true, cls: "hero-photo" });
     kind.textContent = VehiclesUI.KIND[v.bunyi.jenis];
     document.querySelectorAll("#hero-picker .chip").forEach(c => c.setAttribute("aria-pressed", c.dataset.id === v.id));
     studio.change();
