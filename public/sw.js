@@ -1,9 +1,9 @@
 /* Service worker Deruman: simpan halaman untuk kegunaan luar talian */
-const CACHE = "deruman-v2";
+const CACHE = "deruman-v3";
 const CORE = [
-  "./", "index.html", "kenderaan.html", "enjin.html", "nota.html", "kuiz.html",
+  "./", "index.html", "kenderaan.html", "enjin.html", "makmal.html", "nota.html", "kuiz.html",
   "css/style.css", "js/data.js", "js/silhouettes.js", "js/engine-audio.js", "js/gauge.js", "js/sim.js",
-  "js/vehicles-ui.js", "js/app.js", "js/home.js", "js/kenderaan.js", "js/enjin.js", "js/engine3d.js", "js/quiz.js",
+  "js/vehicles-ui.js", "js/app.js", "js/home.js", "js/kenderaan.js", "js/enjin.js", "js/engine-lab.js", "js/makmal.js", "js/engine3d.js", "js/quiz.js",
   "manifest.webmanifest", "img/icon.svg", "img/icon-192.png", "img/icon-512.png"
 ];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });

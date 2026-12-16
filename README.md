@@ -64,3 +64,6 @@ Setiap kali kod di GitHub (branch `main`) dikemas kini, Cloudflare akan deploy s
 ## Penafian
 Spesifikasi kenderaan ialah anggaran untuk tujuan pendidikan; semak brosur rasmi pengeluar.
 Bunyi enjin dijana secara digital (Web Audio API) berdasarkan bilangan silinder dan rpm, bukan rakaman sebenar.
+
+## Makmal enjin
+`public/makmal.html` + `js/engine-lab.js`: simulasi skematik setiap model (3/4 silinder, turbo, diesel, motosikal, EV) dengan aliran bahan api, udara, ekzos dan minyak, serta tooltip komponen. Pautan terus: `makmal.html?m=myvi`.

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Makmal enjin — Deruman</title>
+  <meta name="description" content="Simulasi enjin bagi setiap model kenderaan di Malaysia: aliran bahan api, udara, ekzos dan minyak enjin, serta maklumat setiap komponen apabila kursor dihalakan.">
+  <meta name="theme-color" content="#1E2329">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="img/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/icon-192.png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow@5/400.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow@5/500.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow-semi-condensed@5/500.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow-semi-condensed@5/600.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow-semi-condensed@5/700.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="makmal">
+<main id="main">
+  <header class="page-head">
+    <div class="wrap">
+      <h1>Makmal enjin</h1>
+      <p class="lead">Pilih satu model, tekan pedal, dan lihat bagaimana bahan api, udara, ekzos dan minyak enjin mengalir. Halakan kursor ke mana-mana komponen untuk mengetahui fungsinya.</p>
+    </div>
+  </header>
+
+  <section class="section-tight dark lab-section" id="makmal">
+    <div class="wrap">
+      <div class="lab-top">
+        <div class="lab-pick">
+          <label class="sr-only" for="lab-model">Pilih model kenderaan</label>
+          <button class="btn btn-ghost btn-small" id="lab-prev" aria-label="Model sebelumnya">&#8592;</button>
+          <select class="select" id="lab-model"></select>
+          <button class="btn btn-ghost btn-small" id="lab-next" aria-label="Model seterusnya">&#8594;</button>
+        </div>
+        <p class="lab-summary" id="lab-summary"></p>
+      </div>
+
+      <div class="lab">
+        <div class="lab-stage" id="lab-stage">
+          <svg id="lab-svg" viewBox="0 0 1000 700" role="group" aria-label="Rajah skematik enjin yang bergerak. Gunakan Tab untuk memilih komponen."></svg>
+          <div class="lab-tip" id="lab-tip" role="tooltip" hidden></div>
+          <div class="lab-flags" id="lab-flags" aria-live="polite"></div>
+          <p class="lab-hint" id="lab-hint">Halakan kursor ke komponen, atau ketik pada skrin sentuh</p>
+        </div>
+
+        <aside class="lab-side" aria-label="Kawalan dan bacaan">
+          <div class="lab-box">
+            <div class="lab-ctrl-row" id="lab-power-row">
+              <button class="btn btn-primary btn-small" id="lab-power" aria-pressed="true">Matikan enjin</button>
+              <button class="btn btn-ghost btn-small" id="lab-sound" aria-pressed="false">Bunyi: mati</button>
+            </div>
+            <div class="seg" id="lab-mode" role="group" aria-label="Mod kenderaan elektrik" hidden>
+              <button aria-pressed="true" data-lmode="drive">Memandu</button><button aria-pressed="false" data-lmode="regen">Regenerasi</button><button aria-pressed="false" data-lmode="charge">Mengecas</button>
+            </div>
+            <div class="control" style="margin-top:1rem"><label for="lab-thr"><span id="lab-thr-name">Pedal pendikit</span> <span id="lab-thr-v">0%</span></label><input id="lab-thr" type="range" min="0" max="100" value="0"></div>
+            <button class="rev-btn" type="button" id="lab-rev"><span class="dot"></span>Tahan: pecut penuh</button>
+            <div class="control" style="margin-top:1rem"><label>Kelajuan gerakan</label>
+              <div class="seg" id="lab-ts" role="group" aria-label="Kelajuan gerakan"><button aria-pressed="false" data-ts="0.02">Sangat perlahan</button><button aria-pressed="true" data-ts="0.05">Perlahan</button><button aria-pressed="false" data-ts="0.12">Sederhana</button></div>
+            </div>
+          </div>
+
+          <div class="lab-box lab-read" aria-live="off">
+            <div class="lab-rpm"><b id="r-rpm">0</b><span id="r-rpm-u">rpm</span></div>
+            <div class="lab-sub" id="r-sub"></div>
+            <div class="lab-strokes" id="r-strokes"></div>
+            <div class="lab-bars" id="r-bars"></div>
+          </div>
+
+          <div class="lab-box">
+            <div class="lab-layers" role="group" aria-label="Lapisan aliran">
+              <label><input type="checkbox" data-layer="fuel" checked><i class="sw fuel"></i>Bahan api</label>
+              <label><input type="checkbox" data-layer="air" checked><i class="sw air"></i>Udara</label>
+              <label><input type="checkbox" data-layer="exh" checked><i class="sw exh"></i>Ekzos</label>
+              <label><input type="checkbox" data-layer="oil" checked><i class="sw oil"></i>Minyak enjin</label>
+              <label><input type="checkbox" data-layer="lbl" checked>Label</label>
+            </div>
+          </div>
+
+          <div class="lab-box lab-info" id="lab-info"><b>Komponen dipilih</b><p>Ketik atau tekan Enter pada satu komponen untuk menyimpan maklumatnya di sini.</p></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head"><h2>Apa yang berbeza pada model ini?</h2><p id="lab-diff-sub">Rajah ini dilukis daripada data model yang anda pilih.</p></div>
+      <div class="two-col">
+        <div><h3>Ciri enjin</h3><ul id="lab-diff"></ul></div>
+        <div><h3>Cuba sendiri</h3><ol class="lab-tasks" id="lab-tasks"></ol></div>
+      </div>
+      <p class="studio-note" style="margin-top:2rem">Rajah ini ialah skema pembelajaran, bukan lukisan kejuruteraan. Saiz, kedudukan dan kelajuan gerakan dipermudahkan, dan gerakan sengaja diperlahankan. Spesifikasi kenderaan ialah angka anggaran daripada pengeluar.</p>
+    </div>
+  </section>
+</main>
+<script src="js/data.js"></script>
+<script src="js/silhouettes.js"></script>
+<script src="js/engine-audio.js"></script>
+<script src="js/app.js"></script>
+<script src="js/engine-lab.js"></script>
+<script src="js/makmal.js"></script>
+</body>
+</html>

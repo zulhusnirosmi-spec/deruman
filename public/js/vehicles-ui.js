@@ -28,7 +28,7 @@
       <div class="stats">${third}<div><b>${v.kuasa}</b><span>PS</span></div><div><b>${v.tork}</b><span>Nm tork</span></div></div>
       <div class="model-actions">
         <button class="play-mini" aria-pressed="false" data-play="${v.id}">${icoPlay}<span>Dengar enjin</span></button>
-        <a class="link" href="#" data-detail="${v.id}">Butiran</a>
+        <a class="link" href="#" data-detail="${v.id}">Butiran</a><a class="link" href="makmal.html?m=${v.id}">Simulasi enjin</a>
       </div>
     </article>`;
   }
@@ -131,6 +131,7 @@
           <p>${v.info}</p>
           <table class="spec">${rows.map(r => `<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table>
           ${f}
+          <p style="margin-top:1rem"><a class="btn btn-primary btn-small" href="makmal.html?m=${v.id}">Buka simulasi enjin ${v.model}</a></p>
           ${v.rakaman ? `<p style="margin-top:1rem"><b>Rakaman sebenar:</b></p><audio controls src="${v.rakaman}" style="width:100%"></audio>` : ""}
         </div>
         <div class="sheet-side"><h3>Studio bunyi</h3>${studioHTML(false)}</div>
