@@ -36,7 +36,7 @@
       turbo: j === "turbo" || j === "diesel",
       vvt: /VVT|VTEC/i.test(txt), vtec: /VTEC/i.test(txt),
       pmsm: /magnet kekal/i.test(txt),
-      inj: j === "diesel" ? "rail" : /TGDi|VTEC Turbo/i.test(txt) ? "direct" : "port",
+      inj: j === "diesel" ? "rail" : /TGDi|1\.5TD|VTEC Turbo/i.test(txt) ? "direct" : "port",
       cool: /penyejukan udara/i.test(txt) ? "udara" : "cecair",
       rwd: v.badan === "pikap",
       red: v.bunyi.redline, idle: v.bunyi.idle || 0

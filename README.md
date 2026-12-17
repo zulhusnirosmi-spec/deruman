@@ -68,9 +68,12 @@ Bunyi enjin dijana secara digital (Web Audio API) berdasarkan bilangan silinder 
 ## Makmal enjin
 `public/makmal.html` + `js/engine-lab.js`: simulasi skematik setiap model (3/4 silinder, turbo, diesel, motosikal, EV) dengan aliran bahan api, udara, ekzos dan minyak, serta tooltip komponen. Pautan terus: `makmal.html?m=myvi`.
 
-## Garaj 3D (halaman utama)
+## Garaj foto (halaman utama)
 
-- `public/js/garaj3d.js`: kereta 3D yang terurai menjadi zarah di bawah kursor (hero) dan rak kenderaan yang berpusing ikut kursor.
-- Teknik diadaptasi daripada [MengTo/Skills](https://github.com/MengTo/Skills) (`hover-particle-dissolve`, `3d-feature-objects`), lesen MIT.
-- Three.js r149 disimpan di `public/js/vendor/three.min.js` (lesen MIT, lihat `THREE-LICENSE.txt`).
-- Model kenderaan dibina daripada siluet sisi setiap jenis badan dalam `silhouettes.js`. Jika peranti tiada WebGL, foto kenderaan dipaparkan.
+- `public/js/garaj-foto.js`: foto sebenar kenderaan (Wikimedia Commons) yang terurai menjadi zarah piksel di bawah kursor (hero) dan rak foto yang condong mengikut kursor. Kanvas 2D sahaja, tiada WebGL.
+- Idea kesan zarah diilhamkan oleh [MengTo/Skills](https://github.com/MengTo/Skills) (`hover-particle-dissolve`, `3d-feature-objects`), lesen MIT.
+- Foto dihidang melalui Worker (`/foto/<id>-960.jpg`) supaya kanvas boleh membaca pikselnya.
+
+## Sumber spesifikasi
+
+Angka enjin (cc, PS/kW, Nm) dalam `public/js/data.js` disemak dengan laman web atau brosur rasmi setiap pengeluar pada 17 Disember 2026. Setiap kenderaan ada medan `sumber` dengan pautan rujukan: Perodua (perodua.com.my), Proton (proton.com, emas.proton.com), Honda Malaysia (honda.com.my), UMW Toyota (toyota.com.my), Isuzu Malaysia (isuzu.net.my), BYD Malaysia (byd.com), Hong Leong Yamaha (yamaha-motor.com.my) dan Boon Siew Honda (boonsiewhonda.com.my). Foto Saga, X50, X70, S70 dan Hilux menunjukkan versi lebih awal kerana foto bebas lesen model terbaharu belum ada; kapsyen foto menyatakannya.

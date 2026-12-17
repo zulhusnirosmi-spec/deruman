@@ -183,7 +183,7 @@
     { k: ["4 lejang", "empat lejang", "kitar otto", "lejang", "four stroke"], a: "Enjin 4 lejang melengkapkan satu kitar dalam 4 pergerakan omboh (2 pusingan aci engkol):\n1. Sedutan: injap masuk buka, omboh turun, campuran udara dan bahan api masuk.\n2. Mampatan: kedua-dua injap tutup, omboh naik memampatkan campuran.\n3. Kuasa: palam pencucuh menyalakan campuran, letupan menolak omboh ke bawah.\n4. Ekzos: injap ekzos buka, omboh naik menolak gas keluar.\nCuba simulasi di halaman Enjin & simulasi." },
     { k: ["2 lejang", "dua lejang", "two stroke"], a: "Enjin 2 lejang melengkapkan kitar dalam 2 pergerakan omboh (1 pusingan aci engkol). Ia ringkas dan ringan tetapi kurang cekap dan lebih mencemar kerana minyak pelincir dibakar bersama bahan api. Dulu biasa pada motosikal seperti Yamaha RXZ." },
     { k: ["diesel", "cucuhan mampatan", "beza petrol diesel", "petrol dan diesel"], a: "Enjin diesel menyala melalui mampatan: udara dimampatkan sehingga sangat panas (nisbah mampatan kira-kira 15:1 hingga 20:1), kemudian diesel disuntik dan terbakar sendiri. Tiada palam pencucuh. Enjin petrol pula memampatkan campuran udara-petrol (kira-kira 10:1 hingga 13:1) dan menyalakannya dengan palam pencucuh. Diesel memberi tork tinggi pada rpm rendah, sebab itu ia digunakan pada pikap seperti Toyota Hilux dan Isuzu D-Max." },
-    { k: ["turbo", "pengecas turbo", "turbocharger", "tgdi"], a: "Pengecas turbo menggunakan gas ekzos untuk memutar turbin, yang memutar pemampat dan memaksa lebih banyak udara masuk ke silinder. Lebih udara bermakna lebih banyak bahan api boleh dibakar, jadi enjin kecil boleh menghasilkan kuasa besar. Contoh: Proton X50 1.5 TGDi 3 silinder menghasilkan kira-kira 177 PS." },
+    { k: ["turbo", "pengecas turbo", "turbocharger", "tgdi"], a: "Pengecas turbo menggunakan gas ekzos untuk memutar turbin, yang memutar pemampat dan memaksa lebih banyak udara masuk ke silinder. Lebih udara bermakna lebih banyak bahan api boleh dibakar, jadi enjin kecil boleh menghasilkan kuasa besar. Contoh: enjin 1.0L turbo 3 silinder Perodua Ativa menghasilkan 98 PS, setanding enjin 1.5L tanpa turbo (Myvi 1.5: 103 PS)." },
     { k: ["hibrid", "hybrid", "hev", "phev", "e:hev"], a: "Kenderaan hibrid menggabungkan enjin pembakaran dalam dan motor elektrik.\n• HEV: bateri dicas oleh enjin dan brek regeneratif (cth Honda City e:HEV).\n• PHEV: bateri lebih besar dan boleh dicas melalui palam.\n• EREV/range extender: enjin hanya menjana elektrik untuk motor." },
     { k: ["ev", "elektrik", "kereta elektrik", "bev", "bateri", "motor elektrik"], a: "Kenderaan elektrik bateri (BEV) menggunakan motor elektrik yang dikuasakan bateri. Tiada enjin pembakaran, tiada ekzos dan tiada kotak gear berbilang kelajuan. Tork maksimum tersedia serta-merta dari 0 rpm. Contoh di Malaysia: Proton e.MAS 7 dan BYD Atto 3. Bunyi yang kedengaran ialah dengungan motor dan bunyi tayar." },
     { k: ["sesaran", "cc", "kapasiti enjin", "displacement"], a: "Sesaran enjin = π/4 × D² × L × N\nD = diameter lubang silinder, L = panjang lejang, N = bilangan silinder.\nContoh enjin 2NR-VE (Myvi 1.5): D = 7.25 cm, L = 9.06 cm, N = 4 → 0.7854 × 52.56 × 9.06 × 4 ≈ 1496 cc." },
@@ -218,12 +218,12 @@
     }
     const v = uniq[0], name = `${v.jenama} ${v.model}`;
     if (/\b(cc|sesaran|kapasiti)\b/.test(q)) return v.cc ? `${name} mempunyai sesaran ${v.cc} cc (${v.enjin}).` : `${name} ialah kenderaan elektrik, jadi tiada sesaran enjin (cc).`;
-    if (/\b(kuasa|hp|ps|kw)\b/.test(q)) return `${name} menghasilkan kira-kira ${v.kuasa} PS (${(v.kuasa * 0.7355).toFixed(0)} kW).`;
-    if (/\btork|nm\b/.test(q)) return `${name} menghasilkan tork kira-kira ${v.tork} Nm.`;
+    if (/\b(kuasa|hp|ps|kw)\b/.test(q)) return `${name} menghasilkan ${v.kuasa} PS (${v.kw || (v.kuasa * 0.7355).toFixed(0)} kW)${v.sumber ? ` mengikut ${v.sumber.nama}` : ""}.`;
+    if (/\btork|nm\b/.test(q)) return `${name} menghasilkan tork maksimum ${v.tork} Nm${v.sumber ? ` mengikut ${v.sumber.nama}` : ""}.`;
     if (/\b(gear|transmisi|kotak gear|cvt|dct)\b/.test(q)) return `${name} menggunakan transmisi ${v.transmisi}.`;
     if (/\b(minyak|bahan api|petrol|diesel|ron)\b/.test(q)) return `${name} menggunakan ${v.bahanApi}.`;
     if (/\b(silinder)\b/.test(q)) return v.silinder ? `${name} mempunyai ${v.silinder} silinder.` : `${name} tiada silinder kerana ia digerakkan motor elektrik.`;
-    return `${name} (${window.JENIS_BADAN[v.badan]})\n• Enjin: ${v.enjin}\n• Kuasa: ${v.kuasa} PS, tork ${v.tork} Nm\n• Transmisi: ${v.transmisi}\n• Bahan api: ${v.bahanApi}\n${v.info}\nAnda boleh dengar bunyi enjinnya di halaman Kenderaan.`;
+    return `${name} (${window.JENIS_BADAN[v.badan]})\n• Enjin: ${v.enjin}\n• Kuasa: ${v.kuasa} PS, tork ${v.tork} Nm\n• Transmisi: ${v.transmisi}\n• Bahan api: ${v.bahanApi}\n${v.info}\n${v.sumber ? `Sumber: ${v.sumber.nama}\n` : ""}Anda boleh dengar bunyi enjinnya di halaman Kenderaan.`;
   }
 
   function localAnswer(text) {

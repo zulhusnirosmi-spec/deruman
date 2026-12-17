@@ -622,9 +622,21 @@ input[type=range] { accent-color: var(--oren); }
 .g-badan { display: inline-block; font: 700 .75rem var(--f-body); letter-spacing: .12em; text-transform: uppercase; color: var(--cat); filter: brightness(1.25); }
 .g-head h3 { color: #fff; font-size: 1.8rem; margin: .3rem 0 .15rem; }
 .g-head p { color: #9FB0C6; font-size: .9rem; margin: 0; }
-.g-model { aspect-ratio: 4 / 3; }
-.g-model canvas { width: 100%; height: 100%; display: block; }
-.g-model .foto { margin: 1rem; }
+.g-model { --rx: 0deg; --ry: 0deg; --gx: 50%; --gy: 50%; position: relative; margin: 1rem 1.2rem .4rem; perspective: 900px; }
+.g-model .foto { margin: 0; transform: rotateY(var(--rx)) rotateX(var(--ry)); transform-style: preserve-3d; transition: transform .45s cubic-bezier(.2,.7,.2,1); }
+.g-model.condong .foto { transition: transform .08s linear; }
+.g-model .foto img { aspect-ratio: 4 / 3; border-radius: 14px; border: 1px solid #2A3650; box-shadow: 0 16px 34px rgba(0,0,0,.5); background: #0B1222; }
+.g-model .foto figcaption { color: #7E8DA6; margin-top: .45rem; }
+.g-kilau { position: absolute; left: 0; right: 0; top: 0; aspect-ratio: 4 / 3; border-radius: 14px; pointer-events: none; opacity: 0; transition: opacity .3s;
+  background: radial-gradient(circle at var(--gx) var(--gy), rgba(255,255,255,.28), rgba(44,213,242,.08) 35%, transparent 60%); mix-blend-mode: screen;
+  transform: rotateY(var(--rx)) rotateX(var(--ry)); }
+.g-model.condong .g-kilau { opacity: 1; transition: opacity .15s, transform .08s linear; }
+.g-enjin { color: #9FB0C6; font-size: .82rem; line-height: 1.4; margin: 0 1.4rem .8rem; }
+.g-enjin a { color: var(--cyan); }
+.pentas-kredit { text-align: center; font-size: .72rem; color: #7E8DA6; margin: .5rem 0 0; position: relative; z-index: 2; }
+.pentas-kredit a { color: #9FB0C6; }
+.sumber { font-size: .85rem; margin: .6rem 0 0; }
+.sumber a { font-weight: 600; }
 .g-kaki { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; padding: 0 1.2rem 1.2rem; margin-top: -.4rem; }
 .g-kaki .play-mini { font-size: .92rem; }
 

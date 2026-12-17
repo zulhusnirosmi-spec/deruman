@@ -117,7 +117,7 @@
     const rows = [
       ["Pengeluar", v.jenama], ["Jenis badan", JENIS_BADAN[v.badan]], ["Kategori", v.kategori === "NEV" ? "Kenderaan tenaga baharu (EV)" : v.kategori === "ICE" ? "Enjin pembakaran dalam" : "Motosikal"],
       ["Enjin / motor", v.enjin], ["Sesaran", v.cc ? `${v.cc} cc` : "Tiada (elektrik)"], ["Silinder", v.silinder || "Tiada"],
-      ["Kuasa maksimum", `${v.kuasa} PS (≈ ${(v.kuasa * 0.7355).toFixed(0)} kW)`], ["Tork maksimum", `${v.tork} Nm`],
+      ["Kuasa maksimum", `${v.kuasa} PS (${v.kw || (v.kuasa * 0.7355).toFixed(0)} kW)`], ["Tork maksimum", `${v.tork} Nm`],
       ["Transmisi", v.transmisi], ["Bahan api", v.bahanApi]
     ];
     const f = v.silinder ? `<div class="formula"><b>Kira sendiri:</b> pada idle ${v.bunyi.idle} rpm, frekuensi letupan = (${v.bunyi.idle} ÷ 60) × (${v.silinder} ÷ 2) = <b>${firing(v, v.bunyi.idle).toFixed(1)} Hz</b>. Tekan pedal dan lihat nilai ini naik dalam studio bunyi.</div>`
@@ -130,6 +130,7 @@
           <div style="max-width:460px;margin:1rem 0" class="model-fig photo big">${fotoHTML(v, { w: 960, eager: true })}</div>
           <p>${v.info}</p>
           <table class="spec">${rows.map(r => `<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table>
+          ${v.sumber ? `<p class="sumber">Sumber spesifikasi: <a href="${v.sumber.url}" target="_blank" rel="noopener">laman rasmi ${v.sumber.nama}</a></p>` : ""}
           ${f}
           <p style="margin-top:1rem"><a class="btn btn-primary btn-small" href="makmal.html?m=${v.id}">Buka simulasi enjin ${v.model}</a></p>
           ${v.rakaman ? `<p style="margin-top:1rem"><b>Rakaman sebenar:</b></p><audio controls src="${v.rakaman}" style="width:100%"></audio>` : ""}

@@ -18,18 +18,18 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/baloo-2@5/800.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/orbitron@5/800.css">
   <link rel="stylesheet" href="css/style.css?v=12">
-  <link rel="stylesheet" href="css/ceria.css?v=15">
+  <link rel="stylesheet" href="css/ceria.css?v=16">
 </head>
 <body data-page="home">
 <main id="main">
 
-  <!-- Hero: garaj malam dengan kereta 3D -->
+  <!-- Hero: garaj malam dengan foto sebenar yang terurai menjadi zarah -->
   <section class="hero hero-malam" id="hero">
     <div class="langit" aria-hidden="true"><i class="bintang"></i><i class="cahaya c1"></i><i class="cahaya c2"></i><i class="cahaya c3"></i><i class="lantai"></i></div>
     <div class="wrap hero-grid">
       <div class="hero-teks">
         <h1>Kenali kereta di jalan raya kita.</h1>
-        <p class="lead on-dark">Halakan kursor ke kereta: badannya terurai menjadi zarah dan bercantum semula. Pilih kenderaan lain, kemudian dengar bunyi enjinnya di bawah.</p>
+        <p class="lead on-dark">Ini foto kenderaan sebenar. Halakan kursor ke foto: ia terurai menjadi zarah dan bercantum semula. Pilih kenderaan lain, kemudian dengar bunyi enjinnya di bawah.</p>
         <div style="display:flex;gap:.8rem;flex-wrap:wrap">
           <a class="btn btn-primary" href="#mula">Mula belajar</a>
           <a class="btn btn-ghost" href="#studio">Dengar enjin</a>
@@ -39,13 +39,14 @@
       <div class="pentas">
         <div class="studio-picker" id="hero-picker" role="group" aria-label="Pilih kenderaan"></div>
         <div class="pentas-3d">
-          <canvas id="car3d" role="img" aria-label="Model 3D kenderaan yang terurai menjadi zarah apabila disentuh"></canvas>
+          <canvas id="car3d" role="img" aria-label="Foto sebenar kenderaan yang terurai menjadi zarah apabila disentuh"></canvas>
           <div class="hero-car" id="hero-car" hidden></div>
         </div>
         <div class="pentas-bar">
           <span class="pentas-nama" id="car-name"></span>
-          <button type="button" class="pil" id="btn-urai" aria-pressed="false">Uraikan kereta</button>
+          <button type="button" class="pil" id="btn-urai" aria-pressed="false">Uraikan foto</button>
         </div>
+        <p class="pentas-kredit" id="car-kredit"></p>
       </div>
     </div>
   </section>
@@ -80,13 +81,13 @@
     </div>
   </section>
 
-  <!-- Garaj 3D -->
+  <!-- Garaj: rak foto kenderaan sebenar -->
   <section class="section garaj" id="model">
     <div class="garaj-latar" aria-hidden="true"></div>
     <div class="wrap">
       <div class="section-head">
-        <h2>Garaj 3D: enam bentuk badan kenderaan</h2>
-        <p>Halakan kursor pada kad dan gerakkan ke kiri atau kanan untuk memusingkan kenderaan. Pada telefon, tekan Pusing.</p>
+        <h2>Garaj: enam bentuk badan kenderaan</h2>
+        <p>Foto kenderaan sebenar, dengan angka enjin daripada laman rasmi setiap pengeluar. Gerakkan kursor di atas kad untuk mencondongkan foto.</p>
       </div>
       <div class="garaj-grid" id="garaj-grid"></div>
       <p style="margin-top:2.5rem"><a class="btn btn-ghost" href="kenderaan.html">Lihat semua 18 kenderaan dan bandingkan</a></p>
@@ -163,16 +164,15 @@
   </section>
 
 </main>
-<script src="js/data.js"></script>
+<script src="js/data.js?v=16"></script>
 <script src="js/silhouettes.js"></script>
 <script src="js/engine-audio.js"></script>
 <script src="js/gauge.js"></script>
 <script src="js/sim.js"></script>
-<script src="js/vehicles-ui.js"></script>
-<script src="js/app.js?v=12"></script>
-<script src="js/vendor/three.min.js"></script>
-<script src="js/garaj3d.js?v=14"></script>
-<script src="js/home.js?v=15"></script>
+<script src="js/vehicles-ui.js?v=16"></script>
+<script src="js/app.js?v=16"></script>
+<script src="js/garaj-foto.js?v=16"></script>
+<script src="js/home.js?v=16"></script>
 <script>
   (function () {
     var S = (window.Deruman && Deruman.S) || { visited: [] }, done = 0;

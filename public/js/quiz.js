@@ -25,10 +25,10 @@
     ] },
     { id: "t3", nama: "Tahap 3: Kenderaan Malaysia", desc: "Kereta nasional, pikap, EV dan motosikal tempatan.", qs: [
       ["Apakah kenderaan elektrik bateri pertama Proton?", ["e.MAS 7", "X90", "Persona", "S70"], 0, "Proton e.MAS 7 ialah BEV pertama di bawah jenama Proton."],
-      ["Berapakah bilangan silinder enjin 1.5 TGDi Proton X50?", ["3", "4", "6", "2"], 0, "Enjin 1.5 TGDi ialah 3 silinder sebaris dengan turbo."],
+      ["Berapakah bilangan silinder enjin 1.0L turbo Perodua Ativa?", ["3", "4", "6", "2"], 0, "Enjin 1KR-VE Turbo Ativa ialah 3 silinder sebaris, 998 cc."],
       ["Perodua Myvi menggunakan transmisi jenis…", ["D-CVT", "7DCT", "Manual 6 kelajuan", "Automatik 4 kelajuan"], 0, "D-CVT ialah CVT dengan laluan gear tambahan untuk kelajuan tinggi."],
       ["Pikap manakah menggunakan enjin turbodiesel 2.8 liter?", ["Toyota Hilux", "Proton X70", "Honda City", "Perodua Alza"], 0, "Toyota Hilux 2.8 menggunakan enjin 1GD-FTV."],
-      ["Model Perodua pertama yang menggunakan pengecas turbo ialah…", ["Ativa", "Axia", "Bezza", "Alza"], 0, "Perodua Ativa menggunakan enjin 1.0L 1KR-VET turbo."],
+      ["Model Perodua pertama yang menggunakan pengecas turbo ialah…", ["Ativa", "Axia", "Bezza", "Alza"], 0, "Perodua Ativa menggunakan enjin 1.0L 1KR-VE Turbo."],
       ["Berapakah bilangan silinder enjin Yamaha Y15ZR?", ["1", "2", "3", "4"], 0, "Y15ZR menggunakan enjin 150cc satu silinder."],
       ["Proton X50 dibangunkan berasaskan platform pengeluar…", ["Geely", "Toyota", "Honda", "Daihatsu"], 0, "X50 berasaskan platform BMA Geely."],
       ["Kenderaan manakah tidak mempunyai sesaran enjin (cc)?", ["BYD Atto 3", "Honda EX5", "Proton Saga", "Isuzu D-Max"], 0, "Atto 3 ialah kenderaan elektrik bateri; ia menggunakan motor, bukan enjin."]
@@ -38,7 +38,8 @@
 
   const GROUPS = [
     { label: "Petrol 4 silinder", ids: ["myvi", "city", "vios", "saga"] },
-    { label: "Petrol 3 silinder turbo", ids: ["x50", "s70", "ativa"] },
+    { label: "Petrol 3 silinder turbo", ids: ["ativa"] },
+    { label: "Petrol 4 silinder turbo", ids: ["x50", "s70", "civicr"] },
     { label: "Turbodiesel 4 silinder", ids: ["hilux", "dmax"] },
     { label: "Motosikal 1 silinder", ids: ["y15", "ex5"] },
     { label: "Motor elektrik", ids: ["atto3", "emas7"] }
