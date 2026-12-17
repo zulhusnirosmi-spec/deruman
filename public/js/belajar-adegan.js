@@ -155,7 +155,7 @@
     const L_ = { alir: [] };
     if (lap === "bahanapi") {
       const tG = g(bel, "tangki"); rect(tG, -72, 388, 96, 80, "#fff", 12); rect(tG, -70, 418, 92, 48, PETROL, 10, null);
-      teks(bel, -24, 410, "Tangki", { class: "a-label" });
+      teks(tG, -24, 410, "Tangki", { class: "a-label" });
       const pG = g(bel, "pamBA"); rect(pG, -50, 424, 18, 36, LOGAM2, 4);
       const fG = g(bel, "penapisBA"); rect(fG, -52, 240, 22, 44, "#fff", 6); path(fG, "M-52,252 H-30 M-52,262 H-30 M-52,272 H-30", null, LOGAM3, 1.5);
       L_.alir.push(aliran(bel, "M-41,424 V284 M-41,240 V56 H141", PETROL, 4, "paipBA"));
@@ -341,7 +341,7 @@
     circ(tG, 300, 100, 34, "#F7C1B9");
     const roda1 = g(tG); for (let i = 0; i < 10; i++) path(roda1, "M0,-6 Q8,-18 0,-28", null, MERAH, 3, { transform: `rotate(${i * 36})` });
     circ(tG, 300, 100, 7, INK, null);
-    teks(akar, 300, 50, "Turbin", { class: "a-label" });
+    teks(tG, 300, 50, "Turbin", { class: "a-label" });
     /* aci */
     const aG = g(akar, "aciTurbo"); rect(aG, 290, 138, 20, 116, LOGAM2, 4); const aciPutar = path(aG, "M300,140 V252", null, INK, 2, { "stroke-dasharray": "6 6" });
     /* pemampat */
@@ -349,13 +349,13 @@
     circ(pG, 300, 292, 34, "#BFEFF6");
     const roda2 = g(pG); for (let i = 0; i < 10; i++) path(roda2, "M0,-6 Q-8,-18 0,-28", null, "#0796A8", 3, { transform: `rotate(${i * 36})` });
     circ(pG, 300, 292, 7, INK, null);
-    teks(akar, 300, 344, "Pemampat", { class: "a-label", x: 352 });
+    teks(pG, 300, 344, "Pemampat", { class: "a-label", x: 352 });
     /* penapis udara */
     const fG = g(akar, "penapisUdara"); rect(fG, 398, 268, 46, 48, "#fff", 8); for (let i = 0; i < 5; i++) path(fG, `M${404 + i * 8},274 V310`, null, LOGAM3, 1.5);
     /* penyejuk antara */
     const iG = g(akar, "penyejukAntara"); rect(iG, 150, 350, 112, 44, "#fff", 8);
     for (let i = 0; i < 9; i++) path(iG, `M${160 + i * 11},356 V388`, null, CYAN, 2);
-    teks(akar, 206, 412, "Penyejuk antara", { class: "a-label" });
+    teks(iG, 206, 412, "Penyejuk antara", { class: "a-label" });
     function lukis(theta, t, k) {
       const a = mod(theta, 360) * Math.PI / 180;
       const top = 150 + 40 + 40 * (1 - Math.cos(a)) / 2 + 10;
@@ -407,7 +407,7 @@
     teks(mG, 310, 226, "Motor", { class: "a-label" });
     /* penyongsang */
     const iG = g(akar, "penyongsang"); rect(iG, 190, 168, 72, 46, INK, 8); teks(iG, 226, 196, "DC ⇄ AC", { class: "a-label a-terang" });
-    teks(akar, 226, 160, "Penyongsang", { class: "a-label" });
+    teks(iG, 226, 160, "Penyongsang", { class: "a-label" });
     /* bateri */
     const bG = g(akar, "bateri"); rect(bG, 150, 262, 160, 66, "#fff", 10);
     const sel = []; for (let i = 0; i < 6; i++) sel.push(rect(bG, 160 + i * 24, 274, 18, 42, CYAN, 3, INK, 1.2));
