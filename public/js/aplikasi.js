@@ -250,6 +250,7 @@
     let r = {};
     if (pentas && adegan) r = pentas.lukis(theta, dt, keadaan) || {};
     else if (adegan2) r = adegan2.lukis(theta, masa, keadaan) || {};
+    $("#lencana").hidden = !r.lencana;
     $("#lencana b").textContent = r.lencana || "";
     $("#lencana span").textContent = r.sub || "";
   }
