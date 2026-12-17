@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/baloo-2@5/700.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/baloo-2@5/800.css">
   <link rel="stylesheet" href="css/belajar.css?v=2">
-  <link rel="stylesheet" href="css/aplikasi.css?v=1">
+  <link rel="stylesheet" href="css/aplikasi.css?v=2">
 </head>
 <body class="bel apl">
   <header class="bel-atas">
@@ -23,6 +23,7 @@
       <span class="bel-logo" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="18" r="11" fill="none" stroke="currentColor" stroke-width="3"/><path d="M16 18l6-7" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="16" cy="18" r="2.5" fill="currentColor"/></svg></span>
       <span>Deruman</span>
     </a>
+    <span class="apl-projek" title="Projek kursus VTE3023, UPSI"><small>Projek</small><b>VTE3023 · UPSI</b></span>
     <nav class="bel-nav" aria-label="Utama">
       <a href="kuiz.html">Kuiz</a>
       <a href="nota.html">Nota</a>
@@ -82,10 +83,10 @@
     <section class="bel-panel" aria-labelledby="tajuk">
       <h1 class="bel-tajuk" id="tajuk"></h1>
       <div class="bel-tab" role="tablist" aria-label="Bahagian pelajaran">
-        <button role="tab" data-tab="gambaran" aria-selected="true">Gambaran</button>
-        <button role="tab" data-tab="komponen" aria-selected="false">Komponen</button>
-        <button role="tab" data-tab="langkah" aria-selected="false">Langkah</button>
-        <button role="tab" data-tab="uji" aria-selected="false">Uji</button>
+        <button role="tab" data-tab="gambaran" aria-selected="true"><svg class="tab-ikon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5C3 4.7 3.7 4 4.5 4H10a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H3zM21 5.5c0-.8-.7-1.5-1.5-1.5H14a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h7z"/></svg>Gambaran</button>
+        <button role="tab" data-tab="komponen" aria-selected="false"><svg class="tab-ikon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>Komponen</button>
+        <button role="tab" data-tab="langkah" aria-selected="false"><svg class="tab-ikon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2"/><circle cx="4.5" cy="12" r="1.2"/><circle cx="4.5" cy="18" r="1.2"/></svg>Langkah</button>
+        <button role="tab" data-tab="uji" aria-selected="false"><svg class="tab-ikon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Uji</button>
       </div>
       <div class="bel-isi" id="isi" role="tabpanel" tabindex="0"></div>
       <footer class="bel-kaki">
@@ -98,6 +99,8 @@
     </section>
   </main>
 
+  <dialog class="apl-dialog" id="dialog-rajah" aria-label="Rajah diperbesar"><button type="button" class="dialog-tutup" aria-label="Tutup">×</button><div class="dialog-isi"></div></dialog>
+
   <section class="apl-chat" id="chat" aria-label="Chatbot Cikgu Enjin AI" hidden>
     <div class="apl-chat-kepala"><div><b>Cikgu Enjin AI</b><small id="chat-mod">Pembantu pembelajaran automotif</small></div><button type="button" id="chat-tutup" aria-label="Tutup chatbot">×</button></div>
     <div class="apl-chat-log" id="chat-log" aria-live="polite"></div>
@@ -107,16 +110,18 @@
 
   <script src="vendor/three.min.js"></script>
   <script src="js/kit3d.js?v=2"></script>
-  <script src="js/adegan3d-enjin.js?v=1"></script>
+  <script src="js/adegan3d-enjin.js?v=3"></script>
   <script src="js/adegan3d-sistem.js?v=1"></script>
-  <script src="js/adegan3d-kuasa.js?v=1"></script>
-  <script src="js/adegan3d-casis.js?v=1"></script>
+  <script src="js/adegan3d-kuasa.js?v=3"></script>
+  <script src="js/adegan3d-casis.js?v=2"></script>
+  <script src="js/adegan3d-baharu.js?v=1"></script>
   <script src="js/belajar-adegan.js?v=3"></script>
-  <script src="js/bab.js?v=1"></script>
-  <script src="js/pelajaran-1.js?v=1"></script>
+  <script src="js/bab.js?v=3"></script>
+  <script src="js/pelajaran-1.js?v=3"></script>
   <script src="js/pelajaran-2.js?v=1"></script>
   <script src="js/pelajaran-3.js?v=1"></script>
-  <script src="js/pelajaran-4.js?v=1"></script>
-  <script src="js/aplikasi.js?v=2"></script>
+  <script src="js/pelajaran-4.js?v=2"></script>
+  <script src="js/pelajaran-5.js?v=1"></script>
+  <script src="js/aplikasi.js?v=3"></script>
 </body>
 </html>

@@ -9,7 +9,10 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const kurangSistem = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const BABS = window.BAB, SEMUA = window.PELAJARAN.filter(p => BABS.some(b => b.id === p.bab));
-  SEMUA.sort((a, b) => BABS.findIndex(x => x.id === a.bab) - BABS.findIndex(x => x.id === b.bab));
+  const SUS = window.SUSUNAN || [];
+  SEMUA.forEach(p => { if ((window.NAMA_BARU || {})[p.id]) p.tajuk = NAMA_BARU[p.id]; if ((window.TAMBAHAN || []).includes(p.id)) p.tambahan = true; });
+  const kedudukanP = p => { const i = SUS.indexOf(p.id); return i < 0 ? 999 : i; };
+  SEMUA.sort((a, b) => (BABS.findIndex(x => x.id === a.bab) - BABS.findIndex(x => x.id === b.bab)) || (kedudukanP(a) - kedudukanP(b)));
 
   /* ---- simpanan ---- */
   const KUNCI = "deruman.v1", KUNCI_B = "deruman.belajar", KUNCI_T = "deruman.tetapan";
@@ -72,17 +75,66 @@
   }
   $$(".bel-tab button").forEach(b => b.addEventListener("click", () => tukarTab(b.dataset.tab)));
 
+  const IKON_BESAR = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const bingkai = (tajuk, isi, nota) => `<figure class="rajah"><div class="rajah-kepala"><figcaption class="rajah-tajuk">${tajuk}</figcaption><button type="button" class="rajah-besar" aria-label="Besarkan rajah: ${tajuk}">${IKON_BESAR}</button></div>${isi}${nota ? `<p class="rajah-nota">${nota}</p>` : ""}</figure>`;
   function rajah(r) {
-    if (r.jenis === "jadual") {
-      return `<figure class="rajah"><figcaption class="rajah-tajuk">${r.tajuk}</figcaption><div class="rajah-jadual"><table><thead><tr>${r.kepala.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${r.baris.map(b => `<tr>${b.map((c, i) => i ? `<td>${c}</td>` : `<th scope="row">${c}</th>`).join("")}</tr>`).join("")}</tbody></table></div>${r.nota ? `<p class="rajah-nota">${r.nota}</p>` : ""}</figure>`;
-    }
-    if (r.jenis === "lejang4") {
-      return `<figure class="rajah"><figcaption class="rajah-tajuk">${r.tajuk || "Empat lejang"}</figcaption><div class="rajah-empat" data-enjin="${r.enjin || "petrol"}"></div><p class="rajah-nota">${r.nota || ""}</p></figure>`;
-    }
-    if (r.jenis === "langkah") {
-      return `<figure class="rajah"><figcaption class="rajah-tajuk">${r.tajuk}</figcaption><ol class="rajah-aliran">${r.item.map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join("")}</ol>${r.nota ? `<p class="rajah-nota">${r.nota}</p>` : ""}</figure>`;
-    }
+    if (r.jenis === "jadual") return bingkai(r.tajuk, `<div class="rajah-jadual"><table><thead><tr>${r.kepala.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${r.baris.map(b => `<tr>${b.map((c, i) => i ? `<td>${c}</td>` : `<th scope="row">${c}</th>`).join("")}</tr>`).join("")}</tbody></table></div>`, r.nota);
+    if (r.jenis === "lejang4") return bingkai(r.tajuk || "Empat lejang", `<div class="rajah-empat" data-enjin="${r.enjin || "petrol"}"></div><p class="rajah-petunjuk"><span><i style="background:#8FDDEA"></i>Udara${r.enjin === "diesel" ? "" : " dan petrol"}</span><span><i style="background:#FF9100"></i>Terbakar</span><span><i style="background:#DF301C"></i>Gas ekzos</span></p>`, r.nota);
+    if (r.jenis === "langkah") return bingkai(r.tajuk, `<ol class="rajah-aliran">${r.item.map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join("")}</ol>`, r.nota);
+    if (r.jenis === "carta") return bingkai(r.tajuk || "Satu kitar, dua pusingan", `<div class="rajah-carta" tabindex="0" role="img" aria-label="Carta omboh dan injap sepanjang 720 darjah. Halakan tetikus atau gunakan kekunci anak panah untuk membaca."></div><p class="rajah-petunjuk"><span><i style="background:#1D2142"></i>Omboh</span><span><i style="background:#00B7CD"></i>Injap masuk</span><span><i style="background:#DF301C"></i>Injap ekzos</span><span><i style="background:#FFC83D"></i>Percikan</span></p>`, r.nota);
+    if (r.jenis === "gear2") return bingkai(r.tajuk || "Separuh kelajuan aci engkol", `<div class="rajah-gear">${svgGear2()}</div>`, r.nota);
     return "";
+  }
+  function svgGear2() {
+    const gigi = (cx, cy, r, n) => { let d = ""; for (let i = 0; i < n; i++) { const a0 = i / n * Math.PI * 2, da = Math.PI * 2 / n; [[a0, r - 6], [a0 + da * .2, r], [a0 + da * .5, r], [a0 + da * .7, r - 6]].forEach(([a, rr], k) => d += `${i || k ? "L" : "M"}${(cx + rr * Math.cos(a)).toFixed(1)},${(cy + rr * Math.sin(a)).toFixed(1)}`); } return d + "Z"; };
+    return `<svg viewBox="0 0 480 270" role="img" aria-label="Gear aci sesondol 24 gigi dipacu oleh gear aci engkol 12 gigi melalui tali sawat">
+      <path d="M144,90 L174,198 A36,36 0 0 0 246,198 L276,90 A66,66 0 0 0 144,90 Z" stroke="#2C3040" stroke-width="5" fill="none" stroke-dasharray="10 5"><animate attributeName="stroke-dashoffset" from="0" to="-60" dur="1.4s" repeatCount="indefinite"/></path>
+      <g><path d="${gigi(0, 0, 64, 24)}" fill="#FFC83D" stroke="#1D2142" stroke-width="2"/><circle r="14" fill="#fff" stroke="#1D2142" stroke-width="2"/><path d="M0,-14 V-52" stroke="#DF301C" stroke-width="5" stroke-linecap="round"/>
+        <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="8s" repeatCount="indefinite" additive="sum"/></g>
+      <g transform="translate(210,198)"><path d="${gigi(0, 0, 34, 12)}" fill="#FFC83D" stroke="#1D2142" stroke-width="2"/><circle r="8" fill="#fff" stroke="#1D2142" stroke-width="2"/><path d="M0,-8 V-26" stroke="#DF301C" stroke-width="4" stroke-linecap="round"/>
+        <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="4s" repeatCount="indefinite" additive="sum"/></g>
+      <text x="300" y="70" class="rg-t">Aci sesondol: 24 gigi</text><text x="300" y="88" class="rg-s">satu pusingan setiap kitar</text>
+      <text x="262" y="205" class="rg-t">Aci engkol: 12 gigi</text><text x="262" y="223" class="rg-s">dua pusingan setiap kitar</text>
+    </svg>`.replace('<g><path', '<g transform="translate(210,90)"><path');
+  }
+  function lukisCarta(el) {
+    const W = 600, H = 250, X0 = 70, X1 = 585, sx = a => X0 + (X1 - X0) * a / 720;
+    const RC = 0.22, L = 0.78, top = a => RC * Math.cos(a * Math.PI / 180) + Math.sqrt(L * L - Math.pow(RC * Math.sin(a * Math.PI / 180), 2));
+    const tmin = top(180), tmax = top(0);
+    const angkat = (a, o) => { const d = ((a - o) % 720 + 720) % 720; return d < 240 ? Math.pow(Math.sin(Math.PI * d / 240), 2) : 0; };
+    const baris = [["Omboh", 42, a => (top(a) - tmin) / (tmax - tmin), "#1D2142"], ["Injap masuk", 132, a => angkat(a, 710), "#00B7CD"], ["Injap ekzos", 206, a => angkat(a, 490), "#DF301C"]];
+    let svg = `<svg viewBox="0 0 ${W} ${H}">`;
+    ["Sedutan", "Mampatan", "Kuasa", "Ekzos"].forEach((n, i) => svg += `<rect x="${sx(i * 180)}" y="8" width="${sx(180) - sx(0)}" height="226" fill="${["#E6F7FA", "#F2FBFD", "#FFF0DD", "#FDE6E2"][i]}"/><text x="${sx(i * 180 + 90)}" y="22" class="rc-l" text-anchor="middle">${n}</text>`);
+    baris.forEach(([n, y0, f, w]) => {
+      let d = ""; for (let a = 0; a <= 720; a += 4) d += `${a ? "L" : "M"}${sx(a).toFixed(1)},${(y0 + 46 - f(a) * 46).toFixed(1)}`;
+      svg += `<text x="6" y="${y0 + 28}" class="rc-n">${n}</text><line x1="${X0}" x2="${X1}" y1="${y0 + 46}" y2="${y0 + 46}" stroke="#C9C2B0" stroke-dasharray="3 3"/><path d="${d}" fill="none" stroke="${w}" stroke-width="3"/>`;
+    });
+    svg += `<path d="M${sx(345)},40 l6,-10 l2,8 l7,-4" stroke="#E0A400" stroke-width="3" fill="none"/>`;
+    [0, 180, 360, 540, 720].forEach(a => svg += `<text x="${sx(a)}" y="248" class="rc-a" text-anchor="middle">${a}°</text>`);
+    svg += `<line class="rc-kursor" x1="0" x2="0" y1="8" y2="234" stroke="#FF9100" stroke-width="2"/><g class="rc-bacaan"><rect rx="6" width="210" height="44" fill="#1D2142"/><text x="8" y="18" class="rc-b1"></text><text x="8" y="35" class="rc-b2"></text></g></svg>`;
+    el.innerHTML = svg;
+    const s = $("svg", el), kur = $(".rc-kursor", el), bac = $(".rc-bacaan", el);
+    let sudut = 250;
+    const papar = a => {
+      sudut = Math.max(0, Math.min(720, a)); const x = sx(sudut);
+      kur.setAttribute("x1", x); kur.setAttribute("x2", x);
+      const lj = ["Sedutan", "Mampatan", "Kuasa", "Ekzos"][Math.min(3, Math.floor(sudut / 180))];
+      const om = Math.floor(sudut / 180) % 2 ? "omboh naik" : "omboh turun", im = angkat(sudut, 710) > 0.01 ? "buka" : "tutup", ie = angkat(sudut, 490) > 0.01 ? "buka" : "tutup";
+      $(".rc-b1", el).textContent = `${Math.round(sudut)}° · ${lj} · ${om}`; $(".rc-b2", el).textContent = `Injap masuk ${im} · injap ekzos ${ie}`;
+      bac.setAttribute("transform", `translate(${Math.min(x + 8, W - 215)},170)`);
+    };
+    s.addEventListener("pointermove", e => { const r = s.getBoundingClientRect(); papar(((e.clientX - r.left) / r.width * W - X0) / (X1 - X0) * 720); });
+    el.addEventListener("keydown", e => { if (e.key === "ArrowRight") { papar(sudut + 15); e.preventDefault(); } if (e.key === "ArrowLeft") { papar(sudut - 15); e.preventDefault(); } });
+    papar(sudut);
+  }
+  function hidupkanRajah(akar) {
+    $$(".rajah-empat", akar).forEach(lukisEmpat); $$(".rajah-carta", akar).forEach(lukisCarta);
+    $$(".rajah-besar", akar).forEach(b => b.addEventListener("click", () => {
+      const d = $("#dialog-rajah"), f = b.closest(".rajah");
+      $(".dialog-isi", d).innerHTML = f.outerHTML; $$(".rajah-besar", d).forEach(x => x.remove());
+      $$(".rajah-empat", d).forEach(lukisEmpat); $$(".rajah-carta", d).forEach(lukisCarta);
+      d.showModal();
+    }));
   }
   function lukisEmpat(el) {
     if (!window.Adegan) return;
@@ -99,7 +151,7 @@
         (P.fakta ? `<div class="bel-fakta"><b>Tahukah anda?</b><span>${P.fakta}</span></div>` : "") +
         (P.amaran ? `<div class="bel-amaran"><b>Keselamatan</b><span>${P.amaran}</span></div>` : "") +
         `<p class="bel-nota">Seret untuk memusing model 3D. Tekan mana-mana komponen untuk mengetahui fungsinya.</p>`;
-      $$(".rajah-empat", isi).forEach(lukisEmpat);
+      hidupkanRajah(isi);
     } else if (tab === "komponen") {
       isi.innerHTML = `<ul class="bel-komp">` + P.komponen.map(([id, n, d]) =>
         `<li><button type="button" data-part="${id}" aria-pressed="${pilih === id}"><i></i><b>${n}</b><span>${d}</span></button></li>`).join("") + `</ul>`;
@@ -179,8 +231,10 @@
     const bab = BABS.find(b => b.id === P.bab), nb = BABS.indexOf(bab) + 1;
     $("#btn-bab .n").textContent = nb; $("#btn-bab .t").textContent = bab.nama;
     const senarai = dalamBab(P.bab);
-    $("#senarai").innerHTML = senarai.map((p, i) => `<li><button type="button" data-id="${p.id}" aria-current="${p.id === P.id}" class="${PR.siap[p.id] ? "siap" : ""}" aria-label="Pelajaran ${i + 1}: ${p.tajuk}"><span class="no">${PR.siap[p.id] ? "✓" : i + 1}</span><span class="t">${p.tajuk}</span><span class="s">${p.komponen.length} komponen</span></button></li>`).join("");
-    $$("#senarai button").forEach(b => b.addEventListener("click", () => muat(b.dataset.id)));
+    const kubus = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z M4 7.5l8 4.5 8-4.5 M12 12v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>`;
+    $("#senarai").innerHTML = senarai.map((p, i) => `<li><button type="button" class="kad ${PR.siap[p.id] ? "siap" : ""}" data-id="${p.id}" aria-current="${p.id === P.id}" aria-label="Pelajaran ${i + 1}: ${p.tajuk}"><span class="no">${PR.siap[p.id] ? "✓" : i + 1}</span><span class="t">${p.tajuk}</span><span class="s">${kubus}${p.komponen.length} komponen${p.tambahan ? ` · <em>tambahan</em>` : ""}</span></button>${p.id === P.id ? `<button type="button" class="kad-main" aria-label="${main ? "Jeda" : "Main"} animasi">${main ? "❚❚" : "▶"}</button>` : ""}</li>`).join("");
+    $$("#senarai .kad").forEach(b => b.addEventListener("click", () => muat(b.dataset.id)));
+    $$("#senarai .kad-main").forEach(b => b.addEventListener("click", () => { main = !main; ikonMain(); lukisJalur(); }));
     const aktif = $("#senarai [aria-current='true']"); if (aktif) aktif.scrollIntoView({ block: "nearest", inline: "nearest" });
     $("#menu-bab ol").innerHTML = BABS.map((b, i) => {
       const s = dalamBab(b.id), siap = s.filter(p => PR.siap[p.id]).length;
@@ -231,7 +285,9 @@
     $("#k-main").innerHTML = main ? `<svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>` : `<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg>`;
   }
   function setPerlahan(v) { perlahan = v; $("#k-laju").setAttribute("aria-pressed", v); }
-  $("#k-main").addEventListener("click", () => { main = !main; ikonMain(); });
+  $("#k-main").addEventListener("click", () => { main = !main; ikonMain(); lukisJalur(); });
+  $("#dialog-rajah .dialog-tutup").addEventListener("click", () => $("#dialog-rajah").close());
+  $("#dialog-rajah").addEventListener("click", e => { if (e.target.id === "dialog-rajah") e.target.close(); });
   $("#k-laju").addEventListener("click", () => setPerlahan(!perlahan));
   $("#k-langkah").addEventListener("click", () => { fokusLangkah((langkahAktif + 1) % P.langkah.length); if (tab !== "langkah") tukarTab("langkah"); });
   $("#k-ulang").addEventListener("click", () => { fokusLangkah(-1); main = true; ikonMain(); });

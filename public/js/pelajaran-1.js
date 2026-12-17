@@ -182,10 +182,12 @@ window.PELAJARAN = (window.PELAJARAN || []).concat([
     "tajuk": "Empat lejang dalam satu kitar",
     "nota": "Omboh bergerak turun, naik, turun, naik. Hanya lejang ketiga yang menolak; tiga yang lain digerakkan oleh aci engkol."
    },
+   { "jenis": "gear2", "selepas": 2, "nota": "Gear aci sesondol mempunyai dua kali ganda gigi gear aci engkol, jadi ia berputar sekali bagi setiap dua pusingan aci engkol." },
+   { "jenis": "carta", "selepas": 3, "nota": "Halakan tetikus pada carta (atau tekan kekunci anak panah) untuk membaca keadaan pada setiap sudut engkol." },
    {
     "jenis": "jadual",
-    "selepas": 2,
-    "tajuk": "Satu kitar, dua pusingan engkol",
+    "selepas": 3,
+    "tajuk": "Jadual lejang dan injap",
     "kepala": [
      "Lejang",
      "Sudut engkol",
@@ -698,7 +700,7 @@ window.PELAJARAN = (window.PELAJARAN || []).concat([
     "Kuasa bergantung pada jumlah udara dan bahan api yang dibakar. Turbo menambah udara."
    ]
   ],
-  "bab": "enjin",
+  "bab": "udara",
   "adegan2d": {
    "jenis": "turbo"
   }

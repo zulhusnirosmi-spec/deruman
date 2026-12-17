@@ -305,7 +305,7 @@
   };
 
   /* ================= PEMBEZA ================= */
-  A.pembeza = function (B) {
+  A.pembeza = function (B, cfg = {}) {
     const { W } = B;
     function bevel(r, n, w, induk, o) {
       const g = B.kumpulan(induk, o);
@@ -329,12 +329,17 @@
     [1, -1].forEach(s => { const g = B.kumpulan(gand); B.sil(0.04, 0.95, 0xA9B1C2, g, { rx: Math.PI / 2, z: s * 0.68 }); gandG.push(g); });
     const rodaB = B.bhg("roda"), rodaG = [roda(B, rodaB, 0.4, 0.24, { z: 1.22 }), roda(B, rodaB, 0.4, 0.24, { z: -1.22 })];
     const rumah = B.kumpulan(); B.bola(0.62, 0xD9DEE8, rumah, { legap: 0.18 }).scale.set(1, 1, 0.7);
+    const lsd = !!cfg.lsd, pek = [];
+    if (lsd) {
+      const pk = B.bhg("pekKlac");
+      [1, -1].forEach(s => { const g = B.kumpulan(pk, { z: s * 0.3 }); for (let i = 0; i < 6; i++) pek.push(B.sil(0.16, 0.014, i % 2 ? 0xC9A27A : 0x9DA5B7, g, { rx: Math.PI / 2, z: s * (i * 0.022 - 0.05) })); });
+    }
     let aC = 0, aL = 0, aR = 0, aSp = 0, aP = 0, d = 0;
     return {
       kitar: 720, kamera: { th: 0.75, ph: 1.15, jarak: 0.9 },
       lukis(theta, dt, k) {
         const wc = 3;
-        const sasar = k.belok === "kiri" ? 0.35 : k.belok === "kanan" ? -0.35 : k.belok === "licin" ? -1 : 0;
+        const sasar = k.belok === "kiri" ? 0.35 : k.belok === "kanan" ? -0.35 : k.belok === "licin" ? (lsd ? -0.2 : -1) : 0;
         d = ikut(d, sasar, dt, 2.5);
         const wL = wc * (1 - d), wR = wc * (1 + d); // z+ = kanan
         aC += wc * dt; aL += wL * dt; aR += wR * dt; aP += wc * (0.55 / 0.15) * dt;
@@ -344,7 +349,8 @@
         sisiG[0].rotation.z = -aR; sisiG[1].rotation.z = -aL; gandG[0].rotation.z = -aR; gandG[1].rotation.z = -aL;
         rodaG[0].rotation.z = -aR; rodaG[1].rotation.z = -aL;
         const pr = Math.round(wR / wc * 100), pl = Math.round(wL / wc * 100);
-        return { lencana: Math.abs(d) < 0.03 ? "Jalan lurus: kedua-dua roda sama laju" : k.belok === "licin" ? "Satu roda tergelincir" : "Membelok: roda luar lebih laju", sub: `Roda kiri ${pl}% · roda kanan ${pr}% kelajuan pembawa` };
+        pek.forEach(p => { p.rotation.y = 0; if (p.material.emissive) { p.material.emissive.set(0xFF6A00); p.material.emissiveIntensity = Math.min(0.6, Math.abs(d) * (k.belok === "licin" ? 3 : 0.8)); } });
+        return { lencana: Math.abs(d) < 0.03 ? "Jalan lurus: kedua-dua roda sama laju" : k.belok === "licin" ? (lsd ? "LSD: pek klac menghantar tork ke roda yang mencengkam" : "Satu roda tergelincir") : "Membelok: roda luar lebih laju", sub: `Roda kiri ${pl}% · roda kanan ${pr}% kelajuan pembawa` };
       }
     };
   };

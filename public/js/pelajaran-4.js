@@ -158,12 +158,14 @@ window.PELAJARAN = (window.PELAJARAN || []).concat([
       ["silinderRoda", "Silinder roda", "Dua omboh yang menolak kasut apabila menerima tekanan minyak brek."],
       ["springBalik", "Spring balik", "Menarik kasut kembali apabila pedal dilepaskan."],
       ["pelaras", "Pelaras", "Melaraskan jarak kasut apabila lapik semakin haus."],
-      ["plat", "Plat sandar", "Plat tetap yang memegang semua komponen brek."]
+      ["plat", "Plat sandar", "Plat tetap yang memegang semua komponen brek."],
+      ["brekTangan", "Tuil & kabel brek tangan", "Ditarik oleh kabel brek tangan untuk menolak kasut secara mekanikal."]
     ],
     langkah: [
       { t: "Tekanan ke silinder roda", d: "Minyak brek menolak dua omboh silinder roda ke arah luar.", tekan: 1, bahagian: ["silinderRoda"] },
       { t: "Kasut menekan gelendong", d: "Kasut berayun keluar pada pangsinya dan lapik menekan gelendong. Geseran memperlahankan roda.", tekan: 1, bahagian: ["kasut", "gelendong"] },
-      { t: "Spring menarik kembali", d: "Pedal dilepaskan. Spring balik menarik kasut ke dalam dan gelendong berputar bebas.", tekan: 0, bahagian: ["springBalik"] }
+      { t: "Spring menarik kembali", d: "Pedal dilepaskan. Spring balik menarik kasut ke dalam dan gelendong berputar bebas.", tekan: 0, bahagian: ["springBalik"] },
+      { t: "Brek tangan", d: "Apabila brek tangan ditarik, kabel menarik tuil di dalam brek. Tuil menolak kasut ke gelendong tanpa menggunakan minyak brek, jadi kereta kekal pegun ketika diletak.", tangan: true, bahagian: ["brekTangan", "kasut"] }
     ],
     uji: [
       ["Dalam brek gelendong, apakah yang menolak kasut keluar?", ["Omboh silinder roda", "Spring balik", "Pelaras", "Gelendong"], "Tekanan minyak brek menolak omboh silinder roda, yang menolak kasut."],

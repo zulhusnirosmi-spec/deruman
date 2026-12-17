@@ -1,9 +1,9 @@
 /* Service worker Deruman: simpan halaman untuk kegunaan luar talian */
-const CACHE = "deruman-v19";
+const CACHE = "deruman-v20";
 const CORE = [
   "./", "index.html", "belajar.html", "css/belajar.css", "css/aplikasi.css", "vendor/three.min.js",
-  "js/kit3d.js", "js/adegan3d-enjin.js", "js/adegan3d-sistem.js", "js/adegan3d-kuasa.js", "js/adegan3d-casis.js", "js/belajar-adegan.js",
-  "js/bab.js", "js/pelajaran-1.js", "js/pelajaran-2.js", "js/pelajaran-3.js", "js/pelajaran-4.js", "js/aplikasi.js",
+  "js/kit3d.js", "js/adegan3d-enjin.js", "js/adegan3d-sistem.js", "js/adegan3d-kuasa.js", "js/adegan3d-casis.js", "js/adegan3d-baharu.js", "js/belajar-adegan.js",
+  "js/bab.js", "js/pelajaran-1.js", "js/pelajaran-2.js", "js/pelajaran-3.js", "js/pelajaran-4.js", "js/pelajaran-5.js", "js/aplikasi.js",
   "enjin.html", "makmal.html", "nota.html", "kuiz.html",
   "css/style.css", "css/ceria.css", "js/data.js", "js/silhouettes.js", "js/engine-audio.js", "js/gauge.js", "js/sim.js",
   "js/app.js", "js/enjin.js", "js/engine-lab.js", "js/makmal.js", "js/glosari.js", "js/engine3d.js", "js/quiz.js",

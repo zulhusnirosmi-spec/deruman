@@ -147,3 +147,46 @@
   .rajah-empat { grid-template-columns: repeat(2, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) { .apl-bab svg, #menu-tetapan input, #menu-tetapan input::after { transition: none; } }
+
+/* ---- butiran gaya rujukan: tab berikon, cip projek, tab bab, kad ---- */
+.bel-tab button { display: flex; align-items: center; justify-content: center; gap: .4rem; }
+.tab-ikon { width: 17px; height: 17px; flex: none; }
+.apl-projek { display: flex; flex-direction: column; line-height: 1.1; padding: .28rem .7rem; border: 2px solid var(--tinta); border-radius: 10px; background: var(--putih); }
+.apl-projek small { font-size: .62rem; letter-spacing: .02em; color: var(--tinta-2); }
+.apl-projek b { font: 700 .82rem var(--f-tajuk); }
+.apl .bel-nav { margin-left: .4rem; }
+.apl .apl-projek { margin-left: auto; }
+.apl-jalur { position: relative; }
+.apl-jalur-dalam { border: var(--garis); border-radius: 18px; background: var(--putih); padding: 8px 8px 4px; }
+.apl .bel-senarai li { position: relative; }
+.apl .bel-senarai .s { display: flex; align-items: center; gap: .3rem; }
+.apl .bel-senarai .s svg { width: 13px; height: 13px; }
+.apl .bel-senarai .s em { font-style: normal; color: var(--merah); font-weight: 500; }
+.apl .bel-senarai .kad-main { position: absolute; right: 8px; top: 8px; width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--tinta); background: var(--merah); color: var(--putih); font-size: .62rem; display: grid; grid-template-columns: none; place-items: center; padding: 0; line-height: 1; min-height: 0; box-shadow: none; }
+
+/* ---- rajah: kepala, besarkan, carta, gear ---- */
+.rajah-kepala { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: .5rem; }
+.rajah-kepala .rajah-tajuk { margin: 0; }
+.rajah-besar { flex: none; width: 30px; height: 30px; border: 0; border-radius: 8px; background: transparent; display: grid; place-items: center; color: var(--tinta-2); }
+.rajah-besar:hover { background: var(--krim); color: var(--tinta); }
+.rajah-besar svg { width: 17px; height: 17px; }
+.rajah-petunjuk { display: flex; flex-wrap: wrap; gap: .3rem .9rem; margin: .4rem 0 0 !important; font-size: .8rem; font-weight: 500; }
+.rajah-petunjuk span { display: flex; align-items: center; gap: .35rem; }
+.rajah-petunjuk i { width: 14px; height: 6px; border-radius: 3px; }
+.rajah-carta { outline: none; border-radius: 10px; }
+.rajah-carta:focus-visible { box-shadow: 0 0 0 3px var(--cyan); }
+.rajah-carta svg { width: 100%; height: auto; display: block; touch-action: pan-y; }
+.rc-l { font: 700 12px var(--f-tajuk); fill: var(--tinta); }
+.rc-n { font: 600 11px var(--f-teks); fill: var(--tinta); }
+.rc-a { font: 400 10px var(--f-teks); fill: var(--tinta-2); }
+.rc-b1, .rc-b2 { font: 500 11px var(--f-teks); fill: var(--krim); }
+.rajah-gear svg { width: 100%; max-width: 480px; height: auto; display: block; margin: 0 auto; }
+.rg-t { font: 700 14px var(--f-tajuk); fill: var(--tinta); }
+.rg-s { font: 400 12px var(--f-teks); fill: var(--tinta-2); }
+.apl-dialog { width: min(920px, 94vw); max-height: 90dvh; overflow: auto; padding: 1.2rem 1.2rem 1rem; border: var(--garis); border-radius: 20px; background: var(--putih); box-shadow: 0 8px 0 var(--tinta); }
+.apl-dialog::backdrop { background: rgba(29,33,66,.45); }
+.apl-dialog .rajah { border: 0; padding: 0; margin: 0; background: none; }
+.apl-dialog .rajah-tajuk { font-size: 1.3rem; }
+.dialog-tutup { position: absolute; right: 10px; top: 6px; border: 0; background: none; font-size: 1.8rem; line-height: 1; padding: .2rem .5rem; }
+@media (max-width: 1100px) { .apl-projek { display: none; } .apl .bel-nav { margin-left: auto; } }
+@media (max-width: 720px) { .tab-ikon { display: none; } }

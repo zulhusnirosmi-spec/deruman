@@ -119,6 +119,28 @@
       return { g, lobus, gigi, pusat: p };
     }
     const camM = cam(-0.17), camE = cam(0.17);
+    // ---- VVT: pemfasa pada sesondol masuk ----
+    let fasa = null;
+    if (cfg.vvt !== undefined) {
+      const pf = B.bhg("pemfasa", B.akar, { x: camM.pusat.x, y: camM.pusat.y, rz: TILT });
+      const rumah = B.kumpulan(pf, { z: -0.84 });
+      B.sil(0.235, 0.09, 0xFFC83D, rumah, { rx: Math.PI / 2, legap: 0.4 });
+      for (let i = 0; i < 4; i++) B.kotak(0.07, 0.06, 0.09, 0xE9A21A, rumah, { rz: i * Math.PI / 2 + Math.PI / 4 }).geometry.translate(0.17, 0, 0);
+      const rotor = B.kumpulan(pf, { z: -0.84 });
+      B.sil(0.09, 0.1, 0x596178, rotor, { rx: Math.PI / 2 });
+      const minyak = [];
+      for (let i = 0; i < 4; i++) {
+        B.kotak(0.12, 0.035, 0.085, W.biru, rotor, { rz: i * Math.PI / 2 }).geometry.translate(0.14, 0, 0);
+        const m = B.kotak(0.1, 0.05, 0.08, W.minyak, rotor, { rz: i * Math.PI / 2 - 0.3, legap: 0.85 }); m.geometry.translate(0.15, 0, 0); minyak.push(m);
+      }
+      const ocv = B.bhg("injapOCV", B.akar, { x: -0.55, y: KEPALA + 0.16, z: -0.35 });
+      B.sil(0.045, 0.22, 0x2C3040, ocv, { rz: Math.PI / 2 }); B.kotak(0.06, 0.08, 0.06, W.biru, ocv, { x: -0.13 });
+      const talian = B.kumpulan(); B.paip([[-0.5, KEPALA + 0.16, -0.35], [-0.45, KEPALA + 0.35, -0.6], [camM.pusat.x, camM.pusat.y, -0.8]], 0.016, W.minyak, talian, { legap: 0.8 });
+      const ecu = B.bhg("ecu", B.akar, { x: -1.15, y: KEPALA + 0.55, z: -0.35 });
+      B.kotak(0.4, 0.09, 0.3, 0x1D2142, ecu, {}); B.kotak(0.1, 0.06, 0.12, W.biru, ecu, { x: 0.15, y: 0.07 });
+      B.paip([[-0.95, KEPALA + 0.55, -0.35], [-0.75, KEPALA + 0.45, -0.35], [-0.68, KEPALA + 0.18, -0.35]], 0.008, W.biru, talian, {});
+      fasa = { rumah, rotor, minyak, adv: cfg.vvt };
+    }
     B.sauhKe("aciSesondol", camM.pusat.x, camM.pusat.y + 0.12, 0);
 
     // ---- Tali sawat masa ----
@@ -257,7 +279,10 @@
         B.akar.position.x = ketuk ? (Math.random() - 0.5) * 0.025 : 0;
         if (ketuk) { gasM.material.emissive.set(0xDF301C); gasM.material.emissiveIntensity = 0.9; }
         // sesondol
-        const rM = -th / 2 + 55, rE = -th / 2 + 305;
+        let adv = 0;
+        if (fasa) { fasa.adv += ((k.vvt ?? cfg.vvt) - fasa.adv) * Math.min(1, dt * 2 || 1); adv = fasa.adv; }
+        const rM = -th / 2 + 55 - adv / 2, rE = -th / 2 + 305;
+        if (fasa) { fasa.rumah.rotation.z = -th / 2 * D2R; fasa.rotor.rotation.z = rM * D2R; fasa.minyak.forEach(m => m.scale.set(0.2 + adv / 40, 1, 1)); }
         camM.lobus.rotation.z = rM * D2R; camE.lobus.rotation.z = rE * D2R;
         camM.gigi.rotation.z = camE.gigi.rotation.z = -th / 2 * D2R; gigiEngkol.rotation.z = 0;
         const lM = PROF.angkat(rM), lE = PROF.angkat(rE);
@@ -293,6 +318,7 @@
           lap.z.forEach((z, i) => z.kemas(tLap * (i === 4 ? 0.6 : 0.4)));
         }
         const [ls, sub] = lejang(th);
+        if (fasa) return { lencana: `Injap masuk dibuka ${Math.round(10 + adv)}° sebelum TMA`, sub: `Pertindihan injap ${Math.round(20 + adv)}° · sesondol dimajukan ${Math.round(adv)}°` };
         if (k.masa !== undefined) return { lencana: MASA > 0 ? `Percikan ${MASA}° sebelum TMA` : `Percikan ${-MASA}° selepas TMA`, sub: awal ? "Terlalu awal: ketukan enjin" : lewat ? "Terlalu lewat: tolakan lemah" : `${ls}: ${sub}` };
         return { lencana: `${ls}: ${sub}`, sub: `${Math.round(th)}° daripada 720°` };
       }

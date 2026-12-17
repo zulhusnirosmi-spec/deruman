@@ -187,16 +187,20 @@
     const omb = [silX(B, 0.045, 0.05, W.merah, sr, { x: 0.1 }), silX(B, 0.045, 0.05, W.merah, sr, { x: -0.1 })];
     const spr = B.bhg("springBalik"); const sp = B.spring(0.025, 10, 0.006, W.kuning, spr, { y: 0.25, rz: Math.PI / 2, x: 0.25 });
     const pel = B.bhg("pelaras", B.akar, { y: -0.3 }); silX(B, 0.03, 0.24, 0x596178, pel, {}); B.gear(14, 0.045, 0.03, W.oren, pel, { ry: Math.PI / 2 });
+    const bt = B.bhg("brekTangan", B.akar, { x: 0.33, y: 0.0 }); const tuil = B.kumpulan(bt, { y: -0.25 });
+    B.kotak(0.04, 0.5, 0.03, 0x3A4157, tuil, { y: 0.25, z: 0.09 });
+    B.paip([[0.0, 0.0, 0.09], [0.05, -0.3, 0.2], [0.35, -0.55, 0.45]], 0.012, 0x6E778C, tuil, {});
     let s = 0, w = 6, tekan = 0, t = 0;
     return {
       kitar: 720, kamera: { th: 0.35, ph: 1.25, jarak: 0.95 },
       lukis(theta, dt, k) {
-        t += dt; const sas = k.tekan ?? (Math.sin(t * 0.9) > 0.25 ? 1 : 0); tekan = ikut(tekan, sas, dt, 6);
+        t += dt; const sas = k.tangan ? 1 : k.tekan ?? (Math.sin(t * 0.9) > 0.25 ? 1 : 0); tekan = ikut(tekan, sas, dt, 6);
+        tuil.rotation.z = k.tangan ? -tekan * 0.12 : 0;
         K.forEach(({ s: sg, pivot }) => pivot.rotation.z = -sg * tekan * 0.05);
         omb[0].position.x = 0.1 + tekan * 0.025; omb[1].position.x = -0.1 - tekan * 0.025;
         sp.scale.y = 0.5 + tekan * 0.07; sp.position.x = 0.25 + tekan * 0.035;
         w = ikut(w, tekan > 0.5 ? 1 : 6, dt, tekan > 0.5 ? 1.2 : 0.6); s += w * dt; gelP.rotation.z = -s;
-        return { lencana: tekan > 0.5 ? "Kasut brek menekan gelendong" : "Spring menarik kasut kembali", sub: "Silinder roda menolak kedua-dua kasut keluar" };
+        return { lencana: tekan > 0.5 ? (k.tangan ? "Brek tangan: kabel menolak kasut" : "Kasut brek menekan gelendong") : "Spring menarik kasut kembali", sub: k.tangan ? "Tanpa minyak brek: kabel dan tuil sahaja" : "Silinder roda menolak kedua-dua kasut keluar" };
       }
     };
   };
