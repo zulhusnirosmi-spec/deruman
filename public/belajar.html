@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Belajar — Deruman</title>
+  <meta name="description" content="Pelajaran automotif interaktif: kitar 4 lejang, enjin diesel, 3 lawan 4 silinder, turbo, hibrid dan elektrik, serta sistem bahan api, penyalaan, penyejukan dan pelinciran. Tekan komponen untuk melihat pergerakannya.">
+  <meta name="theme-color" content="#FFF1D1">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="img/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/icon-192.png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/lexend@5/400.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/lexend@5/500.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/baloo-2@5/600.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/baloo-2@5/700.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/baloo-2@5/800.css">
+  <link rel="stylesheet" href="css/belajar.css?v=1">
+</head>
+<body class="bel">
+  <header class="bel-atas">
+    <a class="bel-jenama" href="index.html" aria-label="Deruman, laman utama">
+      <span class="bel-logo" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="18" r="11" fill="none" stroke="currentColor" stroke-width="3"/><path d="M16 18l6-7" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="16" cy="18" r="2.5" fill="currentColor"/></svg></span>
+      <span>Deruman</span>
+    </a>
+    <nav class="bel-nav" aria-label="Utama">
+      <a href="index.html">Utama</a>
+      <a href="belajar.html" aria-current="page">Belajar</a>
+      <a href="kuiz.html">Kuiz</a>
+      <a href="nota.html">Nota</a>
+    </nav>
+    <span class="bel-xp" id="bel-xp" title="Mata pengalaman"><b>0</b> XP</span>
+  </header>
+
+  <main class="bel-app" id="main">
+    <section class="bel-pentas" aria-label="Animasi pelajaran">
+      <div class="bel-lencana" id="lencana" aria-live="polite"><b></b><span></span></div>
+      <svg class="bel-svg" id="adegan" role="img" aria-label="Animasi enjin. Tekan komponen untuk mengetahui fungsinya."></svg>
+      <div class="bel-petunjuk" id="petunjuk"></div>
+      <div class="bel-info" id="info" hidden>
+        <button class="bel-info-tutup" type="button" aria-label="Tutup">×</button>
+        <b></b><p></p>
+      </div>
+      <div class="bel-kawal" role="toolbar" aria-label="Kawalan animasi">
+        <button type="button" id="k-main" aria-label="Jeda"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button>
+        <button type="button" id="k-laju" aria-pressed="false">Perlahan</button>
+        <button type="button" id="k-langkah" aria-label="Langkah seterusnya"><svg viewBox="0 0 24 24"><path d="M7 5l9 7-9 7z" fill="currentColor"/><path d="M18 5v14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button>
+        <button type="button" id="k-ulang" aria-label="Main semua langkah"><svg viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2-5M5 4v4h4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </section>
+
+    <section class="bel-jalur" aria-label="Senarai pelajaran">
+      <div class="bel-topik" id="topik" role="tablist" aria-label="Topik"></div>
+      <ol class="bel-senarai" id="senarai"></ol>
+    </section>
+
+    <section class="bel-panel" aria-labelledby="tajuk">
+      <h1 class="bel-tajuk" id="tajuk"></h1>
+      <div class="bel-tab" role="tablist" aria-label="Bahagian pelajaran">
+        <button role="tab" data-tab="gambaran" aria-selected="true">Gambaran</button>
+        <button role="tab" data-tab="komponen" aria-selected="false">Komponen</button>
+        <button role="tab" data-tab="langkah" aria-selected="false">Langkah</button>
+        <button role="tab" data-tab="uji" aria-selected="false">Uji</button>
+      </div>
+      <div class="bel-isi" id="isi" role="tabpanel" tabindex="0"></div>
+      <footer class="bel-kaki">
+        <p id="kedudukan"></p>
+        <div>
+          <button type="button" class="bel-anak" id="sebelum" aria-label="Pelajaran sebelum"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button type="button" class="bel-anak utama" id="seterusnya" aria-label="Pelajaran seterusnya"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <script src="js/belajar-data.js?v=1"></script>
+  <script src="js/belajar-adegan.js?v=1"></script>
+  <script src="js/belajar.js?v=1"></script>
+</body>
+</html>

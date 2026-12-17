@@ -1,7 +1,7 @@
 /* Service worker Deruman: simpan halaman untuk kegunaan luar talian */
-const CACHE = "deruman-v16";
+const CACHE = "deruman-v17";
 const CORE = [
-  "./", "index.html", "kenderaan.html", "enjin.html", "makmal.html", "nota.html", "kuiz.html",
+  "./", "index.html", "belajar.html", "css/belajar.css", "js/belajar-data.js", "js/belajar-adegan.js", "js/belajar.js", "kenderaan.html", "enjin.html", "makmal.html", "nota.html", "kuiz.html",
   "css/style.css", "css/ceria.css", "js/data.js", "js/silhouettes.js", "js/engine-audio.js", "js/gauge.js", "js/sim.js",
   "js/vehicles-ui.js", "js/app.js", "js/home.js", "js/garaj-foto.js", "js/kenderaan.js", "js/enjin.js", "js/engine-lab.js", "js/makmal.js", "js/glosari.js", "js/engine3d.js", "js/quiz.js",
   "manifest.webmanifest", "img/icon.svg", "img/icon-192.png", "img/icon-512.png"

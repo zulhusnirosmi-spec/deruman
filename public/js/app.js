@@ -117,10 +117,11 @@
 
   /* ---------------- Header & footer ---------------- */
   const NAV = [
-    ["home", "index.html", "Utama", "home"], ["kenderaan", "kenderaan.html", "Kenderaan", "car"], ["enjin", "enjin.html", "Enjin & simulasi", "piston"], ["makmal", "makmal.html", "Makmal enjin", "flask"],
+    ["home", "index.html", "Utama", "home"], ["belajar", "belajar.html", "Belajar", "cap"], ["kenderaan", "kenderaan.html", "Kenderaan", "car"], ["enjin", "enjin.html", "Enjin & simulasi", "piston"], ["makmal", "makmal.html", "Makmal enjin", "flask"],
     ["nota", "nota.html", "Nota", "book"], ["kuiz", "kuiz.html", "Kuiz", "game"]
   ];
   const IKON = {
+    cap: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5M22 9v6"/>',
     home: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
     car: '<path d="M3 16v-4l2.2-5A2 2 0 0 1 7 6h10a2 2 0 0 1 1.8 1l2.2 5v4"/><path d="M2 16h20v2a1 1 0 0 1-1 1h-2M5 19H3a1 1 0 0 1-1-1M3 12h18"/><circle cx="7" cy="16" r="2"/><circle cx="17" cy="16" r="2"/>',
     piston: '<rect x="6" y="3" width="12" height="9" rx="2"/><path d="M6 6.5h12M6 9h12M12 12v5"/><circle cx="12" cy="19" r="2.5"/>',
