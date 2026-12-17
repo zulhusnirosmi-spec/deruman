@@ -30,7 +30,7 @@
     { id: "t3", nama: "Jaguh tempatan", syarat: "Skor 80% dalam Tahap 3", g: "M18 38l4-10h20l4 10zM22 38v4M42 38v4" },
     { id: "t4", nama: "Telinga emas", syarat: "Skor 80% dalam Teka Bunyi", g: "M26 42c-4 0-6-4-6-10a12 12 0 0 1 24 0c0 6-6 6-6 12" },
     { id: "sempurna", nama: "Sempurna", syarat: "Skor 100% dalam satu tahap", g: "M32 18l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z" },
-    { id: "peneroka", nama: "Peneroka", syarat: "Lawati semua 6 halaman", g: "M32 18a14 14 0 1 0 0 28 14 14 0 1 0 0-28M36 28l-6 4-2 6 6-4z" },
+    { id: "peneroka", nama: "Peneroka", syarat: "Lawati semua halaman", g: "M32 18a14 14 0 1 0 0 28 14 14 0 1 0 0-28M36 28l-6 4-2 6 6-4z" },
     { id: "penyoal", nama: "Penyoal", syarat: "Tanya chatbot 3 kali", g: "M26 26a6 6 0 1 1 8 6c-2 1-2 2-2 4M32 42v1" },
     { id: "jurutera", nama: "Jurutera makmal", syarat: "Periksa 8 komponen dalam Makmal enjin", g: "M20 24h24v16H20zM26 24v-5h12v5M24 32h16" },
     { id: "pendengar", nama: "Pendengar", syarat: "Dengar 5 bunyi enjin berbeza", g: "M22 28v8h6l8 6V22l-8 6zM40 27a7 7 0 0 1 0 10" }
@@ -117,7 +117,7 @@
 
   /* ---------------- Header & footer ---------------- */
   const NAV = [
-    ["home", "index.html", "Utama", "home"], ["belajar", "belajar.html", "Belajar", "cap"], ["kenderaan", "kenderaan.html", "Kenderaan", "car"], ["enjin", "enjin.html", "Enjin & simulasi", "piston"], ["makmal", "makmal.html", "Makmal enjin", "flask"],
+    ["home", "index.html", "Belajar 3D", "cap"], ["enjin", "enjin.html", "AR / VR", "piston"], ["makmal", "makmal.html", "Makmal enjin", "flask"],
     ["nota", "nota.html", "Nota", "book"], ["kuiz", "kuiz.html", "Kuiz", "game"]
   ];
   const IKON = {
