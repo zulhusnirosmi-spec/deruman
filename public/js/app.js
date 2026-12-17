@@ -172,7 +172,7 @@
       </div>
       <div class="foot-bottom">
         <p>© ${new Date().getFullYear()} Deruman. Kandungan nota dikongsi di bawah lesen Creative Commons BY-SA 4.0.</p>
-        <p>Spesifikasi kenderaan ialah anggaran untuk tujuan pendidikan; semak brosur rasmi pengeluar. Bunyi enjin dijana secara digital dan bukan rakaman kenderaan sebenar. Nama model ialah tanda dagangan pemilik masing-masing.</p>
+        <p>Spesifikasi kenderaan diambil daripada laman web rasmi pengeluar (disemak Disember 2026); pautan sumber disertakan pada setiap kenderaan. Bunyi enjin dijana secara digital dan bukan rakaman kenderaan sebenar. Nama model ialah tanda dagangan pemilik masing-masing.</p>
       </div>
     </div>`;
     document.body.appendChild(f);
