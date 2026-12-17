@@ -21,7 +21,8 @@ window.PELAJARAN = [
     gambaran: [
       "Omboh bergerak turun naik di dalam silinder. Rod penyambung menghubungkannya ke aci engkol, yang menukar gerakan turun naik itu kepada putaran, sama seperti kaki anda memutar pedal basikal. Setiap kali omboh bergerak sekali ke atas atau ke bawah, itu dikira satu lejang.",
       "Satu kitar ada empat lejang: masuk, mampat, letup, keluar. Hanya lejang ketiga yang menolak omboh. Tiga lejang yang lain digerakkan oleh momentum aci engkol.",
-      "Satu kitar mengambil dua pusingan aci engkol (720°). Aci sesondol berputar separuh kelajuan aci engkol, jadi setiap injap terbuka sekali sahaja dalam setiap kitar."
+      "Satu kitar mengambil dua pusingan aci engkol (720°). Aci sesondol berputar separuh kelajuan aci engkol, jadi setiap injap terbuka sekali sahaja dalam setiap kitar.",
+      "Perhatikan injap dengan teliti: dalam enjin sebenar, injap masuk dibuka sedikit sebelum omboh sampai ke atas dan ditutup sedikit selepas omboh sampai ke bawah. Masa tambahan ini membolehkan lebih banyak udara masuk dan gas ekzos keluar sepenuhnya."
     ],
     fakta: "Pada 3,000 rpm, setiap silinder melengkapkan 25 kitar dalam satu saat.",
     petunjuk: [["#8FDDEA", "Udara dan petrol"], ["#FF9100", "Terbakar"], ["#DF301C", "Gas ekzos"]],

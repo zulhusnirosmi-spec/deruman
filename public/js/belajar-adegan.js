@@ -42,13 +42,22 @@
     return u => { let s = u * L; for (let i = 0; i < seg.length; i++) { if (s <= seg[i]) { const k = s / seg[i]; return [pts[i][0] + (pts[i + 1][0] - pts[i][0]) * k, pts[i][1] + (pts[i + 1][1] - pts[i][1]) * k]; } s -= seg[i]; } return pts[pts.length - 1]; };
   }
 
+  /* ---- profil sesondol: bulatan asas r=11 + cuping (hujung r=22) ----
+     Bukaan injap dikira daripada bentuk yang sama yang dilukis,
+     jadi sesondol sentiasa menyentuh penolak (tappet rata). */
+  const CAM_R = 11, CAM_W = 30;
+  const camR = psi => Math.abs(psi) < CAM_W ? CAM_R + 11 * Math.pow(Math.cos(Math.PI * psi / (2 * CAM_W)), 2) : CAM_R;
+  const CAM_D = (() => { let d = ""; for (let p = -180; p <= 180; p += 3) { const r = camR(p), a = p * Math.PI / 180; d += (d ? " L" : "M") + (r * Math.sin(a)).toFixed(2) + "," + (r * Math.cos(a)).toFixed(2); } return d + " Z"; })();
+  const CAM_LIFT = (() => { const t = []; for (let a = -180; a <= 180; a++) { let m = 0; for (let p = -60; p <= 60; p += 0.5) m = Math.max(m, camR(p) * Math.cos((p - a) * Math.PI / 180)); t.push(Math.max(0, m - CAM_R)); } return t; })();
+  const angkat = a => CAM_LIFT[Math.round(mod(a + 180, 360))] || 0;
+
   /* ======================= ADEGAN 1: SILINDER ======================= */
   function silinder(svg, cfg) {
     const dsl = cfg.enjin === "diesel", lap = cfg.lapis || null;
     const lebarKiri = lap === "bahanapi" || lap === "penyejukan";
     svg.setAttribute("viewBox", lebarKiri ? "-80 -24 540 528" : "-4 -24 468 528");
     const akar = g(svg);
-    const CX = 230, CY = 395, R = 38, L = 150, PIN = 40, OH = 62;
+    const CX = 230, CY = 392, R = 46, L = 150, PIN = 43, OH = 62;
 
     /* ---- lapisan belakang: penyejukan / bahan api / minyak ---- */
     const bel = g(akar);
@@ -73,7 +82,7 @@
 
     const engkolG = g(akar, "aciEngkol");
     const putar = g(engkolG);
-    path(putar, "M-46,0 A46,46 0 0 0 46,0 Q24,14 0,14 Q-24,14 -46,0 Z", LOGAM2);
+    path(putar, "M-44,0 A44,44 0 0 0 44,0 Q24,12 0,12 Q-24,12 -44,0 Z", LOGAM2);
     el("line", { x1: 0, y1: 0, x2: 0, y2: -R, stroke: LOGAM3, "stroke-width": 24, "stroke-linecap": "round" }, putar);
     circ(putar, 0, -R, 9, "#fff");
     circ(engkolG, CX, CY, 12, "#fff");
@@ -91,14 +100,14 @@
     const pinO = circ(ombohG, CX, 0, 7, "#fff");
 
     /* kepala silinder + liang */
-    const salurMasuk = path(akar, "M40,100 H176 Q214,100 214,130 L182,130 Q182,122 174,122 H40 Z", dsl ? UDARA_D : UDARA, INK, 2);
-    const salurEkz = path(akar, "M420,100 H284 Q246,100 246,130 L278,130 Q278,122 286,122 H420 Z", "#F2C9C3", INK, 2);
+    const salurMasuk = path(akar, "M40,100 H176 Q214,100 214,136 L182,136 Q182,122 174,122 H40 Z", dsl ? UDARA_D : UDARA, INK, 2);
+    const salurEkz = path(akar, "M420,100 H284 Q246,100 246,136 L278,136 Q278,122 286,122 H420 Z", "#F2C9C3", INK, 2);
     /* dinding paip di luar kepala */
     path(akar, "M40,96 H130 M40,126 H130 M330,96 H420 M330,126 H420", null, LOGAM3, 3);
 
     /* zarah aliran */
     const zMasuk = [], zEkz = [];
-    const lMasuk = laluan([[42, 111], [176, 111], [198, 126]]), lEkz = laluan([[262, 126], [284, 111], [418, 111]]);
+    const lMasuk = laluan([[42, 111], [176, 111], [198, 132]]), lEkz = laluan([[262, 132], [284, 111], [418, 111]]);
     for (let i = 0; i < 9; i++) { zMasuk.push(circ(akar, 0, 0, 3.2, dsl ? "#4FB8CB" : "#0796A8", null)); zEkz.push(circ(akar, 0, 0, 3.2, MERAH, null)); }
 
     /* injap */
@@ -113,7 +122,7 @@
     const iM = injap("injapMasuk", 198), iE = injap("injapEkzos", 262);
     /* aci sesondol */
     const camG = g(akar, "aciSesondol");
-    function cam(x) { const r = g(camG, null, { transform: `translate(${x},50)` }); const k = g(r); circ(k, 0, 0, 11, LOGAM2); path(k, "M-9,6 Q0,38 9,6 Z", LOGAM2); circ(r, 0, 0, 3.5, INK, null); return k; }
+    function cam(x) { const r = g(camG, null, { transform: `translate(${x},50)` }); const k = g(r); path(k, CAM_D, LOGAM2); circ(r, 0, 0, 3.5, INK, null); return k; }
     const cM = cam(198), cE = cam(262);
 
     /* palam / penyuntik */
@@ -121,8 +130,8 @@
     if (!dsl) {
       const palG = g(akar, "palam");
       rect(palG, 223, 64, 14, 40, "#fff", 4); rect(palG, 220, 102, 20, 12, LOGAM3, 2);
-      path(palG, "M230,114 V128 M225,129 H235", null, INK, 2.5);
-      percik = g(akar, null, { opacity: 0 });
+      path(palG, "M230,114 V134 M225,135 H235", null, INK, 2.5);
+      percik = g(akar, null, { opacity: 0, transform: "translate(0,6)" });
       path(percik, "M230,120 L233,128 L242,126 L235,132 L240,140 L230,135 L220,140 L225,132 L218,126 L227,128 Z", "#FFE14D", OREN, 1.5);
       const gegG = g(akar, "gegelung");
       rect(gegG, 217, 26, 26, 38, INK, 5, INK);
@@ -139,12 +148,12 @@
       el("line", { x1: 96, y1: 101, x2: 96, y2: 121, stroke: INK, "stroke-width": 3.5, "stroke-linecap": "round", transform: "rotate(62 96 111)" }, pdG);
     } else {
       const pyG = g(akar, "penyuntik");
-      rect(pyG, 224, 38, 12, 86, "#fff", 4); rect(pyG, 227, 122, 6, 9, LOGAM3, 1);
+      rect(pyG, 224, 38, 12, 92, "#fff", 4); rect(pyG, 227, 128, 6, 9, LOGAM3, 1);
       semburD = g(akar, null, { opacity: 0 });
-      [-50, -25, 0, 25, 50].forEach(a => path(semburD, `M230,132 L${230 + Math.sin(a * Math.PI / 180) * 44},${132 + Math.cos(a * Math.PI / 180) * 30}`, null, PETROL, 4));
+      [-50, -25, 0, 25, 50].forEach(a => path(semburD, `M230,138 L${230 + Math.sin(a * Math.PI / 180) * 44},${138 + Math.cos(a * Math.PI / 180) * 16}`, null, PETROL, 4));
       const relG = g(akar, "rel"); rect(relG, 200, 22, 60, 14, PETROL, 7);
       const pjG = g(akar, "palamPijar");
-      path(pjG, "M196,92 L210,132", null, INK, 6); path(pjG, "M196,92 L210,132", null, "#FFCF70", 2.5);
+      path(pjG, "M196,92 L208,138", null, INK, 6); path(pjG, "M196,92 L208,138", null, "#FFCF70", 2.5);
     }
     const pnG = g(akar, "penapisUdara");
     rect(pnG, 2, 84, 38, 54, "#fff", 6);
@@ -188,16 +197,16 @@
       const fG = g(akar, "penapisMinyak"); rect(fG, 334, 404, 28, 46, MINYAK, 8); path(fG, "M334,418 H362 M334,432 H362", null, INK, 1.5);
       L_.alir.push(aliran(akar, "M230,474 V456 H282 M312,456 H348 V450", MINYAK, 4, "galeri"));
       L_.alir.push(aliran(akar, "M348,404 V312 H322 V70 H272", MINYAK, 4, "galeri"));
-      L_.alir.push(aliran(akar, "M348,395 H244", MINYAK, 4, "galeri"));
+      L_.alir.push(aliran(akar, "M348,392 H244", MINYAK, 4, "galeri"));
     }
 
 
     function injapLukis(I, lift) {
       const x = I.x;
-      I.batang.setAttribute("y1", 64 + lift); I.batang.setAttribute("y2", 126 + lift);
-      I.kepala.setAttribute("d", `M${x - 16},${131 + lift} L${x + 16},${131 + lift} L${x + 5},${123 + lift} L${x - 5},${123 + lift} Z`);
-      I.baldi.setAttribute("y", 59 + lift);
-      const y0 = 69 + lift, y1 = 86, n = 6; let d = `M${x},${y0}`;
+      I.batang.setAttribute("y1", 69 + lift); I.batang.setAttribute("y2", 131 + lift);
+      I.kepala.setAttribute("d", `M${x - 16},${137 + lift} L${x + 16},${137 + lift} L${x + 5},${129 + lift} L${x - 5},${129 + lift} Z`);
+      I.baldi.setAttribute("y", CAM_R + 50 + lift);
+      const y0 = 71 + lift, y1 = 88, n = 6; let d = `M${x},${y0}`;
       for (let i = 1; i <= n; i++) d += ` L${x + (i % 2 ? 7 : -7)},${y0 + (y1 - y0) * i / n}`;
       I.spring.setAttribute("d", d);
     }
@@ -214,11 +223,11 @@
       [rod, rodIn].forEach(r => { r.setAttribute("x1", px); r.setAttribute("y1", py); r.setAttribute("x2", CX); r.setAttribute("y2", pinY); });
       pinE.setAttribute("cx", px); pinE.setAttribute("cy", py);
 
-      const liftM = th < 180 ? Math.sin(Math.PI * th / 180) * 11 : 0;
-      const liftE = th > 540 ? Math.sin(Math.PI * (th - 540) / 180) * 11 : 0;
+      const aM = th / 2 - 45, aE = th / 2 - 315;           /* puncak bukaan: 90° (masuk), 630° (ekzos) */
+      const liftM = angkat(aM), liftE = angkat(aE);
       injapLukis(iM, liftM); injapLukis(iE, liftE);
-      cM.setAttribute("transform", `rotate(${th / 2 - 45})`);
-      cE.setAttribute("transform", `rotate(${th / 2 - 315})`);
+      cM.setAttribute("transform", `rotate(${aM})`);
+      cE.setAttribute("transform", `rotate(${aE})`);
 
       /* warna gas */
       let c;
@@ -229,7 +238,7 @@
       else if (th < 540) c = mix(OREN, MERAH, (th - 372) / 168);
       else c = mix(MERAH, "#E9A59B", (th - 540) / 180);
       gas.setAttribute("fill", c);
-      gas.setAttribute("d", `M168,${top} V140 L182,130 H278 L292,140 V${top} Z`);
+      gas.setAttribute("d", `M168,${top} V146 L182,136 H278 L292,146 V${top} Z`);
       if (percik) percik.setAttribute("opacity", th > 342 && th < 362 ? 1 : 0);
       if (semburP) semburP.setAttribute("opacity", th > 10 && th < 150 ? 0.85 : 0);
       if (semburD) semburD.setAttribute("opacity", th > 344 && th < 378 ? 1 : 0);
@@ -270,8 +279,8 @@
       const fire = {}; order.forEach((c, i) => fire[c] = i * (720 / n));
       for (let i = 0; i < n; i++) {
         const cx = x0 + W * i + W / 2, bw = W - 30;
-        rect(akar, cx - bw / 2 - 8, 70, bw + 16, 170, LOGAM, 4);
-        rect(akar, cx - bw / 2, 70, bw, 170, DALAM, 0, null);
+        rect(akar, cx - bw / 2 - 8, 70, bw + 16, 124, LOGAM, 4);
+        rect(akar, cx - bw / 2, 70, bw, 124, DALAM, 0, null);
         const gas = rect(akar, cx - bw / 2, 70, bw, 50, UDARA, 0, null);
         rect(akar, cx - bw / 2 - 8, 46, bw + 16, 26, LOGAM2, 4);
         nodes.push({ cx, bw, gas, fire: fire[i + 1] });
@@ -282,7 +291,7 @@
         N.rod = el("line", { stroke: LOGAM3, "stroke-width": 9, "stroke-linecap": "round" }, ombohG);
         N.omb = rect(ombohG, cx - bw / 2 + 2, 0, bw - 4, 40, "#C7CCD6", 5);
         rect(palamG, cx - 5, 30, 10, 24, "#fff", 3);
-        N.pc = path(palamG, `M${cx},72 L${cx + 4},80 L${cx + 12},78 L${cx + 6},84 L${cx + 10},92 L${cx},87 L${cx - 10},92 L${cx - 6},84 L${cx - 12},78 L${cx - 4},80 Z`, "#FFE14D", OREN, 1.2, { opacity: 0 });
+        N.pc = path(palamG, `M${cx},70 L${cx + 3},74 L${cx + 9},73 L${cx + 5},76 L${cx + 8},80 L${cx},78 L${cx - 8},80 L${cx - 5},76 L${cx - 9},73 L${cx - 3},74 Z`, "#FFE14D", OREN, 1, { opacity: 0 });
         circ(engkolG, cx, 300, 7, "#fff");
         teks(akar, cx, 330, String(i + 1), { class: "a-nombor" });
       });
@@ -297,10 +306,10 @@
       nodes.forEach((N, i) => {
         const a = mod(theta - N.fire + 360, 720);           /* 360 = saat menyala */
         const phi = a * Math.PI / 180;
-        const pinY = 300 - (26 * Math.cos(phi) + Math.sqrt(120 * 120 - Math.pow(26 * Math.sin(phi), 2)));
+        const pinY = 300 - (28 * Math.cos(phi) + Math.sqrt(172 * 172 - Math.pow(28 * Math.sin(phi), 2)));
         const top = pinY - 22;
         N.omb.setAttribute("y", top);
-        N.rod.setAttribute("x1", N.cx + 26 * Math.sin(phi)); N.rod.setAttribute("y1", 300 - 26 * Math.cos(phi)); N.rod.setAttribute("x2", N.cx); N.rod.setAttribute("y2", pinY);
+        N.rod.setAttribute("x1", N.cx + 28 * Math.sin(phi)); N.rod.setAttribute("y1", 300 - 28 * Math.cos(phi)); N.rod.setAttribute("x2", N.cx); N.rod.setAttribute("y2", pinY);
         N.gas.setAttribute("height", Math.max(0, top - 70));
         let c = a < 180 ? UDARA : a < 350 ? mix(UDARA, "#5FC9DC", (a - 180) / 170) : a < 372 ? OREN : a < 540 ? mix(OREN, MERAH, (a - 372) / 168) : mix(MERAH, "#E9A59B", (a - 540) / 180);
         N.gas.setAttribute("fill", c);
@@ -327,7 +336,7 @@
     /* enjin */
     const eG = g(akar, "enjin");
     rect(eG, 30, 130, 120, 180, LOGAM, 10);
-    rect(eG, 60, 150, 60, 130, DALAM, 0, null);
+    rect(eG, 60, 150, 60, 96, DALAM, 0, null);
     const gas = rect(eG, 60, 150, 60, 40, OREN, 0, null);
     const omb = rect(eG, 62, 0, 56, 30, "#C7CCD6", 4);
     teks(eG, 90, 300, "Enjin", { class: "a-label" });
@@ -358,7 +367,7 @@
     teks(iG, 206, 412, "Penyejuk antara", { class: "a-label" });
     function lukis(theta, t, k) {
       const a = mod(theta, 360) * Math.PI / 180;
-      const top = 150 + 40 + 40 * (1 - Math.cos(a)) / 2 + 10;
+      const top = 156 + 56 * (1 - Math.cos(a)) / 2;
       omb.setAttribute("y", top); gas.setAttribute("height", top - 150);
       gas.setAttribute("fill", mix(OREN, MERAH, (1 - Math.cos(a)) / 2));
       const sp = t * 900;
@@ -433,7 +442,7 @@
       ruji.setAttribute("transform", `translate(404,250) rotate(${rp % 360})`);
       gp.setAttribute("transform", `translate(310,92) rotate(${(-rp * 2) % 360})`);
       rotor.setAttribute("transform", `translate(310,176) rotate(${m.on.includes("invMotor") || m.on.includes("invMotorR") ? (t * 500) % 360 : 0})`);
-      const a = mod(theta, 360) * Math.PI / 180, top = 62 + (m.enjin ? 18 * (1 - Math.cos(a)) / 2 + 22 : 40);
+      const a = mod(theta, 360) * Math.PI / 180, top = m.enjin ? 66 + 34 * (1 - Math.cos(a)) / 2 : 100;
       eOmb.setAttribute("y", top); eGas.setAttribute("height", top - 62); eGas.setAttribute("fill", m.enjin ? OREN : DALAM);
       const isi = m.on.includes("soketBat") || m.on.includes("batInvR") ? (t * 0.6) % 1 : 1;
       sel.forEach((s, i) => s.setAttribute("fill", i / 6 < isi ? CYAN : "#fff"));
